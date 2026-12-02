@@ -1,0 +1,38 @@
+groups:
+  checks:
+    fold: true
+
+targets:
+  dev:
+    desc: Vite dev server
+    # Vite hot-reloads src/; restart only for files it reads once at startup.
+    on: [vite.config.ts, package.json, pnpm-lock.yaml, wrangler.jsonc, src/app.html]
+    run: pnpm dev
+    health: http://localhost:7733
+    link: http://localhost:7733
+
+  check:
+    desc: svelte-check
+    group: checks
+    on: [src, tsconfig.json]
+    run: pnpm check
+
+  test:
+    desc: vitest
+    group: checks
+    on: [src/lib, vitest.config.ts]
+    run: pnpm test
+
+  lint:
+    desc: prettier and eslint
+    group: checks
+    on: [src, eslint.config.js, prettier.config.js]
+    run: pnpm lint
+
+  preview:
+    desc: Production build on Cloudflare Pages dev
+    start: manual
+    build: pnpm build
+    run: pnpm preview
+    health: http://localhost:4173
+    link: http://localhost:4173

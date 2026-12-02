@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+engineStrict: true
+minimumReleaseAgeExclude:
+  - svelte-check@4.7.9

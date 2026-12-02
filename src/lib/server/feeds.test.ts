@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import type { PostMeta } from '#lib/blog/types.ts';
+import { BLOG_ENABLED } from '#lib/site.ts';
+import { buildRss, buildSitemap, sitemapPaths } from './feeds.ts';
+
+const post = (overrides: Partial<PostMeta>): PostMeta => ({
+	title: 'Title',
+	date: '2026-11-20',
+	author: 'Tester',
+	tags: [],
+	summary: 'Summary',
+	slug: 'slug',
+	readingMinutes: 1,
+	tagSlugs: [],
+	...overrides
+});
+
+describe('buildRss', () => {
+	it('escapes & and < in titles and summaries', () => {
+		const xml = buildRss([post({ title: 'Fish & <chips>', summary: 'a < b & c' })]);
+		expect(xml).toContain('<title>Fish &amp; &lt;chips&gt;</title>');
+		expect(xml).toContain('<description>a &lt; b &amp; c</description>');
+		expect(xml).not.toContain('Fish & <chips>');
+	});
+
+	it('dates items at noon UTC', () => {
+		const xml = buildRss([post({ date: '2026-11-20' })]);
+		expect(xml).toContain('12:00:00 GMT');
+	});
+});
+
+describe('sitemap', () => {
+	it('lists the home page and the blog index only when the blog is on', () => {
+		const paths = sitemapPaths({ posts: [], tags: [] });
+		expect(paths).toContain('/');
+		expect(paths.includes('/blog')).toBe(BLOG_ENABLED);
+	});
+
+	it('escapes XML in every loc', () => {
+		const xml = buildSitemap(['/a&b']);
+		expect(xml).toContain('<loc>https://webrpc.io/a&amp;b</loc>');
+	});
+});
