@@ -71,3 +71,14 @@ describe('renderMarkdown', () => {
 		);
 	});
 });
+
+describe('ridl highlighting', () => {
+	it('highlights ridl fences with several token colors', async () => {
+		const { html } = await render(
+			'```ridl\nservice Api\n\nerror 1000 Unauthorized "unauthorized" HTTP 401\n```\n'
+		);
+		const colors = new Set(html.match(/color:#[0-9a-f]{6}/gi));
+		expect(colors.size).toBeGreaterThan(2);
+		expect(html).toContain('Unauthorized');
+	});
+});

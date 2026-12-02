@@ -2,6 +2,7 @@ import { toString } from 'hast-util-to-string';
 import type { Element, Root as HastRoot } from 'hast';
 import type { Root as MdastRoot } from 'mdast';
 import rehypeShiki from '@shikijs/rehype';
+import type { LanguageRegistration } from 'shiki';
 import { transformerMetaHighlight, transformerNotationHighlight } from '@shikijs/transformers';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
@@ -12,6 +13,7 @@ import remarkRehype from 'remark-rehype';
 import { unified, type Plugin } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
 import type { Frontmatter, TocItem } from '#lib/blog/types.ts';
+import ridlGrammar from '#lib/ridl/ridl.tmLanguage.json';
 import { parseFrontmatter } from './frontmatter.ts';
 
 declare module 'unified' {
@@ -207,8 +209,8 @@ const makeProcessor = (images: Record<string, string>) =>
 		.use(rehypeCodeFigure)
 		.use(rehypeShiki, {
 			theme: 'github-dark-default',
-			// RIDL has no Shiki grammar yet; unknown fences render as plain text.
-			langAlias: { ridl: 'plaintext' },
+			// Vendored from webrpc/ridl-vscode; see src/lib/ridl/README.md.
+			langs: [{ ...ridlGrammar, name: 'ridl' } as LanguageRegistration],
 			fallbackLanguage: 'plaintext',
 			transformers: [transformerNotationHighlight(), transformerMetaHighlight()]
 		})
