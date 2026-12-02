@@ -15,7 +15,7 @@
 <div class="flex min-h-dvh flex-col">
 	<a
 		href="#main"
-		class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:font-bold focus:text-mist"
+		class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:font-bold focus:text-ink"
 	>
 		Skip to content
 	</a>

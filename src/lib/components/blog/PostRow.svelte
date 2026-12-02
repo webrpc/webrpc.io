@@ -10,7 +10,10 @@
 		<time class="font-mono text-sm text-muted lg:pt-2" datetime={post.date}>{post.date}</time>
 		<div class="flex min-w-0 flex-col gap-1.5">
 			<h2 class="text-[26px] leading-[1.2] font-bold tracking-[-0.015em]">
-				<a href={resolve('/blog/[slug]', { slug: post.slug })} class="text-fg hover:text-teal">
+				<a
+					href={resolve('/blog/[slug]', { slug: post.slug })}
+					class="text-fg hover:text-accent-strong"
+				>
 					{post.title}
 				</a>
 			</h2>
@@ -19,7 +22,10 @@
 		<p class="text-[15px] text-muted">
 			{#each post.tags as tag, i (tag)}
 				{#if i > 0}<span aria-hidden="true"> · </span>{/if}
-				<a href={resolve('/blog/tag/[tag]', { tag: post.tagSlugs[i] })} class="hover:text-teal">
+				<a
+					href={resolve('/blog/tag/[tag]', { tag: post.tagSlugs[i] })}
+					class="hover:text-accent-strong"
+				>
 					{tag}
 				</a>
 			{/each}

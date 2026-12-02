@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-The site runs at `http://localhost:7733`.
+The site runs at `http://localhost:7735`.
 
 ## Build
 
@@ -20,7 +20,7 @@ pnpm build
 pnpm preview
 ```
 
-`build` writes the Cloudflare output to `.svelte-kit/cloudflare`. `preview` serves it on port 4173.
+`build` writes the Cloudflare output to `.svelte-kit/cloudflare`. `preview` serves it on port 4175.
 
 Checks:
 

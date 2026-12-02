@@ -40,7 +40,7 @@
 		<a
 			href="#{item.id}"
 			aria-current={active === item.id ? 'true' : undefined}
-			class="px-4 py-2.5 text-muted no-underline hover:text-fg aria-[current=true]:font-bold aria-[current=true]:text-fg aria-[current=true]:shadow-[inset_2px_0_0_var(--color-teal)]"
+			class="px-4 py-2.5 text-muted no-underline hover:text-fg aria-[current=true]:font-bold aria-[current=true]:text-fg aria-[current=true]:shadow-[inset_2px_0_0_var(--color-accent-strong)]"
 		>
 			{item.text}
 		</a>

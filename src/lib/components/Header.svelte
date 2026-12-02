@@ -1,12 +1,22 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import DocsSearch from '#lib/components/docs/DocsSearch.svelte';
+	import mark from '#lib/assets/webrpc-mark.svg';
+	import wordmark from '#lib/assets/webrpc-wordmark.svg';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
 	// `route` is the path the link owns; hash-only links have none and are never "current".
+	// Landing sections hide on phones; the docs header keeps only Docs, search and GitHub.
 	const links = [
+		{ href: resolve('/docs'), label: 'Docs', route: '/docs' },
+		{ href: resolve('/#generators'), label: 'Generators', phoneHidden: true },
+		{ href: resolve('/#compare'), label: 'Compare', phoneHidden: true },
+		{ href: resolve('/#benchmarks'), label: 'Benchmarks', phoneHidden: true },
 		...(BLOG_ENABLED ? [{ href: resolve('/blog'), label: 'Blog', route: '/blog' }] : [])
 	];
+
+	const onDocs = $derived(page.url.pathname === '/docs' || page.url.pathname.startsWith('/docs/'));
 
 	const isCurrent = (route: string | undefined) =>
 		route !== undefined &&
@@ -14,20 +24,36 @@
 </script>
 
 <header class="on-dark bg-ink text-mist">
-	<div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-5">
-		<a href={resolve('/')} class="shrink-0 text-[26px] font-bold tracking-[-0.02em] text-mist">
-			webrpc
+	<div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-6">
+		<a
+			href={resolve('/')}
+			aria-label="webrpc home"
+			class="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md"
+		>
+			<img src={mark} alt="" width="30" height="30" />
+			<img src={wordmark} alt="webrpc" height="26" class="h-[26px] w-auto" />
 		</a>
-		<nav aria-label="Main" class="flex flex-wrap items-center gap-2 text-base">
-			{#each links as link (link.href)}
+		{#if onDocs}
+			<DocsSearch class="w-full sm:max-w-[420px] sm:flex-1" />
+		{/if}
+		<nav aria-label="Main" class="ml-auto flex flex-wrap items-center gap-x-7 gap-y-1 text-base">
+			{#each links as link (link.label)}
 				<a
 					href={link.href}
 					aria-current={isCurrent(link.route) ? 'page' : undefined}
-					class="rounded-md px-3.5 py-3 hover:text-cyan aria-[current=page]:font-bold"
+					class="inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:underline {link.phoneHidden
+						? 'max-sm:hidden'
+						: ''}"
 				>
 					{link.label}
 				</a>
 			{/each}
+			<a
+				href="https://github.com/webrpc/webrpc"
+				class="inline-flex min-h-11 items-center rounded-[10px] border border-ghost-line px-4 py-2 hover:border-accent hover:text-accent"
+			>
+				GitHub
+			</a>
 		</nav>
 	</div>
 </header>

@@ -11,7 +11,10 @@
 	<div class="rounded-2xl border border-dashed border-line-strong p-10 text-center">
 		<p class="text-2xl font-bold">No posts yet.</p>
 		<p class="mt-2 text-body">
-			Follow new articles in the <a href={resolve('/blog/rss.xml')} class="text-teal underline">
+			Follow new articles in the <a
+				href={resolve('/blog/rss.xml')}
+				class="text-accent-strong underline"
+			>
 				RSS feed
 			</a>.
 		</p>

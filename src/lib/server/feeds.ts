@@ -34,11 +34,13 @@ ${items ? items + '\n' : ''}  </channel>
 export function sitemapPaths(routes: {
 	posts: { slug: string }[];
 	tags: { slug: string }[];
+	docs?: { route: string }[];
 }): string[] {
 	return [
 		...STATIC_PATHS,
 		...routes.posts.map((p) => `/blog/${p.slug}`),
-		...routes.tags.map((t) => `/blog/tag/${t.slug}`)
+		...routes.tags.map((t) => `/blog/tag/${t.slug}`),
+		...(routes.docs ?? []).map((d) => `/docs/${d.route}`)
 	];
 }
 

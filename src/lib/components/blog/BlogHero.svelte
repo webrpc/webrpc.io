@@ -13,5 +13,7 @@
 			<p class="max-w-[600px] text-[21px] text-body">{lead}</p>
 		{/if}
 	</div>
-	<a href={resolve('/blog/rss.xml')} class="py-3 font-mono text-sm text-teal">/blog/rss.xml</a>
+	<a href={resolve('/blog/rss.xml')} class="py-3 font-mono text-sm text-accent-strong">
+		/blog/rss.xml
+	</a>
 </div>

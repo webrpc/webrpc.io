@@ -16,19 +16,24 @@ import { parseFrontmatter } from './frontmatter.ts';
 
 declare module 'unified' {
 	interface Data {
-		frontmatter?: Frontmatter;
+		yaml?: string;
 		words?: number;
 		toc?: TocItem[];
 	}
 }
 
-type ProcessedData = { frontmatter?: Frontmatter; words?: number; toc?: TocItem[] };
+type ProcessedData = { yaml?: string; words?: number; toc?: TocItem[] };
 
-export interface RenderedPost {
-	frontmatter: Frontmatter;
+export interface RenderedBody {
+	/** Raw YAML between the `---` fences, for the caller's own schema. */
+	yaml: string;
 	html: string;
 	toc: TocItem[];
 	words: number;
+}
+
+export interface RenderedPost extends Omit<RenderedBody, 'yaml'> {
+	frontmatter: Frontmatter;
 }
 
 export interface RenderOptions {
@@ -53,7 +58,7 @@ const SAFE_URL = /^(https?:|mailto:|#|\/(?!\/))/i;
 const remarkFrontmatterData: Plugin<[], MdastRoot> = () => (tree, file) => {
 	const node = tree.children[0] as { type: string; value?: string } | undefined;
 	if (node?.type !== 'yaml') throw new Error(`${file.path}: missing YAML frontmatter`);
-	file.data.frontmatter = parseFrontmatter(node.value ?? '', String(file.path));
+	file.data.yaml = node.value ?? '';
 	tree.children.shift();
 };
 
@@ -107,7 +112,8 @@ const rehypeImages =
 	(images: Record<string, string>): Plugin<[], HastRoot> =>
 	() =>
 	(tree, file) => {
-		const dir = `/${String(file.path).replace(/\/index\.md$/, '')}`;
+		// Images sit next to the Markdown file that references them.
+		const dir = `/${String(file.path).replace(/\/[^/]*$/, '')}`;
 		visit(tree, 'element', (node: Element) => {
 			if (node.tagName !== 'img') return;
 			node.properties.loading = 'lazy';
@@ -201,6 +207,9 @@ const makeProcessor = (images: Record<string, string>) =>
 		.use(rehypeCodeFigure)
 		.use(rehypeShiki, {
 			theme: 'github-dark-default',
+			// RIDL has no Shiki grammar yet; unknown fences render as plain text.
+			langAlias: { ridl: 'plaintext' },
+			fallbackLanguage: 'plaintext',
 			transformers: [transformerNotationHighlight(), transformerMetaHighlight()]
 		})
 		.use(rehypeCallouts)
@@ -212,11 +221,15 @@ const makeProcessor = (images: Record<string, string>) =>
 
 const processors = new WeakMap<Record<string, string>, ReturnType<typeof makeProcessor>>();
 
-export async function renderMarkdown(
+/** Renders the body and returns the raw frontmatter, for loaders with their own schema. */
+const NO_IMAGES: Record<string, string> = {};
+
+export async function renderMarkdownBody(
 	source: string,
 	options: RenderOptions
-): Promise<RenderedPost> {
-	const images = options.images ?? {};
+): Promise<RenderedBody> {
+	// A shared object keeps the per-images processor cache hit for image-less documents.
+	const images = options.images ?? NO_IMAGES;
 	let processor = processors.get(images);
 	if (!processor) {
 		processor = makeProcessor(images);
@@ -224,11 +237,24 @@ export async function renderMarkdown(
 	}
 	const result = await processor.process({ path: options.file, value: source });
 	const data = result.data as ProcessedData;
-	if (!data.frontmatter) throw new Error(`${options.file}: missing frontmatter`);
+	if (data.yaml === undefined) throw new Error(`${options.file}: missing frontmatter`);
 	return {
-		frontmatter: data.frontmatter,
+		yaml: data.yaml,
 		html: String(result),
 		toc: data.toc ?? [],
 		words: data.words ?? 0
+	};
+}
+
+export async function renderMarkdown(
+	source: string,
+	options: RenderOptions
+): Promise<RenderedPost> {
+	const body = await renderMarkdownBody(source, options);
+	return {
+		frontmatter: parseFrontmatter(body.yaml, options.file),
+		html: body.html,
+		toc: body.toc,
+		words: body.words
 	};
 }

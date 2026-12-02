@@ -13,30 +13,36 @@
 }
 @import '@fontsource/outfit/400.css';
 @import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
 @import '@fontsource/outfit/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
 
+/* Fixed tokens (ink, mist, panel, code) stay the same in both themes; the rest flip below. */
 @theme {
-	--color-ink: #15242c;
-	--color-ink-deep: #0f1b21;
-	--color-mist: #f1f6f7;
-	--color-line: #d5e0e3;
-	--color-line-strong: #c9d8dc;
-	--color-cyan: #52d4db;
-	--color-teal: #0b6e77;
-	--color-muted: #4a5f69;
-	--color-body: #33474f;
-	--color-on-dark-muted: #b7c8ce;
-	--color-code-fg: #d9e5e8;
-	--color-code-border: #263a44;
-	--color-code-muted: #8fa6ae;
-	--color-code-string: #a8e6a1;
-	--color-ghost-line: #3c5560;
-	--color-page: #ffffff;
-	--color-fg: #15242c;
-	--color-surface: #f1f6f7;
-	--color-code-inline: #eaf1f3;
+	--color-ink: #17130f;
+	--color-ink-deep: #120f0b;
+	--color-mist: #f8f3ec;
+	--color-line: #e3dacb;
+	--color-line-strong: #cfc3b1;
+	--color-accent: #ff7a1a;
+	--color-accent-hover: #ff9a4d;
+	--color-accent-strong: #a84a12;
+	--color-muted: #6e6255;
+	--color-body: #4a4037;
+	--color-on-dark-muted: #b5aa9c;
+	--color-code-fg: #ede6db;
+	--color-code-border: #332b23;
+	--color-code-muted: #968a7a;
+	--color-code-string: #c9d8a8;
+	--color-ghost-line: #4a3f33;
+	--color-panel: #1f1a15;
+	--color-panel-line: #332b23;
+	--color-page: #fbf7f1;
+	--color-fg: #17130f;
+	--color-surface: #f3ece2;
+	--color-code-inline: #efe7da;
 
 	--font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -66,14 +72,14 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-teal);
+		outline: 2px solid var(--color-accent-strong);
 		outline-offset: 3px;
 	}
 }
 
-/* Teal on ink is too low-contrast for a focus ring; cyan works on dark surfaces. */
+/* Teal on ink is too low-contrast for a focus ring; accent works on dark surfaces. */
 .on-dark :focus-visible {
-	outline-color: var(--color-cyan);
+	outline-color: var(--color-accent);
 }
 
 /* Post prose: styles the Markdown HTML rendered by src/lib/server/markdown.ts. */
@@ -131,17 +137,19 @@
 }
 
 .post-prose li::marker {
-	color: var(--color-teal);
+	color: var(--color-accent-strong);
 }
 
 .post-prose a {
-	color: var(--color-teal);
+	color: var(--color-accent-strong);
+	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 }
 
 .post-prose a:hover {
 	color: var(--color-fg);
+	text-decoration-line: underline;
 }
 
 .post-prose :not(pre) > code {
@@ -173,7 +181,7 @@
 }
 
 .post-prose figure.code button.copy {
-	min-height: 36px;
+	min-height: 44px;
 	padding: 0 14px;
 	background: transparent;
 	border: 1px solid var(--color-ghost-line);
@@ -185,12 +193,12 @@
 }
 
 .post-prose figure.code button.copy:hover {
-	border-color: var(--color-cyan);
-	color: var(--color-cyan);
+	border-color: var(--color-accent);
+	color: var(--color-accent);
 }
 
 .post-prose figure.code :focus-visible {
-	outline-color: var(--color-cyan);
+	outline-color: var(--color-accent);
 }
 
 .post-prose figure.code pre {
@@ -213,16 +221,16 @@
 }
 
 .post-prose figure.code pre .line.highlighted {
-	background: #17313a;
-	box-shadow: inset 3px 0 0 var(--color-cyan);
+	background: #2a2119;
+	box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 .post-prose .callout {
 	margin: 32px 0;
 	padding: 22px 26px;
-	border-left: 4px solid var(--color-teal);
+	border-left: 4px solid var(--color-accent-strong);
 	border-radius: 14px;
-	background: #e6f6f7;
+	background: var(--color-surface);
 	color: var(--color-fg);
 }
 
@@ -236,7 +244,7 @@
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: var(--color-teal);
+	color: var(--color-accent-strong);
 }
 
 .post-prose .callout-tip {
@@ -266,7 +274,7 @@
 }
 
 .post-prose .table-scroll:focus-visible {
-	outline: 2px solid var(--color-teal);
+	outline: 2px solid var(--color-accent-strong);
 	outline-offset: 2px;
 }
 
@@ -309,7 +317,7 @@
 .post-prose blockquote {
 	margin: 32px 0;
 	padding-left: 20px;
-	border-left: 3px solid var(--color-cyan);
+	border-left: 3px solid var(--color-accent);
 	color: var(--color-body);
 }
 
@@ -327,27 +335,43 @@
 
 :root {
 	@variant dark {
-		--color-page: #0f1b21;
-		--color-fg: #f1f6f7;
-		--color-surface: #15242c;
-		--color-code-inline: #1c2f38;
-		--color-body: #b7c8ce;
-		--color-muted: #8fa6ae;
-		--color-line: #263a44;
-		--color-line-strong: #3c5560;
-		--color-teal: #52d4db;
+		--color-page: #17130f;
+		--color-fg: #f8f3ec;
+		--color-surface: #1f1a15;
+		--color-code-inline: #2a231c;
+		--color-body: #d2c8ba;
+		--color-muted: #b5aa9c;
+		--color-line: #332b23;
+		--color-line-strong: #4a3f33;
+		--color-accent-strong: #ffb27a;
 	}
+}
+
+/* Syntax colors for the landing page code panels (Docs uses .post-prose figures). */
+.code-hl .k {
+	color: #ff9a4d;
+}
+.code-hl .c,
+.code-hl .m {
+	color: #968a7a;
+}
+.code-hl .s {
+	color: #c9d8a8;
+}
+.code-hl .t {
+	color: #9cc4e0;
+}
+.code-hl .f {
+	color: #ffffff;
+	font-weight: 700;
+}
+.code-hl .d {
+	color: #ede6db;
 }
 
 .post-prose figure.code {
 	@variant dark {
 		border: 1px solid var(--color-code-border);
-	}
-}
-
-.post-prose .callout {
-	@variant dark {
-		background: #12303a;
 	}
 }
 
@@ -377,4 +401,24 @@
 	@variant dark {
 		color: #f5b86a;
 	}
+}
+
+/* Inline code for landing copy; sits on light and dark surfaces alike. */
+.inline-code {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	color: var(--color-fg);
+	background: var(--color-code-inline);
+	padding: 1px 6px;
+	border-radius: 6px;
+}
+
+.code-block {
+	margin: 0;
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: 13.5px;
+	line-height: 1.7;
+	white-space: pre;
+	color: var(--color-code-fg);
 }

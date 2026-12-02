@@ -13,13 +13,13 @@
 		<h2 class="text-[clamp(30px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.025em]">
 			<a
 				href={resolve('/blog/[slug]', { slug: post.slug })}
-				class="text-mist after:absolute after:inset-0 hover:text-cyan"
+				class="text-mist after:absolute after:inset-0 hover:text-accent"
 			>
 				{post.title}
 			</a>
 		</h2>
 		<p class="max-w-[520px] text-on-dark-muted">{post.summary}</p>
-		<span class="font-bold text-cyan">Read the post →</span>
+		<span class="font-bold text-accent">Read the post →</span>
 	</div>
 	{#if post.excerpt}
 		<div

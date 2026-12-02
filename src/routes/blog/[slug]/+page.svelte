@@ -29,7 +29,7 @@
 			{#each data.post.tags as tag, i (tag)}
 				<a
 					href={resolve('/blog/tag/[tag]', { tag: data.post.tagSlugs[i] })}
-					class="rounded-full border border-line-strong px-3 py-1 text-sm text-fg no-underline hover:border-teal hover:text-teal"
+					class="rounded-full border border-line-strong px-3 py-1 text-sm text-fg no-underline hover:border-accent-strong hover:text-accent-strong"
 				>
 					{tag}
 				</a>
@@ -52,7 +52,7 @@
 			</div>
 			<a
 				href={resolve('/#contact')}
-				class="rounded-xl bg-cyan px-6 py-3.5 font-bold text-ink no-underline hover:bg-mist"
+				class="rounded-xl bg-accent px-6 py-3.5 font-bold text-ink no-underline hover:bg-mist"
 			>
 				Talk to an engineer
 			</a>

@@ -37,7 +37,7 @@
 			aria-pressed={theme === option.value}
 			title={`${option.label} theme`}
 			onclick={() => select(option.value)}
-			class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:text-cyan aria-pressed:bg-white/10 aria-pressed:text-mist"
+			class="flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:text-accent aria-pressed:bg-accent aria-pressed:text-ink"
 		>
 			<svg
 				width="16"

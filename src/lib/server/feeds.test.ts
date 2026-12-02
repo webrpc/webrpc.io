@@ -36,6 +36,16 @@ describe('sitemap', () => {
 		expect(paths.includes('/blog')).toBe(BLOG_ENABLED);
 	});
 
+	it('lists every docs page under /docs', () => {
+		const paths = sitemapPaths({
+			posts: [],
+			tags: [],
+			docs: [{ route: 'schema/errors' }]
+		});
+		expect(paths).toContain('/docs/schema/errors');
+		expect(paths).not.toContain('/docs');
+	});
+
 	it('escapes XML in every loc', () => {
 		const xml = buildSitemap(['/a&b']);
 		expect(xml).toContain('<loc>https://webrpc.io/a&amp;b</loc>');

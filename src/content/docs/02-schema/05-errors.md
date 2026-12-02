@@ -1,0 +1,94 @@
+---
+title: Errors
+description: Declare every error your API can return in the schema. webrpc generates a typed error for each one in every target language and maps it to an HTTP status.
+---
+
+## Declaring errors
+
+An error has a unique code, a name, a message and an HTTP status. The status defaults to 400 when omitted.
+
+```ridl title="errors.ridl"
+# Shared by every service: auth and infrastructure
+error 1000 Unauthorized       "unauthorized"       HTTP 401
+error 1001 RateLimited        "rate limit exceeded"HTTP 429
+error 1002 GeoBlocked         "blocked region"     HTTP 403
+error 1003 ServiceUnavailable "service unavailable"HTTP 503
+
+# Pets
+error 2000 PetNotFound        "pet not found"      HTTP 404
+error 2001 InvalidName        "invalid pet name"
+
+# Adoptions
+error 3000 AlreadyAdopted     "already adopted"    HTTP 409
+```
+
+> [!TIP]
+> Namespace error codes by service or business area, one range each, such as 2xxx for pets and 3xxx for adoptions. Keep common and infrastructure errors (auth, rate limits, geoblocking, 502s and 503s) in one shared range that every service reuses.
+
+## Errors per method
+
+List the errors a method can throw with `+ error` lines under it. Names must match a declared error.
+
+```ridl title="pets.ridl"
+service PetStore
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+    + error PetNotFound|AlreadyAdopted
+```
+
+## On the wire
+
+Errors travel as a small JSON envelope with the declared HTTP status.
+
+```http title="response.http"
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": "AlreadyAdopted",
+  "code": 3000,
+  "msg": "already adopted",
+  "status": 409
+}
+```
+
+## Go
+
+Return the generated value. Attach the underlying cause with `WithCause` instead of wrapping with `fmt.Errorf`.
+
+```go title="adopt.go"
+if pet.HasOwner() {
+    return nil, proto.ErrAlreadyAdopted
+}
+if err := s.db.Save(ctx, pet); err != nil {
+    return nil, proto.ErrWebrpcInternalError.WithCause(err)
+}
+```
+
+## TypeScript
+
+```ts title="client.ts"
+try {
+	await api.adoptPet({ id });
+} catch (err) {
+	if (err instanceof AlreadyAdoptedError) showTooLate();
+	else throw err;
+}
+```
+
+## Built-in errors
+
+webrpc reserves zero and negative codes for transport errors.
+
+| Code | Name                   | HTTP |
+| ---- | ---------------------- | ---- |
+| 0    | `WebrpcEndpoint`       | 400  |
+| -1   | `WebrpcRequestFailed`  | 400  |
+| -2   | `WebrpcBadRoute`       | 404  |
+| -3   | `WebrpcBadMethod`      | 405  |
+| -4   | `WebrpcBadRequest`     | 400  |
+| -5   | `WebrpcBadResponse`    | 500  |
+| -6   | `WebrpcServerPanic`    | 500  |
+| -7   | `WebrpcInternalError`  | 500  |
+| -8   | `WebrpcClientAborted`  | 499  |
+| -9   | `WebrpcStreamLost`     | 400  |
+| -10  | `WebrpcStreamFinished` | 200  |

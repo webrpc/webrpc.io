@@ -7,6 +7,19 @@ export function copyCodeButtons(announce: (message: string) => void) {
 		// A clipboard write can resolve after the article unmounts; late results must not touch the DOM.
 		let aborted = false;
 
+		// Shows a short status in the button, then restores "Copy".
+		const flash = (button: HTMLButtonElement, label: string) => {
+			clearTimeout(timers.get(button));
+			button.textContent = label;
+			timers.set(
+				button,
+				setTimeout(() => {
+					button.textContent = 'Copy';
+					timers.delete(button);
+				}, COPIED_MS)
+			);
+		};
+
 		const onClick = async (event: MouseEvent) => {
 			const target = event.target instanceof Element ? event.target : null;
 			const button = target?.closest<HTMLButtonElement>('button[data-copy]');
@@ -17,21 +30,15 @@ export function copyCodeButtons(announce: (message: string) => void) {
 				if (!navigator.clipboard) throw new Error('no clipboard');
 				await navigator.clipboard.writeText(code.textContent ?? '');
 			} catch {
-				if (!aborted) announce('Copy failed. Select the code and copy it by hand.');
+				if (aborted) return;
+				flash(button, 'Copy failed');
+				announce('Copy failed. Select the code and copy it by hand.');
 				return;
 			}
 			if (aborted) return;
 
-			clearTimeout(timers.get(button));
-			button.textContent = 'Copied';
+			flash(button, 'Copied');
 			announce('Code copied to clipboard');
-			timers.set(
-				button,
-				setTimeout(() => {
-					button.textContent = 'Copy';
-					timers.delete(button);
-				}, COPIED_MS)
-			);
 		};
 
 		const handler = (event: MouseEvent) => void onClick(event);
