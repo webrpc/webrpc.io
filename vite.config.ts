@@ -14,5 +14,7 @@ export default defineConfig({
 			},
 			adapter: adapter()
 		})
-	]
+	],
+	// Kit's own Redirect class must not be prebundled for SSR, or `throw redirect()` fails with 500 in dev.
+	ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } }
 });
