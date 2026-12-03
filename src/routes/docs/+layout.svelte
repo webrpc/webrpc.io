@@ -28,10 +28,10 @@
 		</nav>
 	</details>
 
-	<!-- Sticky with its own scroll; -ml-4 + pl-4 keeps the pill's left offset from being clipped. -->
+	<!-- Sticky column; DocsNav scrolls its page list inside it (-ml-4 + pl-4 there keeps the pill unclipped). -->
 	<nav
 		aria-label="Docs"
-		class="hidden lg:sticky lg:top-8 lg:-ml-4 lg:block lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:pb-14 lg:pl-4"
+		class="hidden lg:sticky lg:top-8 lg:flex lg:max-h-[calc(100dvh-2rem)] lg:flex-col lg:self-start"
 	>
 		<DocsNav groups={data.groups} />
 	</nav>
