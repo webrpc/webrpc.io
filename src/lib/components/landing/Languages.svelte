@@ -18,8 +18,8 @@
 </script>
 
 <section class="mx-auto max-w-[1120px] px-6 pb-4">
-	<p class="m-0 mb-3.5 flex items-center gap-[0.3em] text-[17px] font-medium text-muted">
-		In production since <BraceText class="font-semibold text-fg">2019</BraceText>
+	<p class="m-0 mb-3.5 flex items-center gap-[0.4em] text-[15px] font-medium text-muted">
+		In production since <BraceText class="text-[22px] text-fg">2019</BraceText>
 	</p>
 	<div class="flex flex-col gap-4.5 border-y border-line py-7">
 		<h2

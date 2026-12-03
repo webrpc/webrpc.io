@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import BraceText from '#lib/components/BraceText.svelte';
 	import { docsHref } from '#lib/components/landing/data.ts';
 
 	const notFound = $derived(page.status === 404);
@@ -54,12 +55,10 @@
 >
 	<div class="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-5">
 		<h1
-			class="m-0 font-mono text-[clamp(72px,10vw,128px)] leading-none font-bold tracking-[-0.04em] whitespace-nowrap text-fg"
+			class="m-0 text-[clamp(72px,10vw,128px)] leading-none text-fg"
 			aria-label={String(page.status)}
 		>
-			{'{'}<span class="px-[0.04em] font-medium text-body">{page.status}</span>}<span
-				class="ml-[0.03em] inline-block size-[0.17em] rounded-full bg-accent"
-			></span>
+			<BraceText>{page.status}</BraceText>
 		</h1>
 		<p class="m-0 text-[26px] font-medium text-fg">
 			{notFound ? 'Not found' : (page.error?.message ?? 'Something went wrong')}
