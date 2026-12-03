@@ -31,7 +31,7 @@
 			lifecycle. One schema file becomes typed servers, typed clients, docs and an OpenAPI spec, all
 			speaking plain JSON over HTTP.
 			<span class="text-fg">
-				And yes, you generate the <a href="#rest" class="text-accent-strong underline">REST</a> too.
+				Generate the <a href="#rest" class="text-accent-strong underline">REST</a> too.
 			</span>
 		</p>
 		<p class="m-0 max-w-[520px] text-[17px] text-body">
