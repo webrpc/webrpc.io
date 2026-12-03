@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import mark from '#lib/assets/webrpc-mark.svg';
-	import { BLOG_ENABLED, WEBRPC_VERSION } from '#lib/site.ts';
+	import BraceText from '#lib/components/BraceText.svelte';
+	import { BLOG_ENABLED } from '#lib/site.ts';
 	import ThemeSwitch from './ThemeSwitch.svelte';
+	let { version }: { version: string } = $props();
 	const year = new Date().getFullYear();
 </script>
 
@@ -10,9 +11,16 @@
 	<div
 		class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-7 gap-y-4 px-6 py-8 text-[15px]"
 	>
-		<div class="flex items-center gap-2.5">
-			<img src={mark} alt="" width="22" height="22" class="shrink-0" />
-			<span>webrpc v{WEBRPC_VERSION} · MIT</span>
+		<div class="flex items-center gap-2">
+			<span>webrpc</span>
+			<a
+				href="https://github.com/webrpc/webrpc/releases/tag/v{version}"
+				aria-label="webrpc v{version} release notes"
+				class="text-[19px] text-mist hover:text-accent"
+			>
+				<BraceText>v{version}</BraceText>
+			</a>
+			<span>· MIT</span>
 		</div>
 		<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-1 sm:ml-auto">
 			<a href={resolve('/docs')} class="inline-flex min-h-11 items-center px-2 hover:text-accent">

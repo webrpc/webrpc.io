@@ -26,5 +26,5 @@
 	<main id="main" class="flex-1">
 		{@render children()}
 	</main>
-	<Footer />
+	<Footer version={data.version} />
 </div>
