@@ -197,6 +197,7 @@
 			<circle cx="11" cy="11" r="7" />
 			<path d="m20 20-3.5-3.5" />
 		</svg>
+		<!-- No focus ring: it would box the input, and the open palette plus caret already show focus. -->
 		<input
 			id={inputId}
 			type="text"
@@ -212,7 +213,7 @@
 			bind:value={query}
 			oninput={() => (active = -1)}
 			{onkeydown}
-			class="h-14 min-w-0 flex-1 bg-transparent text-[17px] text-mist placeholder:text-on-dark-muted"
+			class="h-14 min-w-0 flex-1 bg-transparent text-[17px] text-mist placeholder:text-on-dark-muted focus-visible:outline-none"
 		/>
 	</div>
 
