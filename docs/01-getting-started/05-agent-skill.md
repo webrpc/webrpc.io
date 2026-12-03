@@ -5,20 +5,6 @@ description: Point your coding agent at webrpc. webrpc-gen -skill prints a guide
 
 A coding agent can design your schema, run `webrpc-gen` and wire up the generated code. webrpc ships a skill: a markdown guide that tells an agent how to do all of that.
 
-## Tell your agent
-
-Paste this into your agent:
-
-```text title="prompt"
-Use webrpc for this project's API.
-Run `webrpc-gen -skill` and follow it.
-If webrpc-gen is not installed, install it with
-`curl -fsSL https://webrpc.io/install.sh | sh`,
-or read https://webrpc.io/SKILL.md
-```
-
-The agent installs `webrpc-gen` if needed, reads the skill, and follows it.
-
 ## webrpc-gen -skill
 
 `webrpc-gen -skill` prints the skill as markdown:
@@ -29,16 +15,33 @@ webrpc-gen -skill
 
 The output always matches the installed version. It's the skill itself plus a reference generated from the binary: its version, every CLI flag, and each target's options with their defaults. An agent that can run commands needs nothing else.
 
-## Other ways to load the skill
+## Install as an agent skill
 
-- **As a URL.** [webrpc.io/SKILL.md](https://webrpc.io/SKILL.md) serves the skill from the latest webrpc source. Use it for agents that can read the web but can't run commands.
-- **As an installed skill.** For agents that support skills, install it into your project:
+For agents that support skills, install the skill into your project:
 
-  ```sh title="terminal"
-  npx skills add webrpc/webrpc
-  ```
+```sh title="terminal"
+npx skills add webrpc/webrpc
+```
 
 The source is [skills/webrpc/SKILL.md](https://github.com/webrpc/webrpc/blob/master/skills/webrpc/SKILL.md) in the webrpc repo.
+
+## As a URL
+
+[webrpc.io/SKILL.md](https://webrpc.io/SKILL.md) serves the skill from the latest webrpc source. Use it for agents that can read the web but can't run commands.
+
+## Tell your agent
+
+If `webrpc-gen` is not installed yet, paste this into your agent:
+
+```text title="prompt"
+Use webrpc for this project's API.
+Run `webrpc-gen -skill` and follow it.
+If webrpc-gen is not installed, install it with
+`curl -fsSL https://webrpc.io/install.sh | sh`,
+or read https://webrpc.io/SKILL.md
+```
+
+The agent installs `webrpc-gen` if needed, reads the skill, and follows it.
 
 ## What the skill covers
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
+	import { docsHref } from './data';
 </script>
 
 <section id="agents" class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-14 px-6 py-14">
@@ -25,8 +26,12 @@
 			</li>
 			<li>Server, clients and OpenAPI can never disagree</li>
 			<li>
-				<code class="inline-code">webrpc-gen -skill</code> teaches your agent webrpc, for the exact version
-				installed
+				<code class="inline-code">webrpc-gen -skill</code> teaches your agent webrpc, for the exact
+				version installed. Or install it as an agent skill:
+				<code class="inline-code">npx skills add webrpc/webrpc</code>.
+				<a href={docsHref('getting-started/agent-skill')} class="text-accent-strong underline">
+					Agent skill docs &rarr;
+				</a>
 			</li>
 		</ul>
 	</div>
