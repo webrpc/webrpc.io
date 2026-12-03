@@ -1,6 +1,7 @@
 <script lang="ts">
 	let { samples }: { samples: Record<string, string> } = $props();
 	import CodeBlock from './CodeBlock.svelte';
+	import { resolve } from '$app/paths';
 	import { docsHref } from './data';
 	import TabList from './TabList.svelte';
 
@@ -173,7 +174,7 @@
 			class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-panel-line px-6 py-3 text-[15px] text-on-dark-muted"
 		>
 			{#if selected === 'ridl'}
-				<span>That is the whole schema.</span>
+				<span>That is the whole service definition.</span>
 			{/if}
 			<a href={resolve('/docs')} class="ml-auto text-accent hover:text-accent-hover">
 				Read the docs &rarr;

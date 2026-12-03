@@ -15,6 +15,6 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
-	// Kit's own Redirect class must not be prebundled for SSR, or `throw redirect()` fails with 500 in dev.
-	ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } }
+	// Prebundling kit or svelte for SSR duplicates their runtime: redirects and SSR context break with 500 in dev.
+	ssr: { optimizeDeps: { exclude: ['@sveltejs/kit', 'svelte'] } }
 });
