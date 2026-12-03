@@ -31,9 +31,6 @@
 		<div class="flow">
 			<div class="col-span-full flex flex-col items-center">
 				<div class="relative flex text-[15px] whitespace-nowrap text-muted">
-					<span class="absolute top-1/2 right-full mr-3 -translate-y-1/2 max-sm:hidden">
-						One schema
-					</span>
 					<a
 						href="#schema"
 						class="flex min-h-11 items-center rounded-[10px] border border-line-strong bg-surface px-3.5 font-mono text-[15px] text-fg hover:border-accent-strong"
