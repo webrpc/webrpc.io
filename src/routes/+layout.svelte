@@ -9,7 +9,6 @@
 
 <svelte:head>
 	<link rel="icon" href="/favicon.ico" sizes="32x32" />
-	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </svelte:head>
 
 <div class="flex min-h-dvh flex-col">
