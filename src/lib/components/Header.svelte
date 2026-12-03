@@ -2,7 +2,6 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import wordmark from '#lib/assets/webrpc-wordmark.svg';
-	import BraceText from '#lib/components/BraceText.svelte';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
 	let { stars }: { stars: number } = $props();
@@ -38,11 +37,17 @@
 				<a
 					href={link.href}
 					aria-current={isCurrent(link.route) ? 'page' : undefined}
-					class="group inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:underline {link.phoneHidden
+					class="group inline-flex min-h-11 items-center rounded-md px-2 text-mist {link.phoneHidden
 						? 'max-sm:hidden'
 						: ''}"
 				>
-					<BraceText reveal valueClass="">{link.label}</BraceText>
+					<span class="relative">
+						<span aria-hidden="true" class="nav-brace right-full mr-[0.1em]">
+							{'{'}
+						</span>{link.label}<span aria-hidden="true" class="nav-brace left-full ml-[0.1em]">
+							}<i class="nav-dot"></i>
+						</span>
+					</span>
 				</a>
 			{/each}
 			<a
@@ -66,3 +71,45 @@
 		</nav>
 	</div>
 </header>
+
+<style>
+	/* Braces always exist outside the text box, so showing them never moves a nav item. */
+	.nav-brace {
+		position: absolute;
+		bottom: 0;
+		font-family: var(--font-mono);
+		font-weight: 700;
+		white-space: nowrap;
+		color: var(--color-mist);
+		opacity: 0;
+		transition: opacity 120ms ease-out;
+		pointer-events: none;
+	}
+
+	.nav-dot {
+		display: inline-block;
+		width: 0.17em;
+		height: 0.17em;
+		margin-left: 0.03em;
+		border-radius: 50%;
+		background: var(--color-accent);
+	}
+
+	a[aria-current='page'] .nav-brace,
+	a:focus-visible .nav-brace {
+		opacity: 1;
+	}
+
+	/* Touch devices: no hover braces, so a tap never flashes them. */
+	@media (hover: hover) {
+		a:hover .nav-brace {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-brace {
+			transition: none;
+		}
+	}
+</style>
