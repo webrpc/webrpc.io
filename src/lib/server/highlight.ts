@@ -16,7 +16,8 @@ const LANGS = [
 	'diff',
 	'csharp',
 	'make',
-	'lua'
+	'lua',
+	'markdown'
 ];
 
 const transformers = [transformerNotationHighlight(), transformerMetaHighlight()];

@@ -33,6 +33,7 @@ export const LANDING_SAMPLES: Record<string, { file: string; lang: string }> = {
 	'production.header': { file: 'production-header.http', lang: 'http' },
 	'production.hooks': { file: 'production-hooks.go', lang: 'go' },
 	generatorTemplate: { file: 'generator-template.md.tmpl', lang: 'plaintext' },
+	generatorOutput: { file: 'generator-output.md', lang: 'markdown' },
 	generatorCli: { file: 'generator-cli.sh', lang: 'bash' },
 	timing: { file: 'generator-timing.sh', lang: 'bash' }
 };

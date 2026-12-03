@@ -23,14 +23,19 @@
 	</div>
 	<div class="flex flex-wrap gap-5">
 		<CodePanel
-			caption="A complete generator: list every method as Markdown"
+			caption="main.go.tmpl: a complete generator, written as a Go template"
 			html={samples['generatorTemplate']}
+			class="min-w-0 flex-[1_1_420px]"
+		/>
+		<CodePanel
+			caption="Output for the api.ridl above: every method, as Markdown"
+			html={samples['generatorOutput']}
 			class="min-w-0 flex-[1_1_420px]"
 		/>
 		<CodePanel
 			caption="Point -target wherever the templates live"
 			html={samples['generatorCli']}
-			class="min-w-0 flex-[1_1_420px]"
+			class="min-w-0 flex-[1_1_100%]"
 		/>
 	</div>
 	<ul class="m-0 flex list-none flex-col gap-4 p-0 sm:hidden">
