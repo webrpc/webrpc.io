@@ -16,18 +16,27 @@ basepath = /v1
 
 service ExampleService
   - Ping()
-  - Status() => (status: bool)
-  - GetUserByID(userID: uint64) => (user: User)
-  - ListUsers(q?: UsersQueryFilter) => (page: uint32, users: []User)
+  - GetUser(GetUserRequest) => (GetUserResponse)
+  - ListUsers(ListUsersRequest) => (ListUsersResponse)
 
 struct User
   - id: uint64
   - username: string
   - createdAt?: timestamp
 
-struct UsersQueryFilter
+struct GetUserRequest
+  - userID: uint64
+
+struct GetUserResponse
+  - user: User
+
+struct ListUsersRequest
   - page?: uint32
   - name?: string
+
+struct ListUsersResponse
+  - page: uint32
+  - users: []User
 
 error 1000 RateLimited  "too many requests" HTTP 429
 error 1001 DatabaseDown "service outage"    HTTP 503
@@ -35,6 +44,15 @@ error 1001 DatabaseDown "service outage"    HTTP 503
 
 > [!NOTE]
 > `basepath` defaults to `/rpc/` when you define services. `version` is required when you define services.
+
+## Succinct methods
+
+Each method takes one request struct and returns one response struct. This is the recommended form.
+
+- To evolve an API, add an optional field to the request or response struct.
+- The method signature stays the same, so generated clients and servers keep compiling.
+- Old clients keep talking to new servers, and new clients to old servers.
+- The JSON payload stays backward and forward compatible.
 
 ## Header lines
 
@@ -77,6 +95,19 @@ webrpc-gen -schema=example.ridl -target=typescript -client -out=./web/client.ts
 | `dart`                | no     | yes    |
 | `swift`               | no     | yes    |
 | `csharp`              | no     | yes    |
+
+## Inline arguments
+
+RIDL also accepts named arguments and return values inline, without request and response structs.
+
+```ridl
+service ExampleService
+  - GetUserByID(userID: uint64) => (user: User)
+```
+
+This form fits small, short-lived APIs. Adding or renaming an argument changes the generated method signature, which breaks every caller.
+
+Use succinct methods for larger projects. They handle payload (attribute) compatibility much better over long periods of time. Never mix both forms in one method.
 
 ## Next steps
 
