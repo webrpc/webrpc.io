@@ -286,25 +286,26 @@
 			left: 0;
 			opacity: 0;
 		}
-		4%,
-		36% {
+		3%,
+		42% {
 			opacity: 1;
 		}
-		40%,
+		45%,
 		100% {
 			left: calc(100% - 16px);
 			opacity: 0;
 		}
 	}
 
+	/* Starts the moment the request lands: the server answers at once. */
 	@keyframes wire-response {
 		0%,
-		50% {
+		45% {
 			left: 0;
 			opacity: 0;
 		}
-		54%,
-		86% {
+		48%,
+		87% {
 			opacity: 1;
 		}
 		90%,
