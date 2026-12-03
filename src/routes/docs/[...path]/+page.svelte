@@ -79,6 +79,13 @@
 		<aside class="hidden min-w-0 xl:sticky xl:top-8 xl:block xl:self-start xl:pt-2">
 			<p class="mb-2 font-semibold">On this page</p>
 			<PostToc items={data.page.toc} />
+			<button
+				type="button"
+				onclick={() => window.scrollTo({ top: 0 })}
+				class="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] text-muted hover:text-accent-strong"
+			>
+				↑ Back to top
+			</button>
 		</aside>
 	{/if}
 </div>
