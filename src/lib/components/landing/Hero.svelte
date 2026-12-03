@@ -22,15 +22,15 @@
 		{ id: 'brew', label: 'Homebrew' },
 		{ id: 'curl', label: 'curl' },
 		{ id: 'nix', label: 'Nix' },
+		{ id: 'go', label: 'Go' },
 		{ id: 'agents', label: 'Agents' }
 	];
 	const installCommands: Record<string, string> = {
 		brew: 'brew install webrpc/tap/webrpc-gen',
 		curl: 'curl -fsSL https://webrpc.io/install.sh | sh',
 		nix: 'nix profile install github:webrpc/webrpc',
-		// A prompt to paste into a coding agent, not a shell command.
-		agents:
-			"Use webrpc for this project's API. Run `webrpc-gen -skill` and follow it. If webrpc-gen is not installed, install it with `curl -fsSL https://webrpc.io/install.sh | sh`, or read https://webrpc.io/SKILL.md"
+		go: 'go get -tool github.com/webrpc/webrpc/cmd/webrpc-gen',
+		agents: 'npx skills add webrpc/webrpc'
 	};
 	let install = $state('brew');
 
@@ -100,21 +100,13 @@
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<pre
 					tabindex="0"
-					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] text-code-fg {install ===
-					'agents'
-						? 'whitespace-pre-wrap'
-						: 'whitespace-pre'}">{#if install === 'agents'}{#each installCommands.agents.split('`') as part, i (i)}{#if i % 2}<span
-									class={part.length <= 24 ? 'whitespace-nowrap' : ''}>`{part}`</span
-								>{:else}{part}{/if}{/each}{:else}<span class="text-code-muted select-none"
-							>$ </span>{installCommands[install]}{/if}</pre>
+					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
+						class="text-code-muted select-none"
+						>$ </span>{installCommands[install]}</pre>
 				<button
 					type="button"
 					onclick={copyInstall}
-					aria-label={copyState === 'copied'
-						? 'Copied'
-						: install === 'agents'
-							? 'Copy agent prompt'
-							: 'Copy install command'}
+					aria-label={copyState === 'copied' ? 'Copied' : 'Copy install command'}
 					title={copyState === 'failed' ? 'Copy failed' : 'Copy'}
 					class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-code-muted hover:text-accent focus-visible:outline-accent {copyState ===
 					'copied'
@@ -176,6 +168,16 @@
 			class="min-h-0 overflow-x-auto p-5.5 sm:min-h-[420px]"
 		>
 			<CodeBlock html={tabSamples[selected]} />
+		</div>
+		<div
+			class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-panel-line px-6 py-3 text-[15px] text-on-dark-muted"
+		>
+			{#if selected === 'ridl'}
+				<span>That is the whole schema.</span>
+			{/if}
+			<a href={resolve('/docs')} class="ml-auto text-accent hover:text-accent-hover">
+				Read the docs &rarr;
+			</a>
 		</div>
 	</div>
 </section>

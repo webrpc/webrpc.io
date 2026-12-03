@@ -5,6 +5,9 @@
 	import wordmark from '#lib/assets/webrpc-wordmark.svg';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
+	let { stars }: { stars: number } = $props();
+	const starCount = $derived(stars.toLocaleString('en-US'));
+
 	// `route` is the path the link owns; hash-only links have none and are never "current".
 	// Landing sections hide on phones; the docs header keeps only Docs, search and GitHub.
 	const links = [
@@ -49,9 +52,21 @@
 			{/each}
 			<a
 				href="https://github.com/webrpc/webrpc"
-				class="inline-flex min-h-11 items-center rounded-[10px] border border-ghost-line px-4 py-2 hover:border-accent hover:text-accent"
+				aria-label="GitHub, {starCount} stars"
+				class="inline-flex min-h-11 items-center gap-2.5 rounded-[10px] border border-ghost-line px-4 py-2 hover:border-accent hover:text-accent"
 			>
 				GitHub
+				<span
+					aria-hidden="true"
+					class="inline-flex items-center gap-1.5 border-l border-ghost-line pl-2.5 text-[15px] text-on-dark-muted"
+				>
+					<svg viewBox="0 0 24 24" width="15" height="15" class="fill-accent">
+						<path
+							d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"
+						/>
+					</svg>
+					{starCount}
+				</span>
 			</a>
 		</nav>
 	</div>

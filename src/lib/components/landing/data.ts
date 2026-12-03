@@ -1,8 +1,5 @@
 import { resolve } from '$app/paths';
 
-export const languagesBoth = ['Go', 'TypeScript', 'JavaScript', 'Python'];
-export const languagesClient = ['Kotlin', 'Dart', 'Swift', 'C#'];
-
 export const targets = [
 	{ name: 'golang', runtime: 'Go 1.24+', client: 'Yes', server: 'Yes' },
 	{ name: 'typescript', runtime: 'TypeScript, ES2022+', client: 'Yes', server: 'Yes' },

@@ -4,7 +4,7 @@
 	import Header from '#lib/components/Header.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -22,7 +22,7 @@
 	>
 		Skip to content
 	</a>
-	<Header />
+	<Header stars={data.stars} />
 	<main id="main" class="flex-1">
 		{@render children()}
 	</main>
