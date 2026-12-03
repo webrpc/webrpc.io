@@ -33,5 +33,5 @@
 			</a>
 		</p>
 	</div>
-	<CodePanel html={samples['schema.ridl']} class="min-w-0 flex-[1_1_480px]" />
+	<CodePanel caption="types.ridl" html={samples['schema.ridl']} class="min-w-0 flex-[1_1_480px]" />
 </section>

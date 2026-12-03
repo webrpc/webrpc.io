@@ -8,15 +8,21 @@ struct Pet
   - status: PetStatus
   - tags: []string
   - traits: map<string,string>
-  - bornAt?: timestamp
+  - bornAt?: timestamp            # ? marks an optional field
     + go.tag.db = born_at
 
-struct UploadPhotoRequest
-  - petId: PetID
-  - photo: file
+enum PetStatus: uint32
+  - AVAILABLE = 1
+  - ADOPTED = 2
 
-service PetStore
-  - CreatePet(CreatePetRequest) => (CreatePetResponse)
-  - UploadPhoto(UploadPhotoRequest) => (UploadPhotoResponse)
-  - DownloadPhoto(DownloadPhotoRequest) => (file)
-  - WatchPets(WatchPetsRequest) => stream (PetEvent)
+struct GetPetRequest
+  - id: PetID
+
+struct GetPetResponse
+  - pet: Pet
+
+# Pushed to clients on the WatchPets stream
+struct PetEvent
+  - pet: Pet
+
+error 1000 PetNotFound "Pet not found" HTTP 404
