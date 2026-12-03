@@ -15,9 +15,17 @@
 			RIDL is the schema language of webrpc. Structs, enums, services and errors, with a type system
 			borrowed from Go and TypeScript. No field numbers, no YAML nesting, no annotations soup.
 		</p>
-		<ul class="m-0 flex flex-col gap-2.5 pl-5 text-body">
+		<ul class="m-0 flex list-disc flex-col gap-2.5 pl-5 text-body marker:text-accent">
 			<li>
 				Optional fields with <code class="inline-code">?</code>, lists, nested maps, typed aliases
+			</li>
+			<li>
+				<a href="#errors" class="text-accent-strong underline">Typed errors</a> with a code, message and
+				HTTP status
+			</li>
+			<li>
+				<code class="inline-code">stream</code> responses to
+				<a href="#streaming" class="text-accent-strong underline">push events</a> to clients
 			</li>
 			<li><code class="inline-code">import</code> to split large APIs across files</li>
 			<li>
