@@ -23,13 +23,12 @@
 		<h1
 			class="m-0 text-[clamp(34px,4vw,52px)] leading-[1.05] font-semibold tracking-[-0.02em] text-fg"
 		>
-			Write the schema.<br />
-			Generate the rest<span class="text-accent">.</span>
+			Never write an API client again<span class="text-accent">.</span>
 		</h1>
 		<p class="m-0 max-w-[520px] text-[21px] text-body">
-			<strong class="font-semibold text-fg">Web first. SDK first.</strong> Codegen for the whole API
-			lifecycle. One schema file becomes typed servers, typed clients, docs and an OpenAPI spec, all
-			speaking plain JSON over HTTP.
+			<strong class="font-semibold text-fg">Write the schema. Generate the rest.</strong> Codegen
+			for the whole API lifecycle. One schema file becomes typed servers, typed clients, docs and an
+			OpenAPI spec, all speaking plain JSON over HTTP.
 			<span class="text-fg">
 				And yes, you generate the <a href="#rest" class="text-accent-strong underline">REST</a> too.
 			</span>
