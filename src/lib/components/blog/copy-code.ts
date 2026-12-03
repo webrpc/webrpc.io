@@ -7,14 +7,16 @@ export function copyCodeButtons(announce: (message: string) => void) {
 		// A clipboard write can resolve after the article unmounts; late results must not touch the DOM.
 		let aborted = false;
 
-		// Shows a short status in the button, then restores "Copy".
-		const flash = (button: HTMLButtonElement, label: string) => {
+		// Shows the copied or failed state on the icon button, then restores it.
+		const flash = (button: HTMLButtonElement, state: 'copied' | 'failed') => {
 			clearTimeout(timers.get(button));
-			button.textContent = label;
+			button.dataset.state = state;
+			button.ariaLabel = state === 'copied' ? 'Copied' : 'Copy failed';
 			timers.set(
 				button,
 				setTimeout(() => {
-					button.textContent = 'Copy';
+					delete button.dataset.state;
+					button.ariaLabel = 'Copy code';
 					timers.delete(button);
 				}, COPIED_MS)
 			);
@@ -31,13 +33,13 @@ export function copyCodeButtons(announce: (message: string) => void) {
 				await navigator.clipboard.writeText(code.textContent ?? '');
 			} catch {
 				if (aborted) return;
-				flash(button, 'Copy failed');
+				flash(button, 'failed');
 				announce('Copy failed. Select the code and copy it by hand.');
 				return;
 			}
 			if (aborted) return;
 
-			flash(button, 'Copied');
+			flash(button, 'copied');
 			announce('Code copied to clipboard');
 		};
 

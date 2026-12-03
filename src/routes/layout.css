@@ -174,28 +174,41 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	padding: 6px 8px 6px 20px;
+	min-height: 40px;
+	padding: 0 4px 0 16px;
 	border-bottom: 1px solid var(--color-code-border);
-	font-family: var(--font-mono);
 	font-size: 13px;
-	color: var(--color-code-muted);
+	color: var(--color-on-dark-muted);
 }
 
+/* Matches the landing page's copy button: a quiet icon that turns orange. */
 .post-prose figure.code button.copy {
-	min-height: 44px;
-	padding: 0 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin-left: auto;
+	padding: 0;
 	background: transparent;
-	border: 1px solid var(--color-ghost-line);
+	border: 0;
 	border-radius: 8px;
-	color: var(--color-code-fg);
-	font-family: var(--font-mono);
-	font-size: 13px;
+	color: var(--color-code-muted);
 	cursor: pointer;
 }
 
-.post-prose figure.code button.copy:hover {
-	border-color: var(--color-accent);
+.post-prose figure.code button.copy:hover,
+.post-prose figure.code button.copy[data-state='copied'] {
 	color: var(--color-accent);
+}
+
+.post-prose figure.code button.copy .icon-copied,
+.post-prose figure.code button.copy[data-state='copied'] .icon-copy {
+	display: none;
+}
+
+.post-prose figure.code button.copy[data-state='copied'] .icon-copied {
+	display: block;
 }
 
 .post-prose figure.code :focus-visible {
