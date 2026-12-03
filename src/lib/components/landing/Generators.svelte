@@ -23,7 +23,7 @@
 	</div>
 	<div class="flex flex-wrap gap-5">
 		<CodePanel
-			caption="main.go.tmpl: a complete generator, written as a Go template"
+			caption="markdown.go.tmpl: a Markdown generator in one Go template"
 			html={samples['generatorTemplate']}
 			class="min-w-0 flex-[1_1_420px]"
 		/>
