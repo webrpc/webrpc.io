@@ -22,9 +22,11 @@
 		In production since 2019
 	</p>
 	<div class="flex flex-col gap-4.5 border-y border-line py-7">
-		<p class="m-0 text-[22px] font-medium text-fg">
-			Servers and clients for the languages you ship
-		</p>
+		<h2
+			class="m-0 text-[clamp(30px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
+		>
+			One schema, every language you ship
+		</h2>
 
 		<div class="flow">
 			<div class="col-span-full flex flex-col items-center">
