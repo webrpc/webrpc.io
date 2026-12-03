@@ -20,11 +20,6 @@
 			files that walk the schema, the same templating you know from Hugo and Helm. The official ones are
 			embedded in the binary. Yours can live in a local folder or any Git repo.
 		</p>
-		<p class="m-0">
-			<a href={docsHref('write-your-own/template-basics')} class="text-accent-strong underline">
-				Write your own generator →
-			</a>
-		</p>
 	</div>
 	<div class="flex flex-wrap gap-5">
 		<CodePanel
@@ -99,6 +94,11 @@
 			</tbody>
 		</table>
 	</div>
+	<p class="m-0">
+		<a href={docsHref('write-your-own/template-basics')} class="text-accent-strong underline">
+			Write your own generator →
+		</a>
+	</p>
 </section>
 
 <section class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-x-14 gap-y-8 px-6 py-14">
