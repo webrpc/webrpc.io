@@ -2,7 +2,6 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import DocsSearch from '#lib/components/docs/DocsSearch.svelte';
-	import mark from '#lib/assets/webrpc-mark.svg';
 	import wordmark from '#lib/assets/webrpc-wordmark.svg';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
@@ -29,9 +28,8 @@
 		<a
 			href={resolve('/')}
 			aria-label="webrpc home"
-			class="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md"
+			class="flex min-h-11 shrink-0 items-center rounded-md"
 		>
-			<img src={mark} alt="" width="30" height="30" />
 			<img src={wordmark} alt="webrpc" height="26" class="h-[26px] w-auto" />
 		</a>
 		{#if onDocs}

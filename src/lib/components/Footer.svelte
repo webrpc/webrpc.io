@@ -10,8 +10,10 @@
 	<div
 		class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-7 gap-y-4 px-6 py-8 text-[15px]"
 	>
-		<img src={mark} alt="" width="22" height="22" />
-		<span>webrpc v{WEBRPC_VERSION} · MIT</span>
+		<div class="flex items-center gap-2.5">
+			<img src={mark} alt="" width="22" height="22" class="shrink-0" />
+			<span>webrpc v{WEBRPC_VERSION} · MIT</span>
+		</div>
 		<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-1 sm:ml-auto">
 			<a href={resolve('/docs')} class="inline-flex min-h-11 items-center px-2 hover:text-accent">
 				Docs
