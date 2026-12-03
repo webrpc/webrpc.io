@@ -2,9 +2,12 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { DocGroup } from '#lib/docs/types.ts';
+	import DocsSearch from '#lib/components/docs/DocsSearch.svelte';
 
 	let { groups }: { groups: DocGroup[] } = $props();
 </script>
+
+<DocsSearch class="mb-7 w-full" />
 
 {#each groups as group (group.slug)}
 	<div class="mb-7">

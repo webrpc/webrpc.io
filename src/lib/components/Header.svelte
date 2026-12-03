@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import DocsSearch from '#lib/components/docs/DocsSearch.svelte';
 	import wordmark from '#lib/assets/webrpc-wordmark.svg';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
@@ -9,7 +8,7 @@
 	const starCount = $derived(stars.toLocaleString('en-US'));
 
 	// `route` is the path the link owns; hash-only links have none and are never "current".
-	// Landing sections hide on phones; the docs header keeps only Docs, search and GitHub.
+	// Landing sections hide on phones; the docs header keeps only Docs and GitHub.
 	const links = [
 		{ href: resolve('/docs'), label: 'Docs', route: '/docs' },
 		{ href: resolve('/#agents'), label: 'Agents', phoneHidden: true },
@@ -18,8 +17,6 @@
 		{ href: resolve('/#benchmarks'), label: 'Benchmarks', phoneHidden: true },
 		...(BLOG_ENABLED ? [{ href: resolve('/blog'), label: 'Blog', route: '/blog' }] : [])
 	];
-
-	const onDocs = $derived(page.url.pathname === '/docs' || page.url.pathname.startsWith('/docs/'));
 
 	const isCurrent = (route: string | undefined) =>
 		route !== undefined &&
@@ -35,9 +32,6 @@
 		>
 			<img src={wordmark} alt="webrpc" height="26" class="h-[26px] w-auto" />
 		</a>
-		{#if onDocs}
-			<DocsSearch class="w-full sm:max-w-[420px] sm:flex-1" />
-		{/if}
 		<nav aria-label="Main" class="ml-auto flex flex-wrap items-center gap-x-7 gap-y-1 text-base">
 			{#each links as link (link.label)}
 				<a

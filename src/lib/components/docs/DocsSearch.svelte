@@ -30,6 +30,7 @@
 	let { class: className = '' }: { class?: string } = $props();
 
 	let query = $state('');
+	let inputEl = $state<HTMLInputElement | null>(null);
 	let open = $state(false);
 	let active = $state(-1);
 	let status = $state<Status>('idle');
@@ -119,6 +120,25 @@
 		void goto(`${resolve('/docs/[...path]', { path: hit.route })}${hit.hash}`);
 	}
 
+	// Only the instance that is on screen takes the shortcut; the phone and desktop navs both render one.
+	function onwindowkeydown(event: KeyboardEvent) {
+		if (event.defaultPrevented || !inputEl || inputEl.offsetParent === null) return;
+		const target = event.target;
+		if (
+			target instanceof HTMLElement &&
+			(target.isContentEditable ||
+				target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]'))
+		)
+			return;
+		const isSlash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
+		const isCmdK =
+			(event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
+		if (!isSlash && !isCmdK) return;
+		event.preventDefault();
+		inputEl.focus();
+		inputEl.select();
+	}
+
 	function onkeydown(event: KeyboardEvent) {
 		if (event.key === 'ArrowDown') {
 			event.preventDefault();
@@ -141,9 +161,12 @@
 	}
 </script>
 
+<svelte:window onkeydown={onwindowkeydown} />
+
 <div class="relative {className}" {onfocusout}>
 	<label for="{uid}-input" class="sr-only">Search the docs</label>
 	<input
+		bind:this={inputEl}
 		id="{uid}-input"
 		type="search"
 		role="combobox"
@@ -159,12 +182,22 @@
 		{onfocus}
 		{oninput}
 		{onkeydown}
-		class="min-h-11 w-full rounded-[10px] border border-panel-line bg-panel px-3.5 text-[15px] text-mist placeholder:text-on-dark-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+		class="min-h-11 w-full rounded-[10px] border border-panel-line bg-panel px-3.5 text-[15px] text-mist placeholder:text-on-dark-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent {query
+			? ''
+			: 'lg:pr-9'}"
 	/>
+	{#if !query}
+		<kbd
+			aria-hidden="true"
+			class="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-ghost-line px-1.5 font-mono text-xs text-on-dark-muted lg:block"
+		>
+			/
+		</kbd>
+	{/if}
 
 	{#if showList}
 		<div
-			class="absolute top-full right-0 left-0 z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-[10px] border border-panel-line bg-panel p-1.5 shadow-lg"
+			class="absolute top-full left-0 z-50 mt-2 max-h-[70vh] w-[min(420px,calc(100vw-2rem))] overflow-y-auto rounded-[10px] border border-panel-line bg-panel p-1.5 shadow-lg"
 		>
 			{#if status === 'loading'}
 				<p id={statusId} role="status" class="px-3 py-2 text-sm text-on-dark-muted">
