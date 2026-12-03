@@ -2,6 +2,7 @@
 type PetStoreServer interface {
     GetPet(ctx context.Context, req GetPetRequest) (*GetPetResponse, error)
     ListPets(ctx context.Context, req ListPetsRequest) (*ListPetsResponse, error)
+    CreatePet(ctx context.Context, req CreatePetRequest) (*CreatePetResponse, error)
     AdoptPet(ctx context.Context, req AdoptPetRequest) (*AdoptPetResponse, error)
     WatchPets(ctx context.Context, req WatchPetsRequest, stream WatchPetsStreamWriter) error
 }
@@ -10,7 +11,7 @@ type PetStoreServer interface {
 func (s *Server) GetPet(
     ctx context.Context, req proto.GetPetRequest,
 ) (*proto.GetPetResponse, error) {
-    pet, err := s.db.FindPet(ctx, req.Id)
+    pet, err := s.db.GetPet(ctx, req.Id)
     if err != nil {
         return nil, proto.ErrPetNotFound.WithCause(err)
     }

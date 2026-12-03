@@ -4,7 +4,7 @@
 +     + error PetNotFound
 +
 + struct RenamePetRequest
-+   - id: uint64
++   - id: PetID
 +   - name: string
 +
 + struct RenamePetResponse

@@ -7,5 +7,6 @@ import "types.ridl"
 service PetStore
   - GetPet(GetPetRequest) => (GetPetResponse)
   - ListPets(ListPetsRequest) => (ListPetsResponse)
+  - CreatePet(CreatePetRequest) => (CreatePetResponse)
   - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
   - WatchPets(WatchPetsRequest) => stream (PetEvent)

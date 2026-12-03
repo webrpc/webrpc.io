@@ -3,10 +3,10 @@ import "../model/ids.ridl"
 import "../model/page.ridl"
 import "../model/pet.ridl"
 
-service Pets
-  - List(ListPetsRequest) => (ListPetsResponse)
+service PetStore
+  - ListPets(ListPetsRequest) => (ListPetsResponse)
     + @access = public
-  - Adopt(AdoptPetRequest) => (AdoptPetResponse)
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
     + @access = user
     + error PetNotFound|AlreadyAdopted
 

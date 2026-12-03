@@ -1,7 +1,7 @@
 func (s *Server) AdoptPet(
     ctx context.Context, req proto.AdoptPetRequest,
 ) (*proto.AdoptPetResponse, error) {
-    pet, err := s.db.FindPet(ctx, req.Id)
+    pet, err := s.db.GetPet(ctx, req.Id)
     if err != nil {
         return nil, proto.ErrPetNotFound.WithCause(err)
     }

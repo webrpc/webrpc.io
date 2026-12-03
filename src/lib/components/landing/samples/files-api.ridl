@@ -2,7 +2,7 @@ struct UploadPhotoRequest
   - petId: PetID
   - photo: file
 
-service PetStore
+service PetPhotos
   - UploadPhoto(UploadPhotoRequest) => (UploadPhotoResponse)
   - DownloadPhoto(DownloadPhotoRequest) => (file)
     + error PetNotFound
