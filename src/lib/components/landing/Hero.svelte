@@ -31,7 +31,7 @@
 		curl: 'curl -fsSL https://webrpc.io/install.sh | sh',
 		nix: 'nix profile install github:webrpc/webrpc',
 		go: 'go get -tool github.com/webrpc/webrpc/cmd/webrpc-gen',
-		agents: 'webrpc-gen -skill'
+		agents: 'npx skills add webrpc/webrpc'
 	};
 	// The Agents tab shows two commands; the copy button still copies only the first.
 	let install = $state('brew');
@@ -104,12 +104,12 @@
 					tabindex="0"
 					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg">{#if install === 'agents'}<span
 							class="text-code-muted select-none"
-							>$ </span>webrpc-gen -skill
+							>$ </span>npx skills add webrpc/webrpc
 
 <span class="text-code-muted"># or</span>
 <span
 							class="text-code-muted select-none"
-							>$ </span>npx skills add webrpc/webrpc{:else}<span class="text-code-muted select-none"
+							>$ </span>webrpc-gen -skill{:else}<span class="text-code-muted select-none"
 							>$ </span>{installCommands[install]}{/if}</pre>
 				<button
 					type="button"
