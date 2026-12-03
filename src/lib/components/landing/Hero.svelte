@@ -35,10 +35,10 @@
 			</span>
 		</p>
 		<p class="m-0 max-w-[520px] text-[17px] text-body">
-			Works really well with AI agents. They edit the schema, and codegen writes the rest in a few
-			hundred milliseconds, <a href="#agents" class="text-accent-strong underline">
-				at zero tokens
-			</a>.
+			<strong class="font-semibold text-fg">Never write an API client again.</strong> Neither will
+			your AI agents. They edit the schema, and codegen writes the rest in a few hundred
+			milliseconds,
+			<a href="#agents" class="text-accent-strong underline">at zero tokens</a>.
 		</p>
 		<div class="flex flex-wrap gap-3">
 			<a
