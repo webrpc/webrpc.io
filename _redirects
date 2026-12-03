@@ -1,1 +1,2 @@
-# No retired URLs to redirect yet.
+# The install script lives in the webrpc repo, so it ships with the binaries it installs.
+/install.sh  https://raw.githubusercontent.com/webrpc/webrpc/master/scripts/install.sh  302
