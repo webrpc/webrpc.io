@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import wordmark from '#lib/assets/webrpc-wordmark.svg';
+	import BraceText from '#lib/components/BraceText.svelte';
 	import { BLOG_ENABLED } from '#lib/site.ts';
 
 	let { stars }: { stars: number } = $props();
@@ -37,11 +38,15 @@
 				<a
 					href={link.href}
 					aria-current={isCurrent(link.route) ? 'page' : undefined}
-					class="inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:underline {link.phoneHidden
+					class="inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:text-mist {link.phoneHidden
 						? 'max-sm:hidden'
 						: ''}"
 				>
-					{link.label}
+					{#if isCurrent(link.route)}
+						<BraceText valueClass="">{link.label}</BraceText>
+					{:else}
+						{link.label}
+					{/if}
 				</a>
 			{/each}
 			<a
