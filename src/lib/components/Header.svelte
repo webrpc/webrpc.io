@@ -91,6 +91,8 @@
 		width: 0.17em;
 		height: 0.17em;
 		margin-left: 0.03em;
+		/* JetBrains Mono Bold's } reaches 0.11em below the baseline; the dot's bottom matches it. */
+		vertical-align: -0.11em;
 		border-radius: 50%;
 		background: var(--color-accent);
 	}
