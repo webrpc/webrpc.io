@@ -49,7 +49,7 @@ In your own flake, add `github:webrpc/webrpc` as an input and use `packages.<sys
 Install the binary with `go install`:
 
 ```sh title="terminal"
-go install -ldflags="-s -w -X github.com/webrpc/webrpc.VERSION=vX.Y.Z" github.com/webrpc/webrpc/cmd/webrpc-gen@vX.Y.Z
+CGO_ENABLED=0 go install -ldflags="-s -w -X github.com/webrpc/webrpc.VERSION=vX.Y.Z" github.com/webrpc/webrpc/cmd/webrpc-gen@vX.Y.Z
 ```
 
 In a Go project, pin the tool in `go.mod` with `go get -tool`:
