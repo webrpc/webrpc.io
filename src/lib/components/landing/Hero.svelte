@@ -29,9 +29,7 @@
 		<p class="m-0 max-w-[520px] text-[21px] text-body">
 			<strong class="font-semibold text-fg">Web first. SDK first.</strong> One schema file becomes
 			typed servers and clients, docs and an OpenAPI spec, all speaking plain JSON over HTTP.
-			<span class="text-fg">
-				Generate the <a href="#rest" class="text-accent-strong underline">REST</a>.
-			</span>
+			Generate the <a href="#rest" class="text-accent-strong underline">REST</a>.
 		</p>
 		<p class="m-0 max-w-[520px] text-[17px] text-body">
 			<strong class="font-semibold text-fg">Never write an API client again.</strong> Neither will
