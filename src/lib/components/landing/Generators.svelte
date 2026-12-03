@@ -1,7 +1,7 @@
 <script lang="ts">
 	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { targets } from './data';
+	import { docsHref, targets } from './data';
 </script>
 
 <section id="generators" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-14">
@@ -19,6 +19,11 @@
 			</code>
 			files that walk the schema, the same templating you know from Hugo and Helm. The official ones are
 			embedded in the binary. Yours can live in a local folder or any Git repo.
+		</p>
+		<p class="m-0">
+			<a href={docsHref('write-your-own/template-basics')} class="text-accent-strong underline">
+				Write your own generator →
+			</a>
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-5">
