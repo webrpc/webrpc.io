@@ -38,15 +38,11 @@
 				<a
 					href={link.href}
 					aria-current={isCurrent(link.route) ? 'page' : undefined}
-					class="inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:text-mist {link.phoneHidden
+					class="group inline-flex min-h-11 items-center rounded-md px-2 hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:underline {link.phoneHidden
 						? 'max-sm:hidden'
 						: ''}"
 				>
-					{#if isCurrent(link.route)}
-						<BraceText valueClass="">{link.label}</BraceText>
-					{:else}
-						{link.label}
-					{/if}
+					<BraceText reveal valueClass="">{link.label}</BraceText>
 				</a>
 			{/each}
 			<a
