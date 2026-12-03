@@ -145,18 +145,7 @@ export const contributors = [
 	{ name: 'Lukas Jenicek', github: 'LukasJenicek', commits: 28 },
 	{ name: 'Alex Guerrieri', github: 'klaidliadon', commits: 20 },
 	{ name: 'David Sedláček', github: 'david-littlefarmer', commits: 4 },
-	{ name: '', github: 'tolgahan-arikan', commits: 3 },
-	{ name: 'Alexander Kolberg', github: 'AlexanderKolberg', commits: 2 },
-	{ name: 'Austin Milt', github: 'austinmilt', commits: 2 },
-	{ name: 'Pieter Lazzaro', github: 'pieter-lazzaro', commits: 2 },
-	{ name: '', github: 'paulxuca', commits: 2 },
-	{ name: 'Corban Brook', github: 'corbanbrook', commits: 1 },
-	{ name: 'Maciej Lisiewski', github: 'c2h5oh', commits: 1 },
-	{ name: 'Otto Bretz', github: 'ottob', commits: 1 },
-	{ name: 'Robert Coie', github: 'rapropos', commits: 1 },
-	{ name: 'Robert Ford', github: 'robfordww', commits: 1 },
-	{ name: '', github: 'miguelmota', commits: 1 },
-	{ name: '', github: 'nuharaf', commits: 1 }
+	{ name: '', github: 'tolgahan-arikan', commits: 3 }
 ];
 
 // Docs pages live at /docs/<group>/<page>, from the sidebar titles in kebab case.

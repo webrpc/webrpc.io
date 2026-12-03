@@ -47,23 +47,6 @@
 				</tbody>
 			</table>
 		</div>
-		<h2 class="m-0 mt-6 text-[26px] leading-[1.2] font-semibold text-fg">
-			Standing on Twirp and gRPC
-		</h2>
-		<p class="m-0 text-body">
-			Thank you to the <a
-				href="https://github.com/twitchtv/twirp"
-				class="text-accent-strong underline"
-			>
-				Twirp authors
-			</a>. Much of the webrpc Go library comes from the Twirp project.
-		</p>
-		<p class="m-0 text-body">
-			Thank you to the <a href="https://grpc.io" class="text-accent-strong underline">
-				gRPC authors
-			</a> for the overall architecture: generating the bindings between client and server from one common
-			schema.
-		</p>
 	</div>
 	<div class="flex min-w-0 flex-[1_1_400px] flex-col gap-4">
 		<h2 class="m-0 text-[26px] leading-[1.2] font-semibold text-fg">Contributors</h2>
