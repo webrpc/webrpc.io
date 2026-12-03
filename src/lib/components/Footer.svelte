@@ -16,7 +16,7 @@
 			<a
 				href="https://github.com/webrpc/webrpc/releases/tag/v{version}"
 				aria-label="webrpc v{version} release notes"
-				class="text-[19px] text-mist hover:text-accent"
+				class="text-mist hover:text-accent"
 			>
 				<BraceText>v{version}</BraceText>
 			</a>
