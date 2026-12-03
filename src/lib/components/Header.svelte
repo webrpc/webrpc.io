@@ -53,12 +53,12 @@
 			<a
 				href="https://github.com/webrpc/webrpc"
 				aria-label="GitHub, {starCount} stars"
-				class="inline-flex min-h-11 items-center gap-2.5 rounded-[10px] border border-ghost-line px-4 py-2 hover:border-accent hover:text-accent"
+				class="group inline-flex min-h-11 items-center gap-2.5 rounded-[10px] border border-ghost-line px-4 py-2 text-mist transition-[border-color,color] duration-[120ms] ease-out hover:border-accent focus-visible:border-accent motion-reduce:transition-none"
 			>
 				GitHub
 				<span
 					aria-hidden="true"
-					class="inline-flex items-center gap-1.5 border-l border-ghost-line pl-2.5 text-[15px] text-on-dark-muted"
+					class="inline-flex items-center gap-1.5 border-l border-ghost-line pl-2.5 text-[15px] text-on-dark-body transition-colors duration-[120ms] ease-out group-hover:text-mist group-focus-visible:text-mist motion-reduce:transition-none"
 				>
 					<svg viewBox="0 0 24 24" width="15" height="15" class="fill-accent">
 						<path
