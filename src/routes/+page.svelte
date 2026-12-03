@@ -13,6 +13,7 @@
 	import Mount from '#lib/components/landing/Mount.svelte';
 	import OpenApi from '#lib/components/landing/OpenApi.svelte';
 	import Production from '#lib/components/landing/Production.svelte';
+	import BackToTop from '#lib/components/landing/BackToTop.svelte';
 	import Rest from '#lib/components/landing/Rest.svelte';
 	import Ridl from '#lib/components/landing/Ridl.svelte';
 	import SchemaTree from '#lib/components/landing/SchemaTree.svelte';
@@ -44,3 +45,4 @@
 <Benchmarks />
 <Credits />
 <CallToAction />
+<BackToTop />
