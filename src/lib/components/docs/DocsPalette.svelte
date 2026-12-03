@@ -10,19 +10,14 @@
 		palette,
 		takeReturnFocus
 	} from '#lib/components/docs/docs-palette.svelte.ts';
-	import {
-		createSearchIndex,
-		matchingHeading,
-		SEARCH_OPTIONS,
-		type SearchHeading,
-		type SearchRecord
-	} from '#lib/docs/search-index.ts';
+	import { createSearchIndex, searchSections, type SearchRecord } from '#lib/docs/search-index.ts';
 
 	type Hit = {
 		id: string;
 		route: string;
 		hash: string;
 		title: string;
+		heading: string;
 		group: string;
 		snippet: string;
 	};
@@ -49,25 +44,15 @@
 
 	const results = $derived.by((): Hit[] => {
 		if (!index || trimmed === '') return [];
-		return index
-			.search(trimmed, SEARCH_OPTIONS.searchOptions)
-			.slice(0, MAX_RESULTS)
-			.map((hit) => {
-				const url = String(hit.id);
-				const description = String(hit.description ?? '');
-				const text = String(hit.text ?? '');
-				const route = url.slice('/docs/'.length);
-				// A heading match lands on that section; otherwise on the top of the page.
-				const heading = matchingHeading((hit.headings ?? []) as SearchHeading[], hit.terms ?? []);
-				return {
-					id: url,
-					route,
-					hash: heading ? `#${heading.id}` : '',
-					title: String(hit.title),
-					group: String(hit.group),
-					snippet: snippetOf(description || text)
-				};
-			});
+		return searchSections(index, trimmed, MAX_RESULTS).map((hit) => ({
+			id: hit.id,
+			route: hit.url.slice('/docs/'.length),
+			hash: hit.hash ? `#${hit.hash}` : '',
+			title: hit.pageTitle,
+			heading: hit.heading,
+			group: hit.group,
+			snippet: snippetOf(hit.heading ? hit.text : hit.description || hit.text)
+		}));
 	});
 
 	const showResults = $derived(status === 'ready' && results.length > 0);
@@ -257,7 +242,11 @@
 							}}
 						>
 							<span class="flex items-baseline justify-between gap-3">
-								<span class="font-medium">{hit.title}</span>
+								<span class="font-medium">
+									{hit.title}{#if hit.heading}<span class="text-on-dark-muted">
+											›
+										</span>{hit.heading}{/if}
+								</span>
 								<span class="shrink-0 text-xs text-on-dark-muted">{hit.group}</span>
 							</span>
 							{#if hit.snippet}

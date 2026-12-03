@@ -1,8 +1,8 @@
 import type { DocPage } from '#lib/docs/types.ts';
-import type { SearchHeading, SearchRecord } from '#lib/docs/search-index.ts';
+import type { SearchRecord } from '#lib/docs/search-index.ts';
 
-/** Enough for a page's opening paragraphs; longer bodies only add index size. */
-export const MAX_TEXT_LENGTH = 2000;
+/** Enough for a section's opening paragraphs; longer bodies only add index size. */
+export const MAX_TEXT_LENGTH = 1200;
 
 const NAMED_ENTITIES: Record<string, string> = {
 	amp: '&',
@@ -34,28 +34,45 @@ export function stripMarkup(html: string): string {
 	return decodeEntities(withoutTags).replace(/\s+/g, ' ').trim();
 }
 
-/** Heading ids and text from the rendered HTML: every h2 and h3, in order. */
-export function headingsOf(html: string): SearchHeading[] {
-	const headings: SearchHeading[] = [];
-	for (const match of html.matchAll(/<h[23]\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h[23]>/gi)) {
-		const text = stripMarkup(match[2]);
-		if (text) headings.push({ id: match[1], text });
-	}
-	return headings;
-}
-
 /** Drops the code-block Copy buttons, whose label is UI chrome, not page text. */
 function withoutCopyButtons(html: string): string {
 	return html.replace(/<button\b[\s\S]*?<\/button>/gi, '');
 }
 
+const H2 = /<h2\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi;
+
+/** One record per page intro (before the first h2) and one per h2 section, h3s included. */
 export function buildSearchRecords(pages: DocPage[]): SearchRecord[] {
-	return pages.map((page) => ({
-		url: `/docs/${page.route}`,
-		title: page.title,
-		group: page.group.title,
-		description: page.description ?? '',
-		headings: headingsOf(page.html),
-		text: stripMarkup(withoutCopyButtons(page.html)).slice(0, MAX_TEXT_LENGTH)
-	}));
+	return pages.flatMap((page) => {
+		const url = `/docs/${page.route}`;
+		const html = withoutCopyButtons(page.html);
+		const base = { url, pageTitle: page.title, group: page.group.title };
+		const h2s = [...html.matchAll(H2)];
+		const introEnd = h2s[0]?.index ?? html.length;
+		const records: SearchRecord[] = [
+			{
+				...base,
+				id: url,
+				hash: '',
+				heading: '',
+				description: page.description ?? '',
+				text: stripMarkup(html.slice(0, introEnd)).slice(0, MAX_TEXT_LENGTH)
+			}
+		];
+		h2s.forEach((match, n) => {
+			const heading = stripMarkup(match[2]);
+			if (!heading) return;
+			const end = h2s[n + 1]?.index ?? html.length;
+			const body = html.slice(match.index + match[0].length, end);
+			records.push({
+				...base,
+				id: `${url}#${match[1]}`,
+				hash: match[1],
+				heading,
+				description: '',
+				text: stripMarkup(body).slice(0, MAX_TEXT_LENGTH)
+			});
+		});
+		return records;
+	});
 }
