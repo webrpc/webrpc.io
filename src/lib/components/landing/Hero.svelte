@@ -27,17 +27,15 @@
 			Generate the rest<span class="text-accent">.</span>
 		</h1>
 		<p class="m-0 max-w-[520px] text-[21px] text-body">
-			<strong class="font-semibold text-fg">Web first. SDK first.</strong> Codegen for the whole API
-			lifecycle. One schema file becomes typed servers, typed clients, docs and an OpenAPI spec, all
-			speaking plain JSON over HTTP.
+			<strong class="font-semibold text-fg">Web first. SDK first.</strong> One schema file becomes
+			typed servers and clients, docs and an OpenAPI spec, all speaking plain JSON over HTTP.
 			<span class="text-fg">
-				Generate the <a href="#rest" class="text-accent-strong underline">REST</a> too.
+				Generate the <a href="#rest" class="text-accent-strong underline">REST</a>.
 			</span>
 		</p>
 		<p class="m-0 max-w-[520px] text-[17px] text-body">
 			<strong class="font-semibold text-fg">Never write an API client again.</strong> Neither will
-			your AI agents. They edit the schema, and codegen writes the rest in a few hundred
-			milliseconds,
+			your AI agents: they edit the schema, and codegen does the rest in milliseconds,
 			<a href="#agents" class="text-accent-strong underline">at zero tokens</a>.
 		</p>
 		<div class="flex flex-wrap gap-3">
@@ -46,12 +44,6 @@
 				class="inline-flex min-h-11 items-center rounded-[10px] bg-accent px-5.5 font-semibold text-ink hover:bg-accent-hover"
 			>
 				Get started
-			</a>
-			<a
-				href="#schema"
-				class="inline-flex min-h-11 items-center rounded-[10px] border border-line-strong px-5.5 text-fg hover:border-accent-strong"
-			>
-				See the schema
 			</a>
 		</div>
 		<div
@@ -63,9 +55,8 @@
 				> brew install webrpc/tap/webrpc-gen</pre>
 		</div>
 		<p class="m-0 text-[15px] text-muted">
-			One Go binary. Also via <code class="inline-code">go install</code>, Docker, or a release
-			download. In Go projects it plugs in as a module tool with
-			<code class="inline-code">go get -tool</code>.
+			One Go binary. Also via <code class="inline-code">go install</code>, Docker or a release
+			download. Go projects pin it with <code class="inline-code">go get -tool</code>.
 		</p>
 	</div>
 

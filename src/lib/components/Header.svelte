@@ -10,6 +10,7 @@
 	// Landing sections hide on phones; the docs header keeps only Docs, search and GitHub.
 	const links = [
 		{ href: resolve('/docs'), label: 'Docs', route: '/docs' },
+		{ href: resolve('/#agents'), label: 'Agents', phoneHidden: true },
 		{ href: resolve('/#generators'), label: 'Generators', phoneHidden: true },
 		{ href: resolve('/#compare'), label: 'Compare', phoneHidden: true },
 		{ href: resolve('/#benchmarks'), label: 'Benchmarks', phoneHidden: true },
