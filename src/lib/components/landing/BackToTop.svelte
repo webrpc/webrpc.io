@@ -17,7 +17,7 @@
 	onclick={toTop}
 	tabindex={visible ? 0 : -1}
 	aria-hidden={!visible}
-	class="fixed right-4 bottom-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-fg shadow-lg transition-opacity hover:border-accent-strong hover:text-accent-strong sm:right-6 sm:bottom-6 {visible
+	class="fixed top-4 right-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-fg shadow-lg transition-opacity hover:border-accent-strong hover:text-accent-strong sm:top-6 sm:right-6 {visible
 		? 'opacity-100'
 		: 'pointer-events-none opacity-0'}"
 >
