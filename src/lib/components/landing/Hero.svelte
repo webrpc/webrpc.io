@@ -104,14 +104,13 @@
 					tabindex="0"
 					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg">{#if install === 'agents'}<span
 							class="text-code-muted select-none"
-							>$ </span>webrpc-gen -skill              <span class="text-code-muted"
-							># the skill for your exact version</span
-						>
-<span class="text-code-muted select-none">$ </span>npx skills add webrpc/webrpc   <span
-							class="text-code-muted"># or install it as an agent skill</span
-						>{:else}<span class="text-code-muted select-none">$ </span>{installCommands[
-							install
-						]}{/if}</pre>
+							>$ </span>webrpc-gen -skill
+
+<span class="text-code-muted"># or</span>
+<span
+							class="text-code-muted select-none"
+							>$ </span>npx skills add webrpc/webrpc{:else}<span class="text-code-muted select-none"
+							>$ </span>{installCommands[install]}{/if}</pre>
 				<button
 					type="button"
 					onclick={copyInstall}
