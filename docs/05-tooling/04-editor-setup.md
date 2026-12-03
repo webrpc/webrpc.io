@@ -76,4 +76,4 @@ Add the source to your none-ls setup the same way you add the built-in formatter
 ## Next steps
 
 - [ridl-lsp](/docs/tooling/ridl-lsp) lists the language features and settings.
-- [Coding agents](/docs/tooling/coding-agents) shows how agents use these tools.
+- [Agent skill](/docs/getting-started/agent-skill) shows how coding agents use webrpc.

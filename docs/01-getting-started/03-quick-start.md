@@ -3,6 +3,20 @@ title: Quick start
 description: Generate a Go server and a TypeScript client from one schema, then run both. Takes about five minutes.
 ---
 
+## Using a coding agent?
+
+Paste this prompt into your agent. It installs `webrpc-gen`, reads [the webrpc skill](/docs/getting-started/agent-skill) and does the steps below for you.
+
+```text title="prompt"
+Use webrpc for this project's API.
+Run `webrpc-gen -skill` and follow it.
+If webrpc-gen is not installed, install it with
+`curl -fsSL https://webrpc.io/install.sh | sh`,
+or read https://webrpc.io/SKILL.md
+```
+
+To do it by hand, keep reading.
+
 ## Before you start
 
 - Install [webrpc-gen](/docs/getting-started/install).
@@ -71,5 +85,6 @@ cd webapp && pnpm start   # web app at http://localhost:4444/
 
 ## Next steps
 
+- [Tell your agent about webrpc](/docs/getting-started/agent-skill) so it can do this for you.
 - [Read the examples](/docs/getting-started/examples) for more setups.
 - [Look up the Go options](/docs/generators/go) for your server.
