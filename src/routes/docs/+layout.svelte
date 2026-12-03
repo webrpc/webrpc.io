@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import DocsNav from '#lib/components/docs/DocsNav.svelte';
+	import DocsPalette from '#lib/components/docs/DocsPalette.svelte';
 	import mark from '#lib/assets/webrpc-mark.svg';
 	import type { LayoutProps } from './$types';
 
@@ -27,7 +28,11 @@
 		</nav>
 	</details>
 
-	<nav aria-label="Docs" class="hidden py-14 lg:sticky lg:top-8 lg:block lg:self-start">
+	<!-- Sticky with its own scroll; -ml-4 + pl-4 keeps the pill's left offset from being clipped. -->
+	<nav
+		aria-label="Docs"
+		class="hidden lg:sticky lg:top-8 lg:-ml-4 lg:block lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:pb-14 lg:pl-4"
+	>
 		<DocsNav groups={data.groups} />
 	</nav>
 
@@ -35,3 +40,5 @@
 		{@render children()}
 	</div>
 </div>
+
+<DocsPalette />

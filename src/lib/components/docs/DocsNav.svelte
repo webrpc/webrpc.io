@@ -7,7 +7,10 @@
 	let { groups }: { groups: DocGroup[] } = $props();
 </script>
 
-<DocsSearch class="mb-7 w-full" />
+<!-- On desktop the search stays pinned at the top of the sticky sidebar. -->
+<div class="pb-7 lg:sticky lg:top-0 lg:z-10 lg:bg-page lg:pt-14">
+	<DocsSearch />
+</div>
 
 {#each groups as group (group.slug)}
 	<div class="mb-7">
