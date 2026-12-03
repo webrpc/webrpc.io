@@ -3,7 +3,6 @@ import { highlightCode } from './highlight.ts';
 /** Sample id (as components use it) -> file in components/landing/samples and its shiki language. */
 export const LANDING_SAMPLES: Record<string, { file: string; lang: string }> = {
 	'hero.ridl': { file: 'hero-api.ridl', lang: 'ridl' },
-	'hero.types': { file: 'hero-types.ridl', lang: 'ridl' },
 	'hero.go': { file: 'hero-server.go', lang: 'go' },
 	'hero.ts': { file: 'hero-client.ts', lang: 'typescript' },
 	'hero.curl': { file: 'hero-curl.sh', lang: 'bash' },
