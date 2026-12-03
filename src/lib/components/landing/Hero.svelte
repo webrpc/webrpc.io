@@ -17,6 +17,18 @@
 		curl: samples['hero.curl']
 	});
 	let selected = $state('ridl');
+
+	const installTabs = [
+		{ id: 'brew', label: 'Homebrew' },
+		{ id: 'curl', label: 'curl' },
+		{ id: 'nix', label: 'Nix' }
+	];
+	const installCommands: Record<string, string> = {
+		brew: 'brew install webrpc/tap/webrpc-gen',
+		curl: 'curl -fsSL https://webrpc.io/install.sh | sh',
+		nix: 'nix profile install github:webrpc/webrpc'
+	};
+	let install = $state('brew');
 </script>
 
 <section
@@ -49,12 +61,20 @@
 			</a>
 		</div>
 		<div
-			class="box-border max-w-[520px] rounded-xl border border-panel-line bg-panel px-4.5 py-3.5"
+			class="box-border max-w-[520px] overflow-hidden rounded-xl border border-panel-line bg-panel"
 		>
-			<pre
-				class="m-0 overflow-x-auto font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
-					class="text-code-muted">$</span
-				> brew install webrpc/tap/webrpc-gen</pre>
+			<TabList id="install" label="Install webrpc-gen" tabs={installTabs} bind:selected={install} />
+			<div
+				role="tabpanel"
+				id="install-panel"
+				aria-labelledby="install-tab-{install}"
+				tabindex="0"
+				class="overflow-x-auto px-4.5 py-3.5"
+			>
+				<pre class="m-0 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
+						class="text-code-muted">$</span
+					> {installCommands[install]}</pre>
+			</div>
 		</div>
 		<p class="m-0 text-[15px] text-muted">
 			One Go binary. Also via <code class="inline-code">go install</code>, Docker or a release
