@@ -21,14 +21,33 @@
 	const installTabs = [
 		{ id: 'brew', label: 'Homebrew' },
 		{ id: 'curl', label: 'curl' },
-		{ id: 'nix', label: 'Nix' }
+		{ id: 'nix', label: 'Nix' },
+		{ id: 'docker', label: 'Docker' }
 	];
 	const installCommands: Record<string, string> = {
 		brew: 'brew install webrpc/tap/webrpc-gen',
 		curl: 'curl -fsSL https://webrpc.io/install.sh | sh',
-		nix: 'nix profile install github:webrpc/webrpc'
+		nix: 'nix profile install github:webrpc/webrpc',
+		docker:
+			'docker run --rm -v "$PWD:/src" -w /src ghcr.io/webrpc/webrpc-gen -schema=api.ridl -target=golang -out=api.gen.go'
 	};
 	let install = $state('brew');
+
+	// Copy state for the install command: '' (idle), 'copied' or 'failed'. Resets after 2s.
+	let copyState = $state<'' | 'copied' | 'failed'>('');
+	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+	async function copyInstall() {
+		clearTimeout(copyTimer);
+		try {
+			if (!navigator.clipboard) throw new Error('no clipboard');
+			await navigator.clipboard.writeText(installCommands[install]);
+			copyState = 'copied';
+		} catch {
+			copyState = 'failed';
+		}
+		copyTimer = setTimeout(() => (copyState = ''), 2000);
+	}
+	$effect(() => () => clearTimeout(copyTimer));
 </script>
 
 <section
@@ -68,18 +87,65 @@
 				role="tabpanel"
 				id="install-panel"
 				aria-labelledby="install-tab-{install}"
-				tabindex="0"
-				class="overflow-x-auto px-4.5 py-3.5"
+				class="flex items-center gap-2 py-1.5 pr-1.5 pl-4.5"
 			>
-				<pre class="m-0 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
-						class="text-code-muted">$</span
-					> {installCommands[install]}</pre>
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<pre
+					tabindex="0"
+					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
+						class="text-code-muted select-none"
+						>$ </span>{installCommands[install]}</pre>
+				<button
+					type="button"
+					onclick={copyInstall}
+					aria-label={copyState === 'copied' ? 'Copied' : 'Copy install command'}
+					title={copyState === 'failed' ? 'Copy failed' : 'Copy'}
+					class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-code-muted hover:text-accent focus-visible:outline-accent {copyState ===
+					'copied'
+						? 'text-accent'
+						: ''}"
+				>
+					{#if copyState === 'copied'}
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M20 6 9 17l-5-5" />
+						</svg>
+					{:else}
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<rect x="9" y="9" width="13" height="13" rx="2" /><path
+								d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+							/>
+						</svg>
+					{/if}
+				</button>
+				<p role="status" aria-live="polite" class="sr-only">
+					{copyState === 'copied'
+						? 'Install command copied to clipboard'
+						: copyState === 'failed'
+							? 'Copy failed. Select the command and copy it by hand.'
+							: ''}
+				</p>
 			</div>
 		</div>
-		<p class="m-0 text-[15px] text-muted">
-			One Go binary. Also via <code class="inline-code">go install</code>, Docker or a release
-			download. Go projects pin it with <code class="inline-code">go get -tool</code>.
-		</p>
 	</div>
 
 	<div
