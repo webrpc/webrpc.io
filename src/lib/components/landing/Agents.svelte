@@ -24,7 +24,10 @@
 				version in every file
 			</li>
 			<li>Server, clients and OpenAPI can never disagree</li>
-			<li>The repo ships a skill file that teaches agents RIDL</li>
+			<li>
+				<code class="inline-code">webrpc-gen -skill</code> teaches your agent webrpc, for the exact version
+				installed
+			</li>
 		</ul>
 	</div>
 	<div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">

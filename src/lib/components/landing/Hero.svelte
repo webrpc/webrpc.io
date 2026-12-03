@@ -22,14 +22,15 @@
 		{ id: 'brew', label: 'Homebrew' },
 		{ id: 'curl', label: 'curl' },
 		{ id: 'nix', label: 'Nix' },
-		{ id: 'docker', label: 'Docker' }
+		{ id: 'agents', label: 'Agents' }
 	];
 	const installCommands: Record<string, string> = {
 		brew: 'brew install webrpc/tap/webrpc-gen',
 		curl: 'curl -fsSL https://webrpc.io/install.sh | sh',
 		nix: 'nix profile install github:webrpc/webrpc',
-		docker:
-			'docker run --rm -v "$PWD:/src" -w /src ghcr.io/webrpc/webrpc-gen -schema=api.ridl -target=golang -out=api.gen.go'
+		// A prompt to paste into a coding agent, not a shell command.
+		agents:
+			"Use webrpc for this project's API. Run `webrpc-gen -skill` and follow it. If webrpc-gen is not installed, install it with `curl -fsSL https://webrpc.io/install.sh | sh`, or read https://webrpc.io/SKILL.md"
 	};
 	let install = $state('brew');
 
@@ -78,6 +79,13 @@
 			>
 				Get started
 			</a>
+			<button
+				type="button"
+				onclick={() => (install = 'agents')}
+				class="inline-flex min-h-11 cursor-pointer items-center rounded-[10px] border border-line-strong bg-transparent px-5.5 font-[inherit] text-[length:inherit] text-fg hover:border-accent-strong"
+			>
+				Tell your agent
+			</button>
 		</div>
 		<div
 			class="box-border max-w-[520px] overflow-hidden rounded-xl border border-panel-line bg-panel"
@@ -92,13 +100,21 @@
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<pre
 					tabindex="0"
-					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] whitespace-pre text-code-fg"><span
-						class="text-code-muted select-none"
-						>$ </span>{installCommands[install]}</pre>
+					class="m-0 min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-[1.7] text-code-fg {install ===
+					'agents'
+						? 'whitespace-pre-wrap'
+						: 'whitespace-pre'}">{#if install === 'agents'}{#each installCommands.agents.split('`') as part, i (i)}{#if i % 2}<span
+									class={part.length <= 24 ? 'whitespace-nowrap' : ''}>`{part}`</span
+								>{:else}{part}{/if}{/each}{:else}<span class="text-code-muted select-none"
+							>$ </span>{installCommands[install]}{/if}</pre>
 				<button
 					type="button"
 					onclick={copyInstall}
-					aria-label={copyState === 'copied' ? 'Copied' : 'Copy install command'}
+					aria-label={copyState === 'copied'
+						? 'Copied'
+						: install === 'agents'
+							? 'Copy agent prompt'
+							: 'Copy install command'}
 					title={copyState === 'failed' ? 'Copy failed' : 'Copy'}
 					class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-code-muted hover:text-accent focus-visible:outline-accent {copyState ===
 					'copied'
@@ -139,7 +155,7 @@
 				</button>
 				<p role="status" aria-live="polite" class="sr-only">
 					{copyState === 'copied'
-						? 'Install command copied to clipboard'
+						? 'Copied to clipboard'
 						: copyState === 'failed'
 							? 'Copy failed. Select the command and copy it by hand.'
 							: ''}
