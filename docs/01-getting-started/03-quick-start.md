@@ -5,15 +5,22 @@ description: Generate a Go server and a TypeScript client from one schema, then 
 
 ## Using a coding agent?
 
-Paste this prompt into your agent. It installs `webrpc-gen`, reads [the webrpc skill](/docs/getting-started/agent-skill) and does the steps below for you.
+Give your agent [the webrpc skill](/docs/getting-started/agent-skill):
+
+```sh title="terminal"
+npx skills add webrpc/webrpc
+
+# or let the agent read it from the installed binary
+webrpc-gen -skill
+```
+
+Then tell it what to build:
 
 ```text title="prompt"
-Use webrpc for this project's API.
-Run `webrpc-gen -skill` and follow it.
-If webrpc-gen is not installed, install it with
-`curl -fsSL https://webrpc.io/install.sh | sh`,
-or read https://webrpc.io/SKILL.md
+Use webrpc for this project's API. Follow the webrpc skill.
 ```
+
+The agent writes the schema, runs `webrpc-gen` and does the steps below for you.
 
 To do it by hand, keep reading.
 
