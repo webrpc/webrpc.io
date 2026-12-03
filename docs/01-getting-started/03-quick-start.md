@@ -27,7 +27,6 @@ To do it by hand, keep reading.
 ## Before you start
 
 - Install [webrpc-gen](/docs/getting-started/install).
-- Have Go and Node.js with pnpm installed.
 
 ## 1. Write a schema
 
@@ -82,7 +81,7 @@ The generated client gives you a typed function for each method. Your editor com
 
 ## Run the example
 
-The [hello-webrpc example](/docs/getting-started/examples) has this setup ready to run.
+The [hello-webrpc example](/docs/getting-started/examples) has this setup ready to run. It needs Go and Node.js with pnpm.
 
 ```sh title="terminal"
 make bootstrap    # install the web app's node modules
