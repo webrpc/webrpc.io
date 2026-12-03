@@ -1,5 +1,94 @@
 ---
 title: REST routes
+description: Serve a method over REST with a verb and a path. Path params, query strings and status codes follow the route you declare.
 ---
 
-TODO
+## Add a route
+
+Add a `+ VERB /path` line under a method. The route is served at `{basepath}{path}`.
+
+```ridl title="petstore.ridl"
+basepath = /v1
+
+service PetStore
+  - GetPet(GetPetRequest) => (GetPetResponse)
+    + GET /pets/{id}
+    + error PetNotFound
+  - ListPets(ListPetsRequest) => (ListPetsResponse)
+    + GET /pets
+  - CreatePet(CreatePetRequest) => (CreatePetResponse)
+    + POST /pets
+    + success 201
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+    + POST /pets/{id}/adopt
+```
+
+The allowed verbs are `GET`, `POST`, `PUT`, `PATCH`, `DELETE` and `QUERY`.
+
+```sh title="terminal"
+curl https://api.example.com/v1/pets/42
+curl 'https://api.example.com/v1/pets?status=available'
+curl -i -X POST https://api.example.com/v1/pets \
+    -H 'Content-Type: application/json' -d '{"name": "Rex"}'
+```
+
+## Path parameters
+
+A `{name}` in the path binds to a request field with the same name. The field must be required and a scalar.
+
+```ridl
+  - GetPet(GetPetRequest) => (GetPetResponse)
+    + GET /pets/{id}
+```
+
+## Query and body
+
+Where the other fields go depends on the verb.
+
+- `GET` and `DELETE` read the other fields from the query string.
+- `POST`, `PUT`, `PATCH` and `QUERY` read them from the JSON body.
+
+On a `GET` or `DELETE`, a field must be a scalar or a list of scalars.
+
+## Success codes
+
+Use `+ success` to list the status codes a method can return. Codes must be 2xx.
+
+```ridl
+  - CreatePet(CreatePetRequest) => (CreatePetResponse)
+    + POST /pets
+    + success 201
+```
+
+- The first code is the default.
+- Write several codes with `|`, such as `+ success 200|204`.
+- Use `204` or `205` only when the method returns nothing.
+- Without a `+ success` line, the default is `200`.
+
+## Several routes
+
+A method can have more than one route. The first route is the one clients call. The others still work as aliases for old URLs.
+
+```ridl
+  - GetUser(GetUserRequest) => (GetUserResponse)
+    + GET /users/{id}
+    + POST /Users/GetUser
+```
+
+> [!NOTE]
+> A route replaces the default RPC path, `POST {basepath}{Service}/{Method}`. List the old path as a route to keep it working.
+
+## Errors on routes
+
+Typed errors keep the HTTP status you declared for them. See [Errors](/docs/schema/errors).
+
+## Limits
+
+- Stream methods are POST-only. They cannot have a route. See [Streaming](/docs/schema/streaming).
+- Methods with a `file` type cannot have a route. See [Files](/docs/schema/files).
+- Only the `golang` and `typescript` targets support routes. Other targets exit with an error.
+
+## Next steps
+
+- Declare the method in [Services and methods](/docs/schema/services-and-methods).
+- Tag methods with [Annotations](/docs/schema/annotations).

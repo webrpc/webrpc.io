@@ -1,5 +1,92 @@
 ---
 title: Streaming
+description: Stream typed messages from a server method over a plain HTTP response. Clients read each message as it arrives.
 ---
 
-TODO
+## Declare a stream
+
+Put `stream` after `=>` to stream the output of a method.
+
+```ridl title="pets.ridl"
+service PetStore
+  - WatchPets(WatchPetsRequest) => stream (PetEvent)
+```
+
+The server sends many `PetEvent` values. The client gets them one at a time.
+
+You can also stream the input. Put `stream` before the method name.
+
+```ridl
+service Example
+  - stream Recv(req: string)
+```
+
+## Wire format
+
+A stream is a plain HTTP response with `Content-Type: application/x-ndjson`. The server writes one JSON message per line. No new protocol is needed, so load balancers and proxies that handle HTTP keep working.
+
+## Server in Go
+
+The generated server interface gives your method a stream writer. Call `Write` for each message. Return an error to end the stream with a failure.
+
+```go title="server.go"
+func (s *Server) WatchPets(
+    ctx context.Context, req proto.WatchPetsRequest,
+    stream proto.WatchPetsStreamWriter,
+) error {
+    for event := range s.pets.Subscribe(ctx) {
+        if err := stream.Write(event); err != nil {
+            return err
+        }
+    }
+    return nil
+}
+```
+
+The stream writer sends a keep-alive ping while the stream is open. Set `StreamKeepAliveInterval` on the server to change the period. A negative value turns the ping off.
+
+## Client in TypeScript
+
+Pass `onMessage` to receive each message. Pass `onError` to handle a failed stream.
+
+```ts title="client.ts"
+api.watchPets(
+	{},
+	{
+		onMessage: (event) => render(event.pet),
+		onError: (err) => retry(err)
+	}
+);
+```
+
+## Client in Go
+
+Call `Read` in a loop. A read error means the stream ended or failed.
+
+```go title="client.go"
+stream, err := api.WatchPets(ctx, proto.WatchPetsRequest{})
+if err != nil {
+    return err
+}
+for {
+    event, err := stream.Read()
+    if err != nil {
+        return err // the stream ended or failed
+    }
+    render(event.Pet)
+}
+```
+
+## Errors in a stream
+
+If the method returns an error, the server sends it as the last frame of the stream. Then it closes the stream. Declare the errors the method can throw, as in [Errors](/docs/schema/errors).
+
+## Limits
+
+- Stream methods are POST-only. You cannot give them a REST route. See [REST routes](/docs/schema/rest-routes).
+- Stream methods cannot take or return `file`. See [Files](/docs/schema/files).
+
+## Next steps
+
+- Declare the method in [Services and methods](/docs/schema/services-and-methods).
+- Declare the errors a stream can send in [Errors](/docs/schema/errors).

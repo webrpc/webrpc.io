@@ -1,5 +1,36 @@
 ---
 title: vs Twirp
+description: webrpc follows the same design as Twirp, with a RIDL schema and a single-binary toolchain.
 ---
 
-TODO
+webrpc is inspired by gRPC and Twirp. It has the same architecture and a similar workflow. Much of the webrpc Go library comes from the Twirp project.
+
+The main differences are the schema, the streaming support, and the toolchain.
+
+|                | webrpc                             | Twirp                        |
+| -------------- | ---------------------------------- | ---------------------------- |
+| Schema         | RIDL or JSON                       | Protobuf                     |
+| On the wire    | JSON over HTTP                     | Protobuf or JSON over HTTP   |
+| Browser calls  | Direct, with `fetch`               | Direct, with JSON            |
+| Streaming      | Server to client, over plain HTTP  | No                           |
+| Typed errors   | Declared per schema and per method | Fixed code set plus metadata |
+| REST routes    | Opt in per method                  | No                           |
+| Custom codegen | Go templates, local or Git         | protoc plugin binaries       |
+| Toolchain      | One binary                         | protoc plus plugins          |
+
+## Pick webrpc for
+
+- A RIDL schema, or JSON, instead of Protobuf
+- Server to client streaming over plain HTTP
+- Errors that you declare in your own schema
+- Templates you can write and load from a folder or Git repo
+
+## Pick Twirp for
+
+- A Protobuf schema
+- Protobuf over HTTP
+
+## See also
+
+- [vs gRPC](/docs/compare/vs-grpc)
+- [vs OpenAPI](/docs/compare/vs-openapi)

@@ -10,9 +10,9 @@ An error has a unique code, a name, a message and an HTTP status. The status def
 ```ridl title="errors.ridl"
 # Shared by every service: auth and infrastructure
 error 1000 Unauthorized       "unauthorized"       HTTP 401
-error 1001 RateLimited        "rate limit exceeded"HTTP 429
+error 1001 RateLimited        "rate limit exceeded" HTTP 429
 error 1002 GeoBlocked         "blocked region"     HTTP 403
-error 1003 ServiceUnavailable "service unavailable"HTTP 503
+error 1003 ServiceUnavailable "service unavailable" HTTP 503
 
 # Pets
 error 2000 PetNotFound        "pet not found"      HTTP 404
