@@ -8,8 +8,8 @@ targets:
     # Vite hot-reloads src/; restart only for files it reads once at startup.
     on: [vite.config.ts, package.json, pnpm-lock.yaml, wrangler.jsonc, src/app.html]
     run: pnpm dev
-    health: http://localhost:7733
-    link: http://localhost:7733
+    health: http://localhost:7735
+    link: http://localhost:7735
 
   check:
     desc: svelte-check
