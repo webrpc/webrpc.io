@@ -27,7 +27,7 @@
 		</p>
 
 		<div class="flow">
-			<div class="flex flex-col items-center">
+			<div class="col-span-full flex flex-col items-center">
 				<div class="relative flex text-[15px] whitespace-nowrap text-muted">
 					<span class="absolute top-1/2 right-full mr-3 -translate-y-1/2 max-sm:hidden">
 						One schema
@@ -264,6 +264,7 @@
 		transform: scaleX(-1);
 	}
 
+	/* One honest round trip: the request crosses, then the response comes back, never both at once. */
 	.wire-line i {
 		position: absolute;
 		top: 2px;
@@ -272,24 +273,41 @@
 		height: 6px;
 		border-radius: 50%;
 		background: var(--color-accent);
-		animation: wire 2.4s linear infinite;
+		opacity: 0;
+		animation: wire-request 4s linear infinite;
 	}
 
 	.wire-in i {
-		animation-delay: 1.2s;
+		animation-name: wire-response;
 	}
 
-	@keyframes wire {
+	@keyframes wire-request {
 		0% {
 			left: 0;
 			opacity: 0;
 		}
-		12% {
+		4%,
+		36% {
 			opacity: 1;
 		}
-		85% {
+		40%,
+		100% {
+			left: calc(100% - 16px);
+			opacity: 0;
+		}
+	}
+
+	@keyframes wire-response {
+		0%,
+		50% {
+			left: 0;
+			opacity: 0;
+		}
+		54%,
+		86% {
 			opacity: 1;
 		}
+		90%,
 		100% {
 			left: calc(100% - 16px);
 			opacity: 0;
