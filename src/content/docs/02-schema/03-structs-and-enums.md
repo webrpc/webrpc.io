@@ -60,9 +60,9 @@ enum Country: string
   - CA = "Canada"
 ```
 
-- The type after the colon is `uint32`, `string` or another core type.
+- The type after the colon is an integer type or `string`.
 - Write `= value` to set the value of an item.
-- `+ json = NAME` sets the name used on the wire.
+- `+ json = NAME` sets the name used on the wire. Only integer enums can use it.
 
 ## Empty structs
 

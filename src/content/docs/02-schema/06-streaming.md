@@ -14,7 +14,7 @@ service PetStore
 
 The server sends many `PetEvent` values. The client gets them one at a time.
 
-You can also stream the input. Put `stream` before the method name.
+The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C# exits with an error.
 
 ```ridl
 service Example
@@ -53,7 +53,7 @@ Pass `onMessage` to receive each message. Pass `onError` to handle a failed stre
 api.watchPets(
 	{},
 	{
-		onMessage: (event) => render(event.pet),
+		onMessage: (event) => render(event),
 		onError: (err) => retry(err)
 	}
 );
@@ -73,7 +73,7 @@ for {
     if err != nil {
         return err // the stream ended or failed
     }
-    render(event.Pet)
+    render(event)
 }
 ```
 

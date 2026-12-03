@@ -42,7 +42,7 @@ If `-schemaVersion` is not set, `webrpc-gen` reads the `WEBRPC_SCHEMA_VERSION` e
 | Flag               | Use                                                                       |
 | ------------------ | ------------------------------------------------------------------------- |
 | `-service`         | Generate only these services. Separate names with commas. Empty means all |
-| `-methodTreeShake` | With `-service`, drop types that the omitted services do not use          |
+| `-methodTreeShake` | With `-service`, drop types that only the omitted services use            |
 | `-ignore`          | Skip methods that have these annotations                                  |
 | `-match`           | Generate only methods that have these annotations                         |
 

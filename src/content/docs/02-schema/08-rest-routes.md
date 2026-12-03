@@ -86,7 +86,10 @@ Typed errors keep the HTTP status you declared for them. See [Errors](/docs/sche
 
 - Stream methods are POST-only. They cannot have a route. See [Streaming](/docs/schema/streaming).
 - Methods with a `file` type cannot have a route. See [Files](/docs/schema/files).
-- Only the `golang` and `typescript` targets support routes. Other targets exit with an error.
+- Go and TypeScript support routes.
+- C# generates client calls for routes.
+- Python ignores routes. Every method is called as `POST <basepath><Service>/<Method>`.
+- JavaScript, Kotlin, Dart, Swift and OpenAPI exit with an error.
 
 ## Next steps
 

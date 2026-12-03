@@ -17,7 +17,7 @@ OpenAPI describes a REST API in YAML or JSON. webrpc describes an RPC API in RID
 
 ## OpenAPI output
 
-webrpc has an `openapi` target. It writes an OpenAPI spec from your schema. OpenAPI as an input format is on the roadmap.
+webrpc has an `openapi` target. It writes an OpenAPI spec from your schema.
 
 ## Pick OpenAPI for
 

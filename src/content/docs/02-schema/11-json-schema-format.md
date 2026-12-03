@@ -80,7 +80,7 @@ Each `meta` entry is an object with one key. For example, `{ "json": "id" }` mat
 Each method has `name`, `inputs` and `outputs`. Optional keys follow.
 
 - `errors` lists the error names the method can return.
-- `annotations` maps each annotation name to its value. A flag has an empty value.
+- `annotations` maps each annotation name to `{ "annotationType": "...", "value": "..." }`. A flag has an empty `value`.
 - `streamInput` and `streamOutput` are `true` for a stream.
 - `routes` lists REST routes. Each route has `verb`, `path` and `success`.
 

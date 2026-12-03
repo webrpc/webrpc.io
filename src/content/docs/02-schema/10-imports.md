@@ -39,7 +39,8 @@ import ../model/ids.ridl
 ## How imports combine
 
 - Imports merge into one flat schema. Names from every file share one namespace.
-- Names are case-sensitive.
+- Type, service, field and error names ignore case when checked for duplicates.
+- Import member names must match the declared spelling.
 - Circular imports are an error. File A cannot import B while B imports A.
 
 > [!TIP]

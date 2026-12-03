@@ -66,17 +66,17 @@ webrpc-gen -schema=example.ridl -target=typescript -client -out=./web/client.ts
 
 ## Targets
 
-| Target       | Server | Client |
-| ------------ | ------ | ------ |
-| `golang`     | yes    | yes    |
-| `typescript` | yes    | yes    |
-| `javascript` | yes    | yes    |
-| `python`     | yes    | yes    |
-| `openapi`    | yes    | yes    |
-| `kotlin`     | no     | yes    |
-| `dart`       | no     | yes    |
-| `swift`      | no     | yes    |
-| `csharp`     | no     | yes    |
+| Target                | Server | Client |
+| --------------------- | ------ | ------ |
+| `golang`              | yes    | yes    |
+| `typescript`          | yes    | yes    |
+| `javascript`          | yes    | yes    |
+| `python`              | yes    | yes    |
+| `openapi` (spec only) | no     | no     |
+| `kotlin`              | no     | yes    |
+| `dart`                | no     | yes    |
+| `swift`               | no     | yes    |
+| `csharp`              | no     | yes    |
 
 ## Next steps
 

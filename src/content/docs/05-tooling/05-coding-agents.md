@@ -19,7 +19,7 @@ The skill lives at [skills/webrpc-ridl-schema](https://github.com/webrpc/webrpc/
 
 - Edit `.ridl` sources. Never edit `*.gen.*` files. Run codegen again instead.
 - Run [ridlfmt](/docs/tooling/ridlfmt) after each edit.
-- Identifiers are case-sensitive. Schemas must not have circular imports.
+- Duplicate names ignore case. Import members must match the declared spelling. Schemas must not have circular imports.
 - Prefer one request struct in and one response struct out. Do not mix that style with multi-argument methods.
 - RPC methods are POST with JSON bodies. Do not design path or query parameters.
 

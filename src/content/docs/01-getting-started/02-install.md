@@ -14,13 +14,13 @@ brew install webrpc/tap/webrpc-gen
 Install the binary with `go install`:
 
 ```sh title="terminal"
-go install github.com/webrpc/webrpc/cmd/webrpc-gen@latest
+go install -ldflags="-s -w -X github.com/webrpc/webrpc.VERSION=vX.Y.Z" github.com/webrpc/webrpc/cmd/webrpc-gen@vX.Y.Z
 ```
 
 In a Go project, pin the tool in `go.mod` with `go get -tool`:
 
 ```sh title="terminal"
-go get -tool github.com/webrpc/webrpc/cmd/webrpc-gen
+go get -tool github.com/webrpc/webrpc/cmd/webrpc-gen@vX.Y.Z
 ```
 
 ## Release binaries
@@ -31,7 +31,7 @@ Docker also works. See the releases page for the current image.
 
 ## Build from source
 
-You need Go 1.16 or newer.
+You need Go 1.25 or newer.
 
 ```sh title="terminal"
 make build

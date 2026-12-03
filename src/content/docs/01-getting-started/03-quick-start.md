@@ -66,7 +66,7 @@ The [hello-webrpc example](/docs/getting-started/examples) has this setup ready 
 ```sh title="terminal"
 make bootstrap    # install the web app's node modules
 make run-server   # Go server at http://localhost:4242/
-make run-client   # web app at http://localhost:4444/
+cd webapp && pnpm start   # web app at http://localhost:4444/
 ```
 
 ## Next steps
