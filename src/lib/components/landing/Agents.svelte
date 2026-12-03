@@ -3,7 +3,7 @@
 	import CodePanel from './CodePanel.svelte';
 </script>
 
-<section id="agents" class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-14 px-6 py-14">
+<section id="agents" class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-14 px-6 py-14">
 	<div class="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
 		<h2
 			class="m-0 text-[clamp(30px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
@@ -16,7 +16,7 @@
 			Everything else is generated in a few hundred milliseconds, at zero tokens, the same way every
 			time.
 		</p>
-		<ul class="m-0 flex flex-col gap-2.5 pl-5 text-body">
+		<ul class="m-0 flex list-disc flex-col gap-2.5 pl-5 text-body marker:text-accent">
 			<li>Tokens go to the API design, not to code a generator writes for free</li>
 			<li>Small diffs to review: the schema is the change</li>
 			<li>

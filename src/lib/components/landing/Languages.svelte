@@ -16,7 +16,7 @@
 		'flex min-h-9 items-center rounded-[10px] border border-line-strong bg-surface px-3.5 text-[15px] whitespace-nowrap text-fg';
 </script>
 
-<section class="mx-auto max-w-[1120px] px-6 pb-18">
+<section class="mx-auto max-w-[1120px] px-6 pb-4">
 	<p class="m-0 mb-3.5 flex items-center gap-2.5 text-[15px] font-medium text-muted">
 		<img src={mark} alt="" width="22" height="22" />
 		In production since 2019
