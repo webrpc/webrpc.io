@@ -242,10 +242,29 @@
 							}}
 						>
 							<span class="flex items-baseline justify-between gap-3">
-								<span class="font-medium">
-									{hit.title}{#if hit.heading}<span class="text-on-dark-muted">
-											›
-										</span>{hit.heading}{/if}
+								<!-- Section hits: muted page title, chevron, then the section as the main label. -->
+								<span class="flex min-w-0 flex-wrap items-center gap-x-2">
+									{#if hit.heading}
+										<span class="text-on-dark-muted">{hit.title}</span>
+										<svg
+											aria-hidden="true"
+											viewBox="0 0 24 24"
+											width="16"
+											height="16"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											class="shrink-0 text-accent"
+										>
+											<path d="m9 6 6 6-6 6" />
+										</svg>
+										<span class="sr-only">, </span>
+										<span class="font-medium text-mist">{hit.heading}</span>
+									{:else}
+										<span class="font-medium text-mist">{hit.title}</span>
+									{/if}
 								</span>
 								<span class="shrink-0 text-xs text-on-dark-muted">{hit.group}</span>
 							</span>
