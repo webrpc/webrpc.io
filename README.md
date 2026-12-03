@@ -35,7 +35,7 @@ pnpm test    # vitest
 
 The Markdown blog code is in the repo but switched off. Set `BLOG_ENABLED` in `src/lib/site.ts` to `true` to restore the blog routes, nav link, feed, and sitemap entries.
 
-Posts live in `src/content/blog/<slug>/index.md`. The sample post was removed, so the blog has no posts until one is added.
+Posts live in `blog/<slug>/index.md`. The sample post was removed, so the blog has no posts until one is added.
 
 ## Deploy
 

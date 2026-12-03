@@ -10,7 +10,7 @@ const page = (extra: Partial<DocPage> = {}): DocPage => ({
 	route: 'schema/types',
 	group,
 	description: 'Scalar and composite types.',
-	source: 'src/content/docs/02-schema/02-types.md',
+	source: 'docs/02-schema/02-types.md',
 	html:
 		'<h2 id="scalars">Scalars</h2>' +
 		'<p>Use <code>int64</code> &amp; <code>string</code>.</p>' +

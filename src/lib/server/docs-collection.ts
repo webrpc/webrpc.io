@@ -2,8 +2,8 @@ import { renderMarkdownBody } from './markdown.ts';
 import { parseDocFrontmatter } from './docs-frontmatter.ts';
 import type { DocGroup, DocPage } from '#lib/docs/types.ts';
 
-/** Keys are repo paths like `/src/content/docs/<NN-group>/<NN-page>.md`. */
-const PATH = /^\/src\/content\/docs\/(\d{2}-[a-z0-9-]+)\/(\d{2}-[a-z0-9-]+)\.md$/;
+/** Keys are repo paths like `/docs/<NN-group>/<NN-page>.md`. */
+const PATH = /^\/docs\/(\d{2}-[a-z0-9-]+)\/(\d{2}-[a-z0-9-]+)\.md$/;
 const DIR_PREFIX = /^\d{2}-/;
 
 export interface DocsCollection {
@@ -33,7 +33,7 @@ export async function loadDocs(
 		const match = PATH.exec(key);
 		if (!match) {
 			throw new Error(
-				`${key}: docs must live at src/content/docs/<NN-group>/<NN-page>.md with two-digit prefixes`
+				`${key}: docs must live at docs/<NN-group>/<NN-page>.md with two-digit prefixes`
 			);
 		}
 		const [, dir, file] = match;
@@ -77,7 +77,7 @@ export async function loadDocs(
 		pages.push(page);
 		byRoute.set(route, page);
 	}
-	if (pages.length === 0) throw new Error('src/content/docs holds no pages');
+	if (pages.length === 0) throw new Error('docs holds no pages');
 	return { groups, pages, byRoute };
 }
 

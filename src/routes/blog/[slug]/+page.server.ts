@@ -14,7 +14,7 @@ export const load: PageServerLoad = ({ params }) => {
 	return {
 		post,
 		older: older ? { slug: older.slug, title: older.title } : null,
-		editUrl: `${REPO_BLOB}/src/content/blog/${params.slug}/index.md`
+		editUrl: `${REPO_BLOB}/blog/${params.slug}/index.md`
 	};
 };
 

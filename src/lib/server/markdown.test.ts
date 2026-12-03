@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderMarkdown } from './markdown.ts';
 
-const FILE = 'src/content/blog/sample/index.md';
+const FILE = 'blog/sample/index.md';
 const FM = `---
 title: Sample
 date: 2026-11-20
@@ -59,7 +59,7 @@ describe('renderMarkdown', () => {
 	});
 
 	it('rewrites a co-located image to its built URL', async () => {
-		const images = { '/src/content/blog/sample/diagram.png': '/_app/diagram.abc.png' };
+		const images = { '/blog/sample/diagram.png': '/_app/diagram.abc.png' };
 		const { html } = await render('![diagram](diagram.png)\n', images);
 		expect(html).toContain('src="/_app/diagram.abc.png"');
 	});

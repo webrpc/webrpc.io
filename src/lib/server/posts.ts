@@ -5,20 +5,17 @@ import { loadPosts } from './collection.ts';
 
 export { tagSlug };
 
-const sources = import.meta.glob<string>('/src/content/blog/*/index.md', {
+const sources = import.meta.glob<string>('/blog/*/index.md', {
 	query: '?raw',
 	import: 'default',
 	eager: true
 });
 
-const imageUrls = import.meta.glob<string>(
-	'/src/content/blog/*/*.{png,jpg,jpeg,gif,svg,webp,avif}',
-	{
-		query: '?url&no-inline',
-		import: 'default',
-		eager: true
-	}
-);
+const imageUrls = import.meta.glob<string>('/blog/*/*.{png,jpg,jpeg,gif,svg,webp,avif}', {
+	query: '?url&no-inline',
+	import: 'default',
+	eager: true
+});
 
 // Top-level await: Shiki's highlighter loads asynchronously, and the exports stay sync.
 const { metas, bodies } = await loadPosts(sources, imageUrls, {

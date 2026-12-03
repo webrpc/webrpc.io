@@ -16,7 +16,7 @@ summary: Summary.${draft === undefined ? '' : `\ndraft: ${draft}`}
 Body text.
 `;
 
-const key = (slug: string) => `/src/content/blog/${slug}/index.md`;
+const key = (slug: string) => `/blog/${slug}/index.md`;
 
 describe('loadPosts', () => {
 	it('skips drafts outside dev without rendering them', async () => {

@@ -11,6 +11,5 @@ bun.lockb
 # Generated / notes
 worker-configuration.d.ts
 handover.md
-/docs/
 
 src/lib/ridl/ridl.tmLanguage.json

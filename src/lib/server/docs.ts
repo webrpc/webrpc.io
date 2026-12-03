@@ -3,20 +3,17 @@ import { loadDocs, neighbours } from './docs-collection.ts';
 
 export { neighbours };
 
-const sources = import.meta.glob<string>('/src/content/docs/*/*.md', {
+const sources = import.meta.glob<string>('/docs/*/*.md', {
 	query: '?raw',
 	import: 'default',
 	eager: true
 });
 
-const imageUrls = import.meta.glob<string>(
-	'/src/content/docs/*/*.{png,jpg,jpeg,gif,svg,webp,avif}',
-	{
-		query: '?url&no-inline',
-		import: 'default',
-		eager: true
-	}
-);
+const imageUrls = import.meta.glob<string>('/docs/*/*.{png,jpg,jpeg,gif,svg,webp,avif}', {
+	query: '?url&no-inline',
+	import: 'default',
+	eager: true
+});
 
 // Top-level await: Shiki loads asynchronously, and the lookups below stay sync.
 const { groups, pages, byRoute } = await loadDocs(sources, imageUrls);

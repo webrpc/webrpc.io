@@ -11,7 +11,7 @@ export interface Collection {
 	bodies: Map<string, Post>;
 }
 
-/** Keys are repo paths like `/src/content/blog/<slug>/index.md`. Drafts are skipped before rendering. */
+/** Keys are repo paths like `/blog/<slug>/index.md`. Drafts are skipped before rendering. */
 export async function loadPosts(
 	sources: Record<string, string>,
 	images: Record<string, string>,

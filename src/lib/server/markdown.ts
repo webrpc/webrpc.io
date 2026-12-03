@@ -41,7 +41,7 @@ export interface RenderedPost extends Omit<RenderedBody, 'yaml'> {
 export interface RenderOptions {
 	/** Repo path used in error messages and to resolve co-located images. */
 	file: string;
-	/** Maps `/src/content/blog/<slug>/<name>` to the built asset URL. */
+	/** Maps `/blog/<slug>/<name>` to the built asset URL. */
 	images?: Record<string, string>;
 }
 

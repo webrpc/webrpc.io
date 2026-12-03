@@ -4,7 +4,7 @@ import { humanizeSlug, loadDocs, neighbours } from './docs-collection.ts';
 const doc = (title: string, extra = '', body = 'Body.') =>
 	`---\ntitle: ${title}\n${extra}---\n\n${body}\n`;
 
-const K = (group: string, file: string) => `/src/content/docs/${group}/${file}`;
+const K = (group: string, file: string) => `/docs/${group}/${file}`;
 
 describe('loadDocs', () => {
 	it('orders groups and pages by their NN prefix and strips it from routes', async () => {
@@ -42,7 +42,7 @@ describe('loadDocs', () => {
 		const page = byRoute.get('start/intro');
 		expect(page?.title).toBe('Intro');
 		expect(page?.description).toBe('The lead paragraph.');
-		expect(page?.source).toBe('src/content/docs/01-start/01-intro.md');
+		expect(page?.source).toBe('docs/01-start/01-intro.md');
 		expect(page?.toc.map((t) => t.id)).toEqual(['first', 'second']);
 		expect(page?.html).toContain('<h2 id="first">');
 	});

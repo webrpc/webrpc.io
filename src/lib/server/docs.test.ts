@@ -3,7 +3,7 @@ import { getDocPage, getDocPages } from './docs.ts';
 
 // Runs the real content folder, so a broken page fails here, not at build time.
 describe('docs content', () => {
-	it('loads every page under src/content/docs', () => {
+	it('loads every page under docs', () => {
 		expect(getDocPages().length).toBeGreaterThan(0);
 	});
 
