@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { tree, petsRidl } from './code';
 </script>
 
 <section class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-14">
@@ -17,8 +17,12 @@
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-5">
-		<CodePanel html={tree} class="min-w-0 flex-[1_1_380px]" />
-		<CodePanel caption="service/pets.ridl" html={petsRidl} class="min-w-0 flex-[1_1_460px]" />
+		<CodePanel html={samples['tree']} class="min-w-0 flex-[1_1_380px]" />
+		<CodePanel
+			caption="service/pets.ridl"
+			html={samples['petsRidl']}
+			class="min-w-0 flex-[1_1_460px]"
+		/>
 	</div>
 	<p class="m-0 max-w-[760px] text-body">
 		Annotations such as <code class="inline-code">@access</code> are yours to define. Middleware reads

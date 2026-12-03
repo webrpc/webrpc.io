@@ -1,0 +1,7 @@
+POST /v1/PetStore/AdoptPet HTTP/1.1
+Content-Type: application/json
+Webrpc: webrpc@v0.47.0;gen-typescript@v0.31.0;petstore@v1.2.0
+
+// count callers by schema version, server side
+v, _ := proto.VersionFromHeader(r.Header)
+metrics.Inc("rpc_calls", v.SchemaVersion, v.CodeGenName)

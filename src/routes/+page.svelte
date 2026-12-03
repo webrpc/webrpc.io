@@ -17,6 +17,9 @@
 	import Ridl from '#lib/components/landing/Ridl.svelte';
 	import SchemaTree from '#lib/components/landing/SchemaTree.svelte';
 	import Streaming from '#lib/components/landing/Streaming.svelte';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <Seo
@@ -24,19 +27,19 @@
 	description="Write the schema. Generate the rest. Typed servers, typed clients, docs and OpenAPI from one schema, over plain JSON on HTTP."
 />
 
-<Hero />
+<Hero samples={data.samples} />
 <Languages />
-<Ridl />
-<Agents />
-<Streaming />
-<Rest />
-<Errors />
-<Files />
-<SchemaTree />
-<OpenApi />
-<Mount />
-<Production />
-<Generators />
+<Ridl samples={data.samples} />
+<Agents samples={data.samples} />
+<Streaming samples={data.samples} />
+<Rest samples={data.samples} />
+<Errors samples={data.samples} />
+<Files samples={data.samples} />
+<SchemaTree samples={data.samples} />
+<OpenApi samples={data.samples} />
+<Mount samples={data.samples} />
+<Production samples={data.samples} />
+<Generators samples={data.samples} />
 <Compare />
 <Benchmarks />
 <Credits />

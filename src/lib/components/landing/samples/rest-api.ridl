@@ -1,0 +1,13 @@
+basepath = /v1
+
+service PetStore
+  - GetPet(GetPetRequest) => (GetPetResponse)
+    + GET /pets/{id}
+    + error PetNotFound
+  - ListPets(ListPetsRequest) => (ListPetsResponse)
+    + GET /pets
+  - CreatePet(CreatePetRequest) => (CreatePetResponse)
+    + POST /pets
+    + success 201
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+    + POST /pets/{id}/adopt

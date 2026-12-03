@@ -1,0 +1,14 @@
+schema/
+  main.ridl          # server root, imports every app
+  errors.ridl        # shared errors, then one range per service
+  app/
+    web.ridl         # what the web app may call
+    admin.ridl       # what the back office may call
+  service/
+    pets.ridl
+    adoptions.ridl
+    shelters.ridl
+  model/
+    ids.ridl         # typed IDs
+    page.ridl        # shared pagination
+    pet.ridl

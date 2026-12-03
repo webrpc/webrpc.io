@@ -1,0 +1,22 @@
+# Typed IDs stay strings on the wire
+type PetID: string
+
+# A pet looking for a home.
+struct Pet
+  - id: PetID
+  - name: string
+  - status: PetStatus
+  - tags: []string
+  - traits: map<string,string>
+  - bornAt?: timestamp
+    + go.tag.db = born_at
+
+struct UploadPhotoRequest
+  - petId: PetID
+  - photo: file
+
+service PetStore
+  - CreatePet(CreatePetRequest) => (CreatePetResponse)
+  - UploadPhoto(UploadPhotoRequest) => (UploadPhotoResponse)
+  - DownloadPhoto(DownloadPhotoRequest) => (file)
+  - WatchPets(WatchPetsRequest) => stream (PetEvent)

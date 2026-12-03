@@ -1,0 +1,9 @@
+struct GetPetRequest
+  - id: uint64
+
+struct GetPetResponse
+  - pet: Pet
+
+service PetStore
+  - GetPet(GetPetRequest) => (GetPetResponse)
+    + error PetNotFound

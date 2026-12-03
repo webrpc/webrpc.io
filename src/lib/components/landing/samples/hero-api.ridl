@@ -1,0 +1,11 @@
+name = petstore
+version = v1.2.0
+basepath = /v1
+
+import "types.ridl"
+
+service PetStore
+  - GetPet(GetPetRequest) => (GetPetResponse)
+  - ListPets(ListPetsRequest) => (ListPetsResponse)
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+  - WatchPets(WatchPetsRequest) => stream (PetEvent)

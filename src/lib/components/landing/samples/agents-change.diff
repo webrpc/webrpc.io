@@ -1,0 +1,11 @@
+  service PetStore
+    - GetPet(GetPetRequest) => (GetPetResponse)
++   - RenamePet(RenamePetRequest) => (RenamePetResponse)
++     + error PetNotFound
++
++ struct RenamePetRequest
++   - id: uint64
++   - name: string
++
++ struct RenamePetResponse
++   - pet: Pet

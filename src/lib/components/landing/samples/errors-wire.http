@@ -1,0 +1,9 @@
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": "AlreadyAdopted",
+  "code": 3000,
+  "msg": "already adopted",
+  "status": 409
+}

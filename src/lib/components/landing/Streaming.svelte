@@ -1,8 +1,8 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodeBlock from './CodeBlock.svelte';
 	import CodePanel from './CodePanel.svelte';
 	import TabList from './TabList.svelte';
-	import { streaming } from './code';
 
 	const tabs = [
 		{ id: 'ts', label: 'TypeScript' },
@@ -10,12 +10,12 @@
 		{ id: 'goClient', label: 'Go client' },
 		{ id: 'cs', label: 'C#' }
 	];
-	const samples: Record<string, string> = {
-		ts: streaming.ts,
-		goServer: streaming.goServer,
-		goClient: streaming.goClient,
-		cs: streaming.cs
-	};
+	const tabSamples = $derived<Record<string, string>>({
+		ts: samples['streaming.ts'],
+		goServer: samples['streaming.goServer'],
+		goClient: samples['streaming.goClient'],
+		cs: samples['streaming.cs']
+	});
 	let selected = $state('ts');
 </script>
 
@@ -33,7 +33,7 @@
 			Add <code class="inline-code">stream</code> to a method and the server pushes typed messages over
 			a plain HTTP response. It passes through the load balancers and CDNs you already have.
 		</p>
-		<CodePanel html={streaming.schema} />
+		<CodePanel html={samples['streaming.schema']} />
 	</div>
 	<div
 		class="min-w-0 flex-[1_1_480px] overflow-hidden rounded-2xl border border-panel-line bg-panel"
@@ -44,9 +44,9 @@
 			id="stream-panel"
 			aria-labelledby="stream-tab-{selected}"
 			tabindex="0"
-			class="code-hl min-h-0 overflow-x-auto p-5.5 sm:min-h-[290px]"
+			class="min-h-0 overflow-x-auto p-5.5 sm:min-h-[290px]"
 		>
-			<CodeBlock html={samples[selected]} />
+			<CodeBlock html={tabSamples[selected]} />
 		</div>
 	</div>
 </section>

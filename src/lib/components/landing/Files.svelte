@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { files } from './code';
 </script>
 
 <section
@@ -18,10 +18,10 @@
 			uploads it as multipart, next to the JSON fields. Return <code class="inline-code">file</code> from
 			a method and the server streams it as the raw response body. Errors stay typed either way.
 		</p>
-		<CodePanel html={files.schema} />
+		<CodePanel html={samples['files.schema']} />
 	</div>
 	<div class="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-		<CodePanel caption="In the browser" html={files.browser} />
-		<CodePanel caption="On the Go server" html={files.goServer} />
+		<CodePanel caption="In the browser" html={samples['files.browser']} />
+		<CodePanel caption="On the Go server" html={samples['files.goServer']} />
 	</div>
 </section>

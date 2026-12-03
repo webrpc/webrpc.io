@@ -13,3 +13,4 @@ worker-configuration.d.ts
 handover.md
 
 src/lib/ridl/ridl.tmLanguage.json
+src/lib/components/landing/samples/

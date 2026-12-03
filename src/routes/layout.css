@@ -347,28 +347,6 @@
 	}
 }
 
-/* Syntax colors for the landing page code panels (Docs uses .post-prose figures). */
-.code-hl .k {
-	color: #ff9a4d;
-}
-.code-hl .c,
-.code-hl .m {
-	color: #968a7a;
-}
-.code-hl .s {
-	color: #c9d8a8;
-}
-.code-hl .t {
-	color: #9cc4e0;
-}
-.code-hl .f {
-	color: #ffffff;
-	font-weight: 700;
-}
-.code-hl .d {
-	color: #ede6db;
-}
-
 .post-prose figure.code {
 	@variant dark {
 		border: 1px solid var(--color-code-border);
@@ -414,11 +392,17 @@
 }
 
 .code-block {
-	margin: 0;
 	overflow-x: auto;
 	font-family: var(--font-mono);
 	font-size: 13.5px;
 	line-height: 1.7;
 	white-space: pre;
 	color: var(--color-code-fg);
+}
+
+/* Shiki emits its own <pre>; the panel supplies the surface, so only the spacing is kept. */
+.code-block pre {
+	margin: 0;
+	font: inherit;
+	white-space: inherit;
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { agents } from './code';
 </script>
 
 <section id="agents" class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-14 px-6 py-14">
@@ -28,7 +28,7 @@
 		</ul>
 	</div>
 	<div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3">
-		<CodePanel caption="What the agent writes" html={agents.diff} />
-		<CodePanel caption="What webrpc-gen writes" html={agents.generated} />
+		<CodePanel caption="What the agent writes" html={samples['agents.diff']} />
+		<CodePanel caption="What webrpc-gen writes" html={samples['agents.generated']} />
 	</div>
 </section>

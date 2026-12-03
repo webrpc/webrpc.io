@@ -1,0 +1,6 @@
+service PetStore
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+    + @auth = user
+    + @ratelimit = 10/min
+  - FindPet(FindPetRequest) => (FindPetResponse)
+    + @deprecated = "Use ListPets instead."

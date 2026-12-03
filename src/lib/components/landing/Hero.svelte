@@ -1,8 +1,8 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodeBlock from './CodeBlock.svelte';
 	import { docsHref } from './data';
 	import TabList from './TabList.svelte';
-	import { hero } from './code';
 
 	const tabs = [
 		{ id: 'ridl', label: 'api.ridl' },
@@ -11,7 +11,13 @@
 		{ id: 'ts', label: 'TypeScript client' },
 		{ id: 'curl', label: 'curl' }
 	];
-	const samples: Record<string, string> = { ...hero };
+	const tabSamples = $derived<Record<string, string>>({
+		ridl: samples['hero.ridl'],
+		types: samples['hero.types'],
+		go: samples['hero.go'],
+		ts: samples['hero.ts'],
+		curl: samples['hero.curl']
+	});
 	let selected = $state('ridl');
 </script>
 
@@ -67,9 +73,9 @@
 			id="hero-panel"
 			aria-labelledby="hero-tab-{selected}"
 			tabindex="0"
-			class="code-hl min-h-0 overflow-x-auto p-5.5 sm:min-h-[420px]"
+			class="min-h-0 overflow-x-auto p-5.5 sm:min-h-[420px]"
 		>
-			<CodeBlock html={samples[selected]} />
+			<CodeBlock html={tabSamples[selected]} />
 		</div>
 	</div>
 </section>

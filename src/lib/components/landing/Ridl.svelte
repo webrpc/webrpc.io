@@ -1,7 +1,7 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import { docsHref } from './data';
 	import CodePanel from './CodePanel.svelte';
-	import { schema } from './code';
 </script>
 
 <section id="schema" class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-14 px-6 py-14">
@@ -33,5 +33,5 @@
 			</a>
 		</p>
 	</div>
-	<CodePanel html={schema.ridl} class="min-w-0 flex-[1_1_480px]" />
+	<CodePanel html={samples['schema.ridl']} class="min-w-0 flex-[1_1_480px]" />
 </section>

@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { rest } from './code';
 </script>
 
 <section id="rest" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-14">
@@ -23,10 +23,14 @@
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-5">
-		<CodePanel caption="petstore.ridl" html={rest.schema} class="min-w-0 flex-[1_1_420px]" />
+		<CodePanel
+			caption="petstore.ridl"
+			html={samples['rest.schema']}
+			class="min-w-0 flex-[1_1_420px]"
+		/>
 		<CodePanel
 			caption="The SDK call and the REST request it makes"
-			html={rest.calls}
+			html={samples['rest.calls']}
 			class="min-w-0 flex-[1_1_420px]"
 		/>
 	</div>

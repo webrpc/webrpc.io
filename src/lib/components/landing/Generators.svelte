@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { generatorCli, generatorTemplate, timing } from './code';
 	import { targets } from './data';
 </script>
 
@@ -24,12 +24,12 @@
 	<div class="flex flex-wrap gap-5">
 		<CodePanel
 			caption="A complete generator: list every method as Markdown"
-			html={generatorTemplate}
+			html={samples['generatorTemplate']}
 			class="min-w-0 flex-[1_1_420px]"
 		/>
 		<CodePanel
 			caption="Point -target wherever the templates live"
-			html={generatorCli}
+			html={samples['generatorCli']}
 			class="min-w-0 flex-[1_1_420px]"
 		/>
 	</div>
@@ -102,7 +102,7 @@
 			The whole toolchain is one static binary. No runtime, no plugins on your PATH, no version
 			matrix. Codegen takes a few hundred milliseconds, so it runs on every save.
 		</p>
-		<CodePanel html={timing} />
+		<CodePanel html={samples['timing']} />
 	</div>
 	<div class="flex min-w-0 flex-[1_1_420px] flex-col">
 		<div class="border-b border-line py-4.5">

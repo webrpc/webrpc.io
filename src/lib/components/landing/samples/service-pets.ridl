@@ -1,0 +1,15 @@
+import "../model/ids.ridl"
+  - PetID
+import "../model/page.ridl"
+import "../model/pet.ridl"
+
+service Pets
+  - List(ListPetsRequest) => (ListPetsResponse)
+    + @access = public
+  - Adopt(AdoptPetRequest) => (AdoptPetResponse)
+    + @access = user
+    + error PetNotFound|AlreadyAdopted
+
+struct ListPetsRequest
+  - status?: PetStatus
+  - page?: Page

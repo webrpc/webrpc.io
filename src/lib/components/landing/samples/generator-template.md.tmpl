@@ -1,0 +1,10 @@
+{{- define "main" -}}
+# {{ .SchemaName }} {{ .SchemaVersion }}
+
+{{ range .Services -}}
+## {{ .Name }}
+{{ range .Methods }}
+- {{ .Name }}
+{{- end }}
+{{ end }}
+{{- end -}}

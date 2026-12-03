@@ -1,13 +1,16 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodeBlock from './CodeBlock.svelte';
 	import TabList from './TabList.svelte';
-	import { mount } from './code';
 
 	const tabs = [
 		{ id: 'chi', label: 'Go chi' },
 		{ id: 'std', label: 'Go net/http' }
 	];
-	const samples: Record<string, string> = { chi: mount.chi, std: mount.std };
+	const tabSamples = $derived<Record<string, string>>({
+		chi: samples['mount.chi'],
+		std: samples['mount.std']
+	});
 	let selected = $state('chi');
 </script>
 
@@ -41,9 +44,9 @@
 			id="mount-panel"
 			aria-labelledby="mount-tab-{selected}"
 			tabindex="0"
-			class="code-hl min-h-0 overflow-x-auto p-5.5 sm:min-h-[440px]"
+			class="min-h-0 overflow-x-auto p-5.5 sm:min-h-[440px]"
 		>
-			<CodeBlock html={samples[selected]} />
+			<CodeBlock html={tabSamples[selected]} />
 		</div>
 	</div>
 </section>

@@ -82,3 +82,11 @@ describe('ridl highlighting', () => {
 		expect(html).toContain('Unauthorized');
 	});
 });
+
+describe('shared shiki languages', () => {
+	it('colours a ```go fence, not just ridl', async () => {
+		const { html } = await render('```go\npackage main\n\nfunc main() {}\n```\n');
+		const colours = new Set(html.match(/color:#[0-9a-f]{6}/gi));
+		expect(colours.size).toBeGreaterThan(1);
+	});
+});

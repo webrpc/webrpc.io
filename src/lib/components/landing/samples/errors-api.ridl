@@ -1,0 +1,7 @@
+error 1000 Unauthorized   "unauthorized"    HTTP 401
+error 2000 PetNotFound    "pet not found"   HTTP 404
+error 3000 AlreadyAdopted "already adopted" HTTP 409
+
+service PetStore
+  - AdoptPet(AdoptPetRequest) => (AdoptPetResponse)
+    + error PetNotFound|AlreadyAdopted

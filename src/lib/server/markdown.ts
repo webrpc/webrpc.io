@@ -1,9 +1,8 @@
 import { toString } from 'hast-util-to-string';
 import type { Element, Root as HastRoot } from 'hast';
 import type { Root as MdastRoot } from 'mdast';
-import rehypeShiki from '@shikijs/rehype';
-import type { LanguageRegistration } from 'shiki';
-import { transformerMetaHighlight, transformerNotationHighlight } from '@shikijs/transformers';
+import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
+import type { Highlighter } from 'shiki';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
 import remarkFrontmatter from 'remark-frontmatter';
@@ -13,8 +12,8 @@ import remarkRehype from 'remark-rehype';
 import { unified, type Plugin } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
 import type { Frontmatter, TocItem } from '#lib/blog/types.ts';
-import ridlGrammar from '#lib/ridl/ridl.tmLanguage.json';
 import { parseFrontmatter } from './frontmatter.ts';
+import { getHighlighter, rehypeShikiOptions } from './highlight.ts';
 
 declare module 'unified' {
 	interface Data {
@@ -197,7 +196,7 @@ const rehypeToc: Plugin<[], HastRoot> = () => (tree, file) => {
 	file.data.toc = toc;
 };
 
-const makeProcessor = (images: Record<string, string>) =>
+const makeProcessor = (images: Record<string, string>, highlighter: Highlighter) =>
 	unified()
 		.use(remarkParse)
 		.use(remarkFrontmatter, ['yaml'])
@@ -207,13 +206,7 @@ const makeProcessor = (images: Record<string, string>) =>
 		.use(rehypeWordCount)
 		.use(rehypeSlug)
 		.use(rehypeCodeFigure)
-		.use(rehypeShiki, {
-			theme: 'github-dark-default',
-			// Vendored from webrpc/ridl-vscode; see src/lib/ridl/README.md.
-			langs: [{ ...ridlGrammar, name: 'ridl' } as LanguageRegistration],
-			fallbackLanguage: 'plaintext',
-			transformers: [transformerNotationHighlight(), transformerMetaHighlight()]
-		})
+		.use(rehypeShikiFromHighlighter, highlighter, rehypeShikiOptions)
 		.use(rehypeCallouts)
 		.use(rehypeImages(images))
 		.use(rehypeSafeUrls)
@@ -234,7 +227,7 @@ export async function renderMarkdownBody(
 	const images = options.images ?? NO_IMAGES;
 	let processor = processors.get(images);
 	if (!processor) {
-		processor = makeProcessor(images);
+		processor = makeProcessor(images, await getHighlighter());
 		processors.set(images, processor);
 	}
 	const result = await processor.process({ path: options.file, value: source });

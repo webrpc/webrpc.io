@@ -1,6 +1,6 @@
 <script lang="ts">
+	let { samples }: { samples: Record<string, string> } = $props();
 	import CodePanel from './CodePanel.svelte';
-	import { production } from './code';
 </script>
 
 <section id="production" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-14">
@@ -21,16 +21,16 @@
 	</div>
 	<div class="flex flex-wrap items-stretch gap-5">
 		<div class="flex min-w-0 flex-[1_1_400px] flex-col gap-5">
-			<CodePanel caption="Annotate methods in RIDL" html={production.annotations} />
+			<CodePanel caption="Annotate methods in RIDL" html={samples['production.annotations']} />
 			<CodePanel
 				caption="Every request says which client built it"
-				html={production.header}
+				html={samples['production.header']}
 				class="flex-1"
 			/>
 		</div>
 		<CodePanel
 			caption="Read annotations in a hook"
-			html={production.hooks}
+			html={samples['production.hooks']}
 			class="min-w-0 flex-[1_1_460px]"
 		/>
 	</div>
