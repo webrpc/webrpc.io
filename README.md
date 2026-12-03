@@ -45,3 +45,11 @@ The site deploys through the Cloudflare Pages Git integration. Each push to the 
 - `wrangler.jsonc` holds the Pages project settings and compatibility date.
 - `_headers` sets response headers. It keeps the `*.pages.dev` hostname out of search results.
 - `_redirects` holds 301 redirects for retired URLs. It is empty for now.
+
+## Brand assets
+
+Logo artwork lives in `src/lib/assets/`: `webrpc-wordmark.svg` (header), `webrpc-mark.svg` (`{}.`, icons) and `og.svg` (social card source).
+
+- Social card: `magick -font <Outfit.ttf> src/lib/assets/og.svg static/og.png` (1200x630). rsvg-convert can't load Outfit.
+- Square avatar for GitHub and social profiles: `rsvg-convert -w 560 -h 560 src/lib/assets/webrpc-mark.svg | magick -size 1024x1024 xc:'#17130F' - -gravity center -composite avatar.png`.
+- Site icons live in `static/`: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og.png`.
