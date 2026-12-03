@@ -20,6 +20,9 @@
 	class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-14 gap-y-12 px-6 pt-16 pb-14"
 >
 	<div class="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
+		<p class="-mb-3 text-[14px] font-semibold tracking-[0.12em] text-accent-strong uppercase">
+			Never write an API client again.
+		</p>
 		<h1
 			class="m-0 text-[clamp(34px,4vw,52px)] leading-[1.05] font-semibold tracking-[-0.02em] text-fg"
 		>
