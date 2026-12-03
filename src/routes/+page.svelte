@@ -29,8 +29,8 @@
 
 <Hero samples={data.samples} />
 <Languages />
-<Ridl samples={data.samples} />
 <Agents samples={data.samples} />
+<Ridl samples={data.samples} />
 <Streaming samples={data.samples} />
 <Rest samples={data.samples} />
 <Errors samples={data.samples} />
