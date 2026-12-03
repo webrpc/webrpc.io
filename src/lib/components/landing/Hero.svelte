@@ -35,7 +35,7 @@
 		</p>
 		<p class="m-0 max-w-[520px] text-[17px] text-body">
 			<strong class="font-semibold text-fg">Never write an API client again.</strong> Neither will
-			your AI agents: they edit the schema, and codegen does the rest in milliseconds,
+			your agents: they edit the schema and codegen does the rest,
 			<a href="#agents" class="text-accent-strong underline">at zero tokens</a>.
 		</p>
 		<div class="flex flex-wrap gap-3">
