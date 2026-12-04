@@ -2,7 +2,6 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import Agents from '#lib/components/landing/Agents.svelte';
 	import CallToAction from '#lib/components/landing/CallToAction.svelte';
-	import Benchmarks from '#lib/components/landing/Benchmarks.svelte';
 	import Compare from '#lib/components/landing/Compare.svelte';
 	import Credits from '#lib/components/landing/Credits.svelte';
 	import Errors from '#lib/components/landing/Errors.svelte';
@@ -42,7 +41,6 @@
 <Production samples={data.samples} />
 <Generators samples={data.samples} />
 <Compare />
-<Benchmarks />
 <Credits />
 <CallToAction />
 <BackToTop />

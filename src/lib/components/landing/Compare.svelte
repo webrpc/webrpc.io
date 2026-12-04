@@ -22,8 +22,12 @@
 			<li class="rounded-xl border border-line bg-surface p-4">
 				<p class="m-0 mb-3 font-semibold text-fg">{row.what}</p>
 				<dl class="m-0 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-[15px]">
-					<dt class="font-medium text-accent-strong">webrpc</dt>
-					<dd class="m-0 text-fg">{row.webrpc}</dd>
+					<dt class="-mx-2 rounded-l-md bg-accent/10 px-2 py-1 font-medium text-accent-strong">
+						webrpc
+					</dt>
+					<dd class="m-0 -mr-2 rounded-r-md bg-accent/10 py-1 pr-2 font-medium text-fg">
+						{row.webrpc}
+					</dd>
 					<dt class="text-muted">gRPC</dt>
 					<dd class="m-0 text-body">{row.grpc}</dd>
 					<dt class="text-muted">Twirp</dt>
@@ -43,27 +47,30 @@
 		aria-label="Comparison table"
 		tabindex="0"
 	>
-		<table class="w-full min-w-[860px] border-collapse">
+		<table class="w-full min-w-[860px] table-fixed border-collapse">
+			<colgroup>
+				<col class="w-40" />
+				<col />
+				<col />
+				<col />
+				<col />
+				<col />
+			</colgroup>
 			<thead>
 				<tr>
 					<th class="border-b border-line px-4 py-3.5"><span class="sr-only">Feature</span></th>
 					<th
-						class="border-b border-line px-4 py-3.5 text-left text-[14px] font-medium text-accent-strong"
+						class="rounded-t-xl border-b border-line bg-accent/10 px-4 py-3.5 text-left text-[13px] font-medium text-accent-strong"
 					>
 						webrpc
 					</th>
-					<th class="border-b border-line px-4 py-3.5 text-left text-[14px] font-medium text-muted">
-						gRPC
-					</th>
-					<th class="border-b border-line px-4 py-3.5 text-left text-[14px] font-medium text-muted">
-						Twirp
-					</th>
-					<th class="border-b border-line px-4 py-3.5 text-left text-[14px] font-medium text-muted">
-						OpenAPI
-					</th>
-					<th class="border-b border-line px-4 py-3.5 text-left text-[14px] font-medium text-muted">
-						By hand
-					</th>
+					{#each ['gRPC', 'Twirp', 'OpenAPI', 'By hand'] as name (name)}
+						<th
+							class="border-b border-line px-4 py-3.5 text-left text-[13px] font-medium text-muted"
+						>
+							{name}
+						</th>
+					{/each}
 				</tr>
 			</thead>
 			<tbody>
@@ -71,15 +78,27 @@
 					<tr>
 						<th
 							scope="row"
-							class="border-b border-line px-4 py-3.5 text-left align-top font-normal text-muted"
+							class="border-b border-line px-4 py-4 text-left align-top font-medium whitespace-nowrap text-fg"
 						>
 							{row.what}
 						</th>
-						<td class="border-b border-line px-4 py-3.5 align-top">{row.webrpc}</td>
-						<td class="border-b border-line px-4 py-3.5 align-top text-body">{row.grpc}</td>
-						<td class="border-b border-line px-4 py-3.5 align-top text-body">{row.twirp}</td>
-						<td class="border-b border-line px-4 py-3.5 align-top text-body">{row.openapi}</td>
-						<td class="border-b border-line px-4 py-3.5 align-top text-body">{row.hand}</td>
+						<td
+							class="border-b border-line bg-accent/10 px-4 py-4 align-top text-[15px] font-medium text-fg"
+						>
+							{row.webrpc}
+						</td>
+						<td class="border-b border-line px-4 py-4 align-top text-[15px] text-body">
+							{row.grpc}
+						</td>
+						<td class="border-b border-line px-4 py-4 align-top text-[15px] text-body">
+							{row.twirp}
+						</td>
+						<td class="border-b border-line px-4 py-4 align-top text-[15px] text-body">
+							{row.openapi}
+						</td>
+						<td class="border-b border-line px-4 py-4 align-top text-[15px] text-body">
+							{row.hand}
+						</td>
 					</tr>
 				{/each}
 			</tbody>
