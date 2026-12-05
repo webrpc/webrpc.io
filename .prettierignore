@@ -14,3 +14,6 @@ handover.md
 
 src/lib/ridl/ridl.tmLanguage.json
 src/lib/components/landing/samples/
+
+# Letter server snippet, kept as provided
+functions/_middleware.js

@@ -8,7 +8,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev --port 7735",
-		"build": "wrangler types --check && vite build",
+		"build": "wrangler types --check && vite build && node scripts/letter-worker.js",
 		"preview": "wrangler pages dev .svelte-kit/cloudflare --port 4175",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "wrangler types --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

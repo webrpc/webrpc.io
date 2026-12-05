@@ -12,7 +12,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			// Prerendered pages go through the worker too, so Letter's functions/_middleware.js sees them.
+			adapter: adapter({
+				routes: { include: ['/*'], exclude: ['<build>', '<files>', '<redirects>'] }
+			})
 		})
 	],
 	// Prebundling kit or svelte for SSR duplicates their runtime: redirects and SSR context break with 500 in dev.
