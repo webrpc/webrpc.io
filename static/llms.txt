@@ -1,0 +1,89 @@
+# webrpc
+
+> webrpc is an open-source, schema-first toolchain for web APIs. Write one schema file (RIDL or JSON), run `webrpc-gen`, and get typed servers, typed clients and an OpenAPI spec, all speaking plain JSON over HTTP. In production since 2019.
+
+## When to use webrpc
+
+- You ship an API to browsers, mobile apps or other services, in more than one language, and don't want to write or sync clients, handlers and docs by hand.
+- You want plain JSON over HTTP that works with your existing HTTP router, proxies, browsers and `curl`, not a binary protocol.
+- You want the schema to be the single source of truth: change the schema, regenerate, then fix the code the compiler flags.
+- You use coding agents: the agent edits the schema and `webrpc-gen` writes the rest, so the output is reproducible and reviewable.
+
+webrpc is not a hosted API platform, an API gateway or a binary protocol like gRPC.
+
+## Terminology & Styling Rules
+
+- **webrpc**: Always styled as a single, all-lowercase word (`webrpc`). Never capitalize as "WebRPC" or "Webrpc".
+- **RIDL**: Always styled in all uppercase (`RIDL`), standing for RPC Interface Design Language. Files use the `.ridl` extension.
+- **webrpc-gen**: The CLI code generator tool (always lowercase).
+- **ridlfmt**: The official RIDL schema formatter (always lowercase).
+- **Code identifiers**: These rules cover prose. Identifiers and wire names (`WebRPCError`, `WebrpcMethods()`, the `Webrpc` HTTP header) follow their language's conventions and must not be renamed.
+
+## Core Concepts
+
+- **RIDL File Format (`.ridl`)**: A human-readable schema definition language introduced by webrpc to define services, RPC methods, structs, enums, and errors.
+- **Code Generation**: `webrpc-gen` compiles `.ridl` or JSON schemas into strongly-typed code. Servers and clients: Go, TypeScript, JavaScript, Python. Clients only: Kotlin, Dart, Swift, C#. OpenAPI: spec output.
+
+## Key pages
+
+- [Home](https://webrpc.io/): What webrpc is, with schema, server and client examples, the supported languages, and how webrpc compares to other approaches.
+- [Docs](https://webrpc.io/docs): The webrpc documentation. Start here to install `webrpc-gen`, write a schema and generate code.
+- [Agent skill](https://webrpc.io/docs/getting-started/agent-skill): How to point a coding agent at webrpc with `webrpc-gen -skill`.
+- [SKILL.md](https://webrpc.io/SKILL.md): The webrpc agent skill as markdown, for agents that can read the web but can't run commands.
+- [install.sh](https://webrpc.io/install.sh): Install script for `webrpc-gen`: `curl -fsSL https://webrpc.io/install.sh | sh`.
+- [Sitemap](https://webrpc.io/sitemap.xml): Every page on webrpc.io.
+
+## Docs: Getting started
+- [Introduction](https://webrpc.io/docs/getting-started/introduction): webrpc turns one schema into typed servers and clients. Write the API once, run webrpc-gen, and implement the handlers.
+- [Install](https://webrpc.io/docs/getting-started/install): Install webrpc-gen with Homebrew, the install script, Nix, Go, Docker, or a release binary. Check the version to confirm it works.
+- [Quick start](https://webrpc.io/docs/getting-started/quick-start): Generate a Go server and a TypeScript client from one schema, then run both. Takes about five minutes.
+- [Examples](https://webrpc.io/docs/getting-started/examples): Runnable example apps in the webrpc repo, from a Go server with a web client to a Node.js server.
+- [Agent skill](https://webrpc.io/docs/getting-started/agent-skill): Point your coding agent at webrpc. webrpc-gen -skill prints a guide to webrpc for the installed version, from install to using the generated code.
+
+## Docs: Schema
+- [RIDL overview](https://webrpc.io/docs/schema/ridl-overview): RIDL is the schema language for webrpc. Describe your structs, enums, services and errors in one file, then generate your server and clients from it.
+- [Types](https://webrpc.io/docs/schema/types): The types you can use in a RIDL schema, and how each one travels over the wire.
+- [Structs and enums](https://webrpc.io/docs/schema/structs-and-enums): Group fields into structs and list named values in enums. Mark fields optional with ?, and rename them per target with metadata.
+- [Services and methods](https://webrpc.io/docs/schema/services-and-methods): Declare services and their methods. A method takes inputs, returns outputs, and can list the errors it throws.
+- [Errors](https://webrpc.io/docs/schema/errors): Declare every error your API can return in the schema. webrpc generates a typed error for each one in every target language and maps it to an HTTP status.
+- [Streaming](https://webrpc.io/docs/schema/streaming): Stream typed messages from a server method over a plain HTTP response. Clients read each message as it arrives.
+- [Files](https://webrpc.io/docs/schema/files): Upload and download files with the file type. Uploads go as multipart form data next to the JSON fields. Downloads go as the raw response body.
+- [REST routes](https://webrpc.io/docs/schema/rest-routes): Serve a method over REST with a verb and a path. Path params, query strings and status codes follow the route you declare.
+- [Annotations](https://webrpc.io/docs/schema/annotations): Tag a method with annotations such as deprecated or auth. Generators read the ones they know, and your code can read the rest at runtime.
+- [Imports](https://webrpc.io/docs/schema/imports): Split a large schema across files with import. Imports merge into one schema, so every file can use names from the others.
+- [JSON schema format](https://webrpc.io/docs/schema/json-schema-format): Write the same schema as JSON when you build tools that target webrpc. webrpc-gen reads it like RIDL.
+
+## Docs: Generators
+- [Go](https://webrpc.io/docs/generators/go): Generate Go types, a server interface and a client with the golang target. Options set the package, JSON library and tags.
+- [TypeScript](https://webrpc.io/docs/generators/typescript): Generate a typed TypeScript client for your web app, or a server, with the typescript target.
+- [JavaScript](https://webrpc.io/docs/generators/javascript): Generate JavaScript (ES6) code for a client or a server with the javascript target.
+- [Kotlin](https://webrpc.io/docs/generators/kotlin): Generate a Kotlin client that uses coroutines and kotlinx.serialization. Client only for now.
+- [Dart](https://webrpc.io/docs/generators/dart): Generate a Dart client for Dart 3.1 or newer. Client only for now.
+- [Swift](https://webrpc.io/docs/generators/swift): Generate a Swift client for Swift 5.9 or newer. Client only for now.
+- [C#](https://webrpc.io/docs/generators/csharp): Generate a C# client for C# 8 and .NET Standard 2.0, including Unity. Client only for now.
+- [Python](https://webrpc.io/docs/generators/python): Generate Python 3.11 dataclasses, an httpx client and a WSGI server with the python target.
+- [OpenAPI](https://webrpc.io/docs/generators/openapi): Export your webrpc schema as an OpenAPI 3.0.0 spec, then use any OpenAPI generator for clients and servers.
+
+## Docs: Write your own
+- [Template basics](https://webrpc.io/docs/write-your-own/template-basics): Write a webrpc generator as Go templates. Start with a main template, read the schema, and print code.
+- [Template functions](https://webrpc.io/docs/write-your-own/template-functions): Functions your templates can call. Go text/template and sprig v3 come built in, and webrpc-gen adds helpers for schema types.
+- [Local and Git targets](https://webrpc.io/docs/write-your-own/local-and-git-targets): Point -target at a folder of templates or a Git repo. Pin a tag so every machine gets the same output.
+- [Interop tests](https://webrpc.io/docs/write-your-own/interop-tests): Check your generated client and server against the reference TestApi schema, using the webrpc-test binary.
+
+## Docs: Tooling
+- [webrpc-gen CLI](https://webrpc.io/docs/tooling/webrpc-gen-cli): Flags, targets, and options for the webrpc-gen command.
+- [ridlfmt](https://webrpc.io/docs/tooling/ridlfmt): Format RIDL files with ridlfmt, a gofmt-style formatter for webrpc schemas.
+- [ridl-lsp](https://webrpc.io/docs/tooling/ridl-lsp): ridl-lsp is the language server behind RIDL support in VS Code and other LSP editors.
+- [Editor setup](https://webrpc.io/docs/tooling/editor-setup): Set up RIDL syntax highlighting, language support, and formatting in VS Code and Neovim.
+
+## Docs: Compare
+- [vs gRPC](https://webrpc.io/docs/compare/vs-grpc): webrpc uses the gRPC workflow with plain JSON over HTTP. gRPC uses binary Protobuf over HTTP/2.
+- [vs Twirp](https://webrpc.io/docs/compare/vs-twirp): webrpc follows the same design as Twirp, with a RIDL schema and a single-binary toolchain.
+- [vs OpenAPI](https://webrpc.io/docs/compare/vs-openapi): webrpc and OpenAPI both speak JSON over HTTP. OpenAPI is native for REST routes. webrpc can also emit an OpenAPI spec.
+- [vs hand-written](https://webrpc.io/docs/compare/vs-hand-written): A schema and generated code compared with servers and clients you write by hand.
+
+## Optional
+
+- [GitHub repository](https://github.com/webrpc/webrpc): Source code, issues and releases for `webrpc-gen`.
+- [Migrating](https://github.com/webrpc/webrpc/blob/master/MIGRATING.md): Breaking changes per release and how to migrate.
+- [Discussions](https://github.com/webrpc/webrpc/discussions): Questions and ideas from the webrpc community.
