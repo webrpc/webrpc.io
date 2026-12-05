@@ -17,10 +17,40 @@
 	import Ridl from '#lib/components/landing/Ridl.svelte';
 	import SchemaTree from '#lib/components/landing/SchemaTree.svelte';
 	import Streaming from '#lib/components/landing/Streaming.svelte';
+	import { SITE_URL } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const organization = {
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: 'webrpc',
+		url: SITE_URL,
+		logo: `${SITE_URL}/icon-512.png`,
+		description:
+			'webrpc is an open-source, schema-first toolchain for web APIs. One schema file generates typed servers, typed clients and OpenAPI docs, all speaking plain JSON over HTTP. In production since 2019.',
+		foundingDate: '2019',
+		sameAs: ['https://github.com/webrpc', 'https://github.com/webrpc/webrpc'],
+		member: {
+			'@type': 'Person',
+			name: 'Peter Kieltyka',
+			url: 'https://github.com/pkieltyka'
+		}
+	};
+	// Escape `<` so the JSON can never close the script tag early; the closing tag is split so
+	// Svelte doesn't read it as the end of this block.
+	const organizationJsonLd =
+		'<script type="application/ld+json">' +
+		JSON.stringify(organization).replace(/</g, '\\u003c') +
+		'</' +
+		'script>';
 </script>
+
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html organizationJsonLd}
+</svelte:head>
 
 <Seo
 	title="webrpc"

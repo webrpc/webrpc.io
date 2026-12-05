@@ -1,7 +1,7 @@
-# The install script and agent files live in the webrpc repo, so they ship with the code they describe.
+# The install script and agent skill live in the webrpc repo, so they ship with the code they describe.
+# llms.txt is served from static/llms.txt so it can list the pages on this site.
 /install.sh  https://raw.githubusercontent.com/webrpc/webrpc/master/scripts/install.sh  302
 /SKILL.md  https://raw.githubusercontent.com/webrpc/webrpc/master/skills/webrpc/SKILL.md  302
-/llms.txt  https://raw.githubusercontent.com/webrpc/webrpc/master/llms.txt  302
 
 # Retired docs URLs.
 /docs/tooling/coding-agents  /docs/getting-started/agent-skill  301
