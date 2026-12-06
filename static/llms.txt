@@ -22,7 +22,7 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 ## Core Concepts
 
 - **RIDL File Format (`.ridl`)**: A human-readable schema definition language introduced by webrpc to define services, RPC methods, structs, enums, and errors.
-- **Code Generation**: `webrpc-gen` compiles `.ridl` or JSON schemas into strongly-typed code. Servers and clients: Go, TypeScript, JavaScript, Python. Clients only: Kotlin, Dart, Swift, C#. OpenAPI: spec output.
+- **Code Generation**: `webrpc-gen` compiles `.ridl` or JSON schemas into strongly-typed code. Servers and clients: Go, TypeScript, JavaScript, Python, Rust. Clients only: Kotlin, Dart, Swift, C#. OpenAPI: spec output.
 
 ## Key pages
 
@@ -62,6 +62,7 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 - [Swift](https://webrpc.io/docs/generators/swift): Generate a Swift client for Swift 5.9 or newer. Client only for now.
 - [C#](https://webrpc.io/docs/generators/csharp): Generate a C# client for C# 8 and .NET Standard 2.0, including Unity. Client only for now.
 - [Python](https://webrpc.io/docs/generators/python): Generate Python 3.11 dataclasses, an httpx client and a WSGI server with the python target.
+- [Rust](https://webrpc.io/docs/generators/rust): Generate Rust types, a server trait served by any tower-compatible framework and an async client with the rust target.
 - [OpenAPI](https://webrpc.io/docs/generators/openapi): Export your webrpc schema as an OpenAPI 3.0.0 spec, then use any OpenAPI generator for clients and servers.
 
 ## Docs: Write your own

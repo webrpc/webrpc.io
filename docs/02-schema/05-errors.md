@@ -75,6 +75,27 @@ try {
 }
 ```
 
+## Rust
+
+Return the generated constant, such as `WebrpcError::ALREADY_ADOPTED`. Attach the underlying cause with `with_cause`.
+
+```rust title="adopt.rs"
+if pet.status == PetStatus::Adopted {
+    return Err(WebrpcError::ALREADY_ADOPTED);
+}
+self.db.save(&pet).await.map_err(|err| WebrpcError::WEBRPC_INTERNAL_ERROR.with_cause(err))?;
+```
+
+On the client, compare an error with `is`, or match on `err.kind()`, a `WebrpcErrorKind` enum.
+
+```rust title="client.rs"
+match api.adopt_pet(&AdoptPetRequest { id }).await {
+    Ok(resp) => welcome_home(resp.pet),
+    Err(err) if err.is(&WebrpcError::ALREADY_ADOPTED) => show_too_late(),
+    Err(err) => return Err(err.into()),
+}
+```
+
 ## Built-in errors
 
 webrpc reserves zero and negative codes for transport errors.

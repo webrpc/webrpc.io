@@ -5,11 +5,13 @@
 
 	const tabs = [
 		{ id: 'chi', label: 'Go chi' },
-		{ id: 'std', label: 'Go net/http' }
+		{ id: 'std', label: 'Go net/http' },
+		{ id: 'axum', label: 'Rust axum' }
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		chi: samples['mount.chi'],
-		std: samples['mount.std']
+		std: samples['mount.std'],
+		axum: samples['mount.axum']
 	});
 	let selected = $state('chi');
 </script>

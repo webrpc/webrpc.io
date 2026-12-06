@@ -7,11 +7,13 @@
 	const tabs = [
 		{ id: 'go', label: 'Go server' },
 		{ id: 'ts', label: 'TypeScript client' },
+		{ id: 'rust', label: 'Rust client' },
 		{ id: 'wire', label: 'On the wire' }
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		go: samples['errors.go'],
 		ts: samples['errors.ts'],
+		rust: samples['errors.rs'],
 		wire: samples['errors.wire']
 	});
 	let selected = $state('go');

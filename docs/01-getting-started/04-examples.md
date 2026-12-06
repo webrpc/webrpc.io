@@ -7,13 +7,14 @@ description: Runnable example apps in the webrpc repo, from a Go server with a w
 
 The [webrpc repo](https://github.com/webrpc/webrpc/tree/master/_examples) ships these examples.
 
-| Example                                                                                     | Server               | Client             | What it shows                                                |
-| ------------------------------------------------------------------------------------------- | -------------------- | ------------------ | ------------------------------------------------------------ |
-| [hello-webrpc](https://github.com/webrpc/webrpc/tree/master/_examples/hello-webrpc)         | Go                   | TypeScript web app | The smallest full app. Start here.                           |
-| [golang-basics](https://github.com/webrpc/webrpc/tree/master/_examples/golang-basics)       | Go                   | Go                 | A Go server and a Go client, with services split by package. |
-| [golang-imports](https://github.com/webrpc/webrpc/tree/master/_examples/golang-imports)     | Go                   | Go                 | A schema that imports other `.ridl` files.                   |
-| [node-ts](https://github.com/webrpc/webrpc/tree/master/_examples/node-ts)                   | Node.js (TypeScript) | TypeScript web app | A Node.js server with a TypeScript client.                   |
-| [webrpc-streaming](https://github.com/webrpc/webrpc/tree/master/_examples/webrpc-streaming) | Go                   | TypeScript web app | A chat app that streams messages from the server over SSE.   |
+| Example                                                                                     | Server               | Client             | What it shows                                                          |
+| ------------------------------------------------------------------------------------------- | -------------------- | ------------------ | ---------------------------------------------------------------------- |
+| [hello-webrpc](https://github.com/webrpc/webrpc/tree/master/_examples/hello-webrpc)         | Go                   | TypeScript web app | The smallest full app. Start here.                                     |
+| [golang-basics](https://github.com/webrpc/webrpc/tree/master/_examples/golang-basics)       | Go                   | Go                 | A Go server and a Go client, with services split by package.           |
+| [golang-imports](https://github.com/webrpc/webrpc/tree/master/_examples/golang-imports)     | Go                   | Go                 | A schema that imports other `.ridl` files.                             |
+| [rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics)           | Rust (axum)          | Rust (reqwest)     | The golang-basics schema in Rust, with a file upload and client tests. |
+| [node-ts](https://github.com/webrpc/webrpc/tree/master/_examples/node-ts)                   | Node.js (TypeScript) | TypeScript web app | A Node.js server with a TypeScript client.                             |
+| [webrpc-streaming](https://github.com/webrpc/webrpc/tree/master/_examples/webrpc-streaming) | Go                   | TypeScript web app | A chat app that streams messages from the server over SSE.             |
 
 ## Run hello-webrpc
 

@@ -48,7 +48,7 @@ The agent installs `webrpc-gen` if needed, reads the skill, and follows it.
 - Installing `webrpc-gen` and `ridlfmt`
 - The workflow: edit the `.ridl` schema, regenerate, never edit `*.gen.*` files
 - Generating code for each target, and filtering services and methods
-- Implementing a Go server, calling the TypeScript and Go clients, and handling errors
+- Implementing a Go or Rust server, calling the TypeScript, Go and Rust clients, and handling errors
 - RIDL: types, services, errors, annotations, REST routes, field metadata and custom templates
 - Common mistakes, such as a missing `webrpc = v1` header or a missing `?` on a nullable field
 

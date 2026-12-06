@@ -8,12 +8,14 @@
 	const tabs = [
 		{ id: 'ridl', label: 'api.ridl' },
 		{ id: 'go', label: 'Go server' },
+		{ id: 'rust', label: 'Rust server' },
 		{ id: 'ts', label: 'TypeScript client' },
 		{ id: 'curl', label: 'curl' }
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		ridl: samples['hero.ridl'],
 		go: samples['hero.go'],
+		rust: samples['hero.rs'],
 		ts: samples['hero.ts'],
 		curl: samples['hero.curl']
 	});

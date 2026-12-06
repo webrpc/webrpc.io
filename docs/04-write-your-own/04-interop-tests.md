@@ -66,6 +66,7 @@ The webrpc repo runs its own interop suites. Use these when you change a generat
 - `make test-go` runs the Go tests, including `TestInteroperability` and `TestRESTInteroperability`.
 - `make test-interoperability` runs the `webrpc-test` binaries against each other.
 - `make test-interop` runs the TypeScript, JavaScript, and C# suites. It needs Node and the .NET SDK.
+- `make -C tests/interop-rust test` runs the Rust suite. It tests the Rust server with `webrpc-test -client`, including `-rest`, and the Rust client against the Go test server. It needs cargo.
 
 > [!NOTE]
 > The Python generator does not support the file methods or the REST service. Its suite in `tests/interop-python` uses a filtered copy of the schema.

@@ -89,4 +89,11 @@ describe('shared shiki languages', () => {
 		const colours = new Set(html.match(/color:#[0-9a-f]{6}/gi));
 		expect(colours.size).toBeGreaterThan(1);
 	});
+
+	it('colours a ```rust fence', async () => {
+		const { html } = await render('```rust\nfn main() {\n    let n: u32 = 1;\n}\n```\n');
+		// Token spans only: the <pre> style alone carries two colours.
+		const colours = new Set(html.match(/<span style="color:#[0-9a-f]{6}/gi));
+		expect(colours.size).toBeGreaterThan(1);
+	});
 });
