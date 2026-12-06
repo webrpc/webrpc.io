@@ -126,7 +126,7 @@ Copy the method signatures from the generated trait; the compiler lists any you 
 
 ### Mount it on axum
 
-`ExampleServer` is cheap to clone and implements `tower_service::Service`. It serves `POST <basepath><Service>/<Method>` and the [REST routes](/docs/schema/rest-routes) of its methods. The prefix is the schema's `basepath`, `/rpc/` when it is unset. rust-basics sets `/v1/`.
+`ExampleServer` is cheap to clone and implements `tower_service::Service`. It serves `POST <basepath><Service>/<Method>` and the [REST routes](/docs/schema/rest-routes) of its methods, using the schema's `basepath` (rust-basics sets `/v1/`).
 
 ```rust title="src/main.rs"
 let server = ExampleServer::new(MyService);
@@ -175,7 +175,7 @@ match client.get_user_v2(&req).await {
 
 A client method borrows what it only serializes: a `string` is `&str`, a list `&[T]`, and a struct, map, `any`, `bigint` or `[]byte` `&T`. An optional one wraps the borrow: `Option<&str>`, `Option<&[T]>`, `Option<&T>`. Scalars, enums, timestamps and arguments that hold a `file` go by value.
 
-The base URL is everything before the method path: `http://host` for `http://host/rpc/Example/Ping`. It may have a path of its own.
+The base URL is everything before the method path: `http://host` for `http://host/v1/Example/Ping`. It may have a path of its own.
 
 ### Transport
 
