@@ -35,9 +35,11 @@ See [Local and Git targets](/docs/write-your-own/local-and-git-targets) for the 
 If `-schemaVersion` is not set, `webrpc-gen` reads the `WEBRPC_SCHEMA_VERSION` environment variable.
 
 > [!NOTE]
-> A schema with services and no `basepath` fails with:
+> A RIDL schema with services and no `basepath` fails with:
 >
 > `schema error: basepath is required when a schema defines services. Add 'basepath = /v1' (recommended for new services), or 'basepath = /rpc' to keep the paths that webrpc-gen used by default before, or any other prefix you prefer.`
+>
+> A JSON schema gets the same message with JSON syntax (`Add "basepath": "/v1" (recommended for new services), or "basepath": "/rpc"`).
 
 ## Filter services and methods
 

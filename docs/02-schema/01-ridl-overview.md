@@ -61,7 +61,7 @@ Every schema starts with `webrpc = v1`. The other header lines describe your app
 - `webrpc = v1` sets the schema format version.
 - `name` is the name of your app.
 - `version` is the version of your schema.
-- `basepath` is the prefix for every route, required when a schema defines services. Use `/v1` for new services; `/rpc` keeps the paths `webrpc-gen` used by default before, and `/` or any other prefix also works.
+- `basepath` is the prefix for every route, required when a schema defines services. Use `/v1` for new services; `/rpc` keeps the paths `webrpc-gen` used by default before, and `/` or any other prefix also works. Put `basepath` in the root file passed to `webrpc-gen`, including when its services come from imports; imported files may omit it or repeat the same value.
 
 ## Comments
 
