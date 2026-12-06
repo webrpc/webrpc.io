@@ -1,6 +1,6 @@
 ---
 title: Rust
-description: Generate Rust types, a server trait served by any tower-compatible framework and an async client with the rust target.
+description: Generate Rust types, a server trait served by any framework and an async client with the rust target.
 ---
 
 ## Overview
