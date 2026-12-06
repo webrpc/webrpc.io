@@ -35,7 +35,9 @@ See [Local and Git targets](/docs/write-your-own/local-and-git-targets) for the 
 If `-schemaVersion` is not set, `webrpc-gen` reads the `WEBRPC_SCHEMA_VERSION` environment variable.
 
 > [!NOTE]
-> A schema with services and no `basepath` gets a warning. `webrpc-gen` then uses `/rpc/`. Add `basepath = /rpc` to the schema.
+> A schema with services and no `basepath` prints:
+>
+> `warning: <schema> has services but no basepath, so webrpc-gen uses the default /rpc/. Add 'basepath = /rpc' to keep these paths. New services should use 'basepath = /v1'. basepath will be required in a future version of webrpc.`
 
 ## Filter services and methods
 

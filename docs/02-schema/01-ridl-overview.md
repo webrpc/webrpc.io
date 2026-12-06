@@ -43,7 +43,7 @@ error 1001 DatabaseDown "service outage"    HTTP 503
 ```
 
 > [!NOTE]
-> `basepath` defaults to `/rpc/` when you define services. `version` is required when you define services.
+> When a schema defines services without a `basepath`, `webrpc-gen` defaults to `/rpc/`. `version` is required when you define services.
 
 ## Succinct methods
 
@@ -61,7 +61,7 @@ Every schema starts with `webrpc = v1`. The other header lines describe your app
 - `webrpc = v1` sets the schema format version.
 - `name` is the name of your app.
 - `version` is the version of your schema.
-- `basepath` is the prefix for every route, such as `/v1`.
+- `basepath` is the prefix for every route. Use `/v1` for new services; `/rpc`, `/` or any other prefix also works.
 
 ## Comments
 

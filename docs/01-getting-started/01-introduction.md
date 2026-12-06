@@ -16,7 +16,7 @@ webrpc = v1
 
 name = hello-webrpc
 version = v1.0.0
-basepath = /
+basepath = /v1
 
 service Example
   - Ping() => (status: bool)

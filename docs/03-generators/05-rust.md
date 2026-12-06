@@ -175,7 +175,7 @@ match client.get_user_v2(&req).await {
 
 A client method borrows what it only serializes: a `string` is `&str`, a list `&[T]`, and a struct, map, `any`, `bigint` or `[]byte` `&T`. An optional one wraps the borrow: `Option<&str>`, `Option<&[T]>`, `Option<&T>`. Scalars, enums, timestamps and arguments that hold a `file` go by value.
 
-The base URL is everything before the method path: `http://host` for `http://host/rpc/Example/Ping`. It may have a path of its own.
+The base URL is everything before the method path: `http://host` for `http://host/v1/Example/Ping`. It may have a path of its own.
 
 ### Transport
 
