@@ -8,12 +8,16 @@
 		{ id: 'ts', label: 'TypeScript' },
 		{ id: 'goServer', label: 'Go server' },
 		{ id: 'goClient', label: 'Go client' },
+		{ id: 'rustServer', label: 'Rust server' },
+		{ id: 'rustClient', label: 'Rust client' },
 		{ id: 'cs', label: 'C#' }
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		ts: samples['streaming.ts'],
 		goServer: samples['streaming.goServer'],
 		goClient: samples['streaming.goClient'],
+		rustServer: samples['streaming.rustServer'],
+		rustClient: samples['streaming.rustClient'],
 		cs: samples['streaming.cs']
 	});
 	let selected = $state('ts');
