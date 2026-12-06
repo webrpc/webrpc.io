@@ -13,6 +13,41 @@ The `rust` target generates one module of Rust 1.88+ code for edition 2024. It m
 
 The generated code names no async runtime: your HTTP server or client brings one. [_examples/rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is a complete axum server and reqwest client. The snippets on this page use its schema, except where they say otherwise.
 
+## Frameworks
+
+The generated code is not tied to a web framework. The server is a `tower_service::Service` over `http` types, so any tower-based stack mounts it as it is. For anything else, `handle(request)` takes an `http::Request` and returns an `http::Response`. With `-tower=false`, the server drops the `tower-service` dependency and keeps `handle`.
+
+We mounted the rust-basics server on each of these and called it with the generated client, a schema error included:
+
+| Framework         | Mount                                                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| axum 0.8          | `Router::new().route_service("/v1/Example/{*method}", server)`, or `.fallback_service(server)`                                                 |
+| hyper 1           | `TowerToHyperService::new(server)` from hyper-util, or `server.handle(req)` in a `service_fn`                                                  |
+| tower, tower-http | `ServiceBuilder` layers around the server. See the note below.                                                                                 |
+| poem 3            | `Route::new().at("/v1/Example/*method", server.compat())`, with poem's `tower-compat` feature                                                  |
+| salvo 0.89        | `Router::with_path("v1/Example/{**method}").goal(TowerServiceCompat::<ReqBody, _, _, _>::compat(server))`, with salvo's `tower-compat` feature |
+| actix-web 4       | A bridge function that calls `handle`, in [gen/rust/README.md](https://github.com/webrpc/webrpc/blob/master/gen/rust/README.md)                |
+
+A layer that answers a request itself, such as tower-http's `CorsLayer`, `TimeoutLayer` or `RequestBodyLimitLayer`, needs a response body that implements `Default`. Put it on an axum `Router`, or box the server's body under it with `.map_response(|res| res.map(|body| body.boxed_unsync()))` from `http_body_util::BodyExt`.
+
+[rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is the complete example, on axum. axum is only that example's choice: the generated code does not depend on it.
+
+The client sends its requests with `reqwest::Client` out of the box. With `-reqwest=false`, it has no HTTP client dependency: implement the small `Transport` trait for any HTTP client, such as hyper-util's:
+
+```rust
+struct HyperTransport(Client<HttpConnector, RequestBody>);
+
+impl Transport for HyperTransport {
+    type ResponseBody = hyper::body::Incoming;
+
+    async fn send(&self, request: http::Request<RequestBody>) -> Result<http::Response<hyper::body::Incoming>, BoxError> {
+        Ok(self.0.request(request).await?)
+    }
+}
+```
+
+Build it with `HyperTransport(Client::builder(TokioExecutor::new()).build_http())`. [Transport](#transport) below wraps `reqwest::Client` to add a header.
+
 ## Generate
 
 ```sh title="terminal"
