@@ -15,6 +15,7 @@ const LANGS = [
 	'yaml',
 	'diff',
 	'csharp',
+	'rust',
 	'make',
 	'lua',
 	'markdown'
