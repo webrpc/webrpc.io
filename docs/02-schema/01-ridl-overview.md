@@ -90,6 +90,7 @@ webrpc-gen -schema=example.ridl -target=typescript -client -out=./web/client.ts
 | `typescript`          | yes    | yes    |
 | `javascript`          | yes    | yes    |
 | `python`              | yes    | yes    |
+| `rust`                | yes    | yes    |
 | `openapi` (spec only) | no     | no     |
 | `kotlin`              | no     | yes    |
 | `dart`                | no     | yes    |

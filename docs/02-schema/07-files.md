@@ -39,6 +39,8 @@ The Go server reads the parts in the order they arrive. Read each file body in t
 
 The Go server caps upload bodies at 32 MiB by default. Set `MaxUploadSize` on the server to change the cap.
 
+The Rust server caps the whole request body at 32 MiB by default. Set `max_body_size` in `ServerOptions` to change the cap. See [Files](/docs/generators/rust#files) on the Rust page.
+
 ## Download
 
 A download method returns the file as the raw response body. The client gets the file name, the content type, the size and a body reader.

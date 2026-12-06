@@ -14,7 +14,7 @@ service PetStore
 
 The server sends many `PetEvent` values. The client gets them one at a time.
 
-The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C# exits with an error.
+The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C# and Rust exit with an error.
 
 ```ridl
 service Example
@@ -76,6 +76,10 @@ for {
     render(event)
 }
 ```
+
+## Rust
+
+The Rust server gives the method a writer to `send` each message. The Rust client returns a reader that you call `next()` on, which is also a `futures_core::Stream`. See [Streams](/docs/generators/rust#streams) on the Rust page.
 
 ## Errors in a stream
 
