@@ -32,9 +32,17 @@ A layer that answers a request itself, such as tower-http's `CorsLayer`, `Timeou
 
 [rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is the complete example, on axum. axum is only that example's choice: the generated code does not depend on it.
 
-The client sends its requests with `reqwest::Client` out of the box. With `-reqwest=false`, it has no HTTP client dependency: implement the small `Transport` trait for any HTTP client, such as hyper-util's:
+The client sends its requests with `reqwest::Client` out of the box. With `-reqwest=false`, it has no HTTP client dependency: implement the small `Transport` trait for any HTTP client, such as hyper-util's. Add it next to the dependencies from the generated header:
 
-```rust
+```toml title="Cargo.toml"
+hyper = "1"
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+```
+
+```rust title="src/lib.rs"
+use example::{BoxError, RequestBody, Transport};
+use hyper_util::client::legacy::{Client, connect::HttpConnector};
+
 struct HyperTransport(Client<HttpConnector, RequestBody>);
 
 impl Transport for HyperTransport {
@@ -46,7 +54,7 @@ impl Transport for HyperTransport {
 }
 ```
 
-Build it with `HyperTransport(Client::builder(TokioExecutor::new()).build_http())`. [Transport](#transport) below wraps `reqwest::Client` to add a header.
+Build it with `HyperTransport(Client::builder(hyper_util::rt::TokioExecutor::new()).build_http())`. [Transport](#transport) below wraps `reqwest::Client` to add a header.
 
 ## Generate
 

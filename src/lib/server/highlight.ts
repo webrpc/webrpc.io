@@ -16,6 +16,7 @@ const LANGS = [
 	'diff',
 	'csharp',
 	'rust',
+	'toml',
 	'make',
 	'lua',
 	'markdown'
