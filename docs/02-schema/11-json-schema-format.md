@@ -14,6 +14,7 @@ Use the JSON format when a tool writes your schema. Write RIDL by hand. `webrpc-
 	"webrpc": "v1",
 	"name": "example",
 	"version": "v0.0.1",
+	"basepath": "/v1",
 	"types": [
 		{
 			"name": "Kind",

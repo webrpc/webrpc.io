@@ -126,7 +126,7 @@ Copy the method signatures from the generated trait; the compiler lists any you 
 
 ### Mount it on axum
 
-`ExampleServer` is cheap to clone and implements `tower_service::Service`. It serves `POST <basepath><Service>/<Method>` and the [REST routes](/docs/schema/rest-routes) of its methods. The prefix is the schema's `basepath`, `/rpc/` when it is unset. rust-basics sets `/v1/`.
+`ExampleServer` is cheap to clone and implements `tower_service::Service`. It serves `POST <basepath><Service>/<Method>` and the [REST routes](/docs/schema/rest-routes) of its methods, using the schema's `basepath` (rust-basics sets `/v1/`).
 
 ```rust title="src/main.rs"
 let server = ExampleServer::new(MyService);
