@@ -11,7 +11,7 @@ The `rust` target generates one module of Rust 1.88+ code for edition 2024. It m
 - A server trait with one `async fn` per RPC, and a server that is a tower `Service` over `http` types. Mount it on axum, hyper or any HTTP server.
 - An async client that sends its requests with a `Transport`, `reqwest` by default.
 
-The generated code names no async runtime: your HTTP server or client brings one. [_examples/rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is a complete axum server and reqwest client. Every snippet on this page uses its schema.
+The generated code names no async runtime: your HTTP server or client brings one. [_examples/rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is a complete axum server and reqwest client. The snippets on this page use its schema, except where they say otherwise.
 
 ## Generate
 
