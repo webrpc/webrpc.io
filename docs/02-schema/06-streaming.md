@@ -77,9 +77,9 @@ for {
 }
 ```
 
-## Rust
+## Server and client in Rust
 
-The Rust server gives the method a writer to `send` each message. The Rust client returns a reader that you call `next()` on, which is also a `futures_core::Stream`. See [Streams](/docs/generators/rust#streams) on the Rust page.
+The Rust server gives the method a writer to `send` each message. The Rust client returns a reader that you call `next()` on, which is also a `futures_core::Stream`. The Rust server sends keep-alive lines only when `ServerOptions` has a `KeepAlive`. See [Streams](/docs/generators/rust#streams) on the Rust page.
 
 ## Errors in a stream
 

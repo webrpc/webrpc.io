@@ -8,7 +8,7 @@ description: Generate Rust types, a server trait served by any tower-compatible 
 The `rust` target generates one module of Rust 1.88+ code for edition 2024. It makes both the server and the client.
 
 - Serde types for every struct, enum and error.
-- A server trait with one `async fn` per RPC, and a server that is a tower `Service` over `http` types. Mount it on axum, hyper or any HTTP server.
+- A server trait with one `async fn` per RPC, and a server that is a tower `Service` over `http` types. Mount it on axum, hyper or any tower-based stack. `handle(request)` serves the rest.
 - An async client that sends its requests with a `Transport`, `reqwest` by default.
 
 The generated code names no async runtime: your HTTP server or client brings one. [_examples/rust-basics](https://github.com/webrpc/webrpc/tree/master/_examples/rust-basics) is a complete axum server and reqwest client. The snippets on this page use its schema, except where they say otherwise.
@@ -77,7 +77,7 @@ impl Example for MyService {
         Ok(GetUserResponse { user, ..Default::default() })
     }
 
-    // sketch: the trait's other methods go here too.
+    // the trait's other methods go here too.
 }
 ```
 
@@ -110,7 +110,7 @@ let server = ExampleServer::new(MyService).with_options(options);
 With `-tower=false`, drop `tower-service` from `Cargo.toml`. `handle(request)` serves one request from hyper or any other HTTP server:
 
 ```rust
-// sketch: needs hyper, which rust-basics does not use.
+// needs hyper, which rust-basics does not use.
 let server = ExampleServer::new(MyService);
 let svc = hyper::service::service_fn(move |req: http::Request<hyper::body::Incoming>| {
     let server = server.clone();
@@ -132,7 +132,7 @@ match client.get_user_v2(&req).await {
 }
 ```
 
-A client method borrows what it only serializes: a `string` is `&str`, a list `&[T]`, a struct `&T`, and an optional one `Option<&T>`. Scalars, enums, timestamps and arguments that hold a `file` go by value.
+A client method borrows what it only serializes: a `string` is `&str`, a list `&[T]`, and a struct, map, `any`, `bigint` or `[]byte` `&T`. An optional one wraps the borrow: `Option<&str>`, `Option<&[T]>`, `Option<&T>`. Scalars, enums, timestamps and arguments that hold a `file` go by value.
 
 The base URL is everything before the method path: `http://host` for `http://host/rpc/Example/Ping`. It may have a path of its own.
 
@@ -178,14 +178,18 @@ async fn unknown_user() {
 }
 ```
 
-For a method that reads headers, build the context from a request with `RequestContext::from(parts)`, where `parts` comes from `http::Request::builder()` and `into_parts()`.
+For a method that reads headers, build the context from a request:
+
+```rust
+let ctx = RequestContext::from(http::Request::builder().header("x-user", "7").body(()).unwrap().into_parts().0);
+```
 
 ## Streams
 
-A method with `=> stream (...)` outputs gets a `<Service><Method>Writer` as its last argument. It returns once it has sent everything. These snippets use the `Stream` service of [tests/interop-rust](https://github.com/webrpc/webrpc/tree/master/tests/interop-rust), since rust-basics has no streams.
+A method with `=> stream (...)` outputs gets a `<Service><Method>Writer` as its last argument. It returns once it has sent everything. `send` borrows its arguments as client methods do, so pass a struct as `&item`. These snippets use the `Stream` service of [tests/interop-rust](https://github.com/webrpc/webrpc/tree/master/tests/interop-rust), since rust-basics has no streams.
 
 ```rust
-// sketch: from tests/interop-rust/stream.ridl; rust-basics has no streams.
+// from tests/interop-rust/stream.ridl; rust-basics has no streams.
 // Utc::now() needs chrono's "clock" feature.
 async fn countdown(&self, _ctx: &RequestContext, from: u32, mut stream: StreamCountdownWriter) -> Result<(), WebrpcError> {
     for n in (1..=from).rev() {
@@ -198,14 +202,14 @@ async fn countdown(&self, _ctx: &RequestContext, from: u32, mut stream: StreamCo
 The response is `application/x-ndjson`, one JSON object per `send`. An error from the method becomes the last line. For keep-alive lines, give the server a timer from your runtime:
 
 ```rust
-// sketch: for a schema with streaming methods.
+// for a schema with streaming methods.
 let options = ServerOptions::default().keep_alive(KeepAlive::new(Duration::from_secs(10), tokio::time::sleep));
 ```
 
 On the client, a streaming method returns a `<Service><Method>Reader`. Call `next()` in a loop. The reader is also a `futures_core::Stream` of the same items.
 
 ```rust
-// sketch: from tests/interop-rust/stream.ridl.
+// from tests/interop-rust/stream.ridl.
 let mut reader = client.countdown(3).await?;
 while let Some(item) = reader.next().await {
     let (n, at) = item?;
@@ -216,7 +220,7 @@ while let Some(item) = reader.next().await {
 To test a streaming method, serve one in-memory request with `handle` and read the lines of the body:
 
 ```rust
-// sketch: for the Stream service of tests/interop-rust/stream.ridl.
+// for the Stream service of tests/interop-rust/stream.ridl.
 use http_body_util::{BodyExt, Full};
 
 #[tokio::test]
@@ -245,7 +249,6 @@ Stream inputs, `stream Foo(...)`, fail generation.
 An argument that holds a `file` is passed by value. Build one with `WebrpcFile::from_bytes`:
 
 ```rust
-// An argument holding a file is passed by value.
 let png = std::fs::read("me.png")?;
 let avatar = WebrpcFile::from_bytes(png).with_name("me.png").with_content_type("image/png");
 client.upload_avatar(UploadAvatarRequest { user_id: 7, avatar }).await?;
@@ -270,24 +273,30 @@ impl Example for MyService {
         Ok(WebrpcFile::from_bytes(data).with_content_type("image/png"))
     }
 
-    // sketch: the trait's other methods go here too.
+    // the trait's other methods go here too.
 }
 ```
 
-The whole request body counts toward `max_body_size`. A method with exactly one `file` input streams it to the handler as it arrives.
+The whole request body counts toward `max_body_size`. A method with exactly one `file` input, not a `[]file`, streams it to the handler as it arrives.
 
 ## REST routes
 
 A method with routes is served on them, with the same trait method. On a route that declares several success codes, such as `+ success 200|201`, the handler picks one with `ctx.set_status`. `ctx.status()` reads it back.
 
 ```rust
-// sketch: a method with `+ success 200|201` routes, which rust-basics does not have.
+// a method with `+ success 200|201` routes, which rust-basics does not have.
 async fn upsert_item(&self, ctx: &RequestContext, item: Item) -> Result<Item, WebrpcError> {
     if self.insert(&item) {
         ctx.set_status(http::StatusCode::CREATED);
     }
     Ok(item)
 }
+```
+
+A service with routes answers outside its `<basepath><Service>/` prefix. Mount it as the fallback:
+
+```rust
+let app = axum::Router::new().fallback_service(server);
 ```
 
 The client calls a method's first route. See [REST routes](/docs/schema/rest-routes) for the schema side.
@@ -310,7 +319,8 @@ The client calls a method's first route. See [REST routes](/docs/schema/rest-rou
 | `file`, `[]file`                                 | `WebrpcFile`, `Vec<WebrpcFile>`       |
 | optional `name?: T`                              | `Option<T>`                           |
 
-- Structs derive `Debug, Clone, PartialEq, Default`, plus `Eq` and `Hash` when no field, at any depth, is a float, `any` or a file. Fields are `snake_case` and keep their wire name.
+- Structs derive `Debug, Clone, PartialEq, Default`, plus `Eq` and `Hash` when no field, at any depth, is a float or `any`. A struct with a file field derives only `Debug` and `Default`.
+- A required field on a recursive cycle is `Option<Box<T>>`, as Go sends `null` for a nil pointer. Fields are `snake_case` and keep their wire name.
 - Enums derive `Copy`, `Eq`, `Ord` and `Hash`. `as_str()` and `Display` give a member's JSON name. An int-backed enum is `#[repr]` of its integer type, with the schema values as discriminants.
 - Methods marked `@deprecated` get `#[deprecated]` on the client and the server trait.
 

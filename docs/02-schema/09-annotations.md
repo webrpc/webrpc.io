@@ -30,6 +30,7 @@ service Example
 
 - The TypeScript client adds a `@deprecated` JSDoc tag with your message.
 - The C# client marks the method `[Obsolete]`.
+- The Rust client and server trait get `#[deprecated(note = "...")]`.
 
 ## Auth
 
