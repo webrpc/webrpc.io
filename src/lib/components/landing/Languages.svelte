@@ -8,8 +8,18 @@
 	const generatorHref = (name: string) =>
 		docsHref(`generators/${name.toLowerCase().replace('#', 'sharp')}`);
 
-	const clients = ['Go', 'Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Swift', 'Dart', 'C#'];
-	const servers = ['Go', 'Python', 'TypeScript', 'JavaScript'];
+	const clients = [
+		'Go',
+		'Python',
+		'TypeScript',
+		'JavaScript',
+		'Rust',
+		'Kotlin',
+		'Swift',
+		'Dart',
+		'C#'
+	];
+	const servers = ['Go', 'Python', 'TypeScript', 'JavaScript', 'Rust'];
 
 	const chip =
 		'flex min-h-11 box-border items-center gap-2.5 rounded-[10px] border border-line-strong bg-surface pr-3.5 pl-3 text-[17px] font-medium whitespace-nowrap text-fg hover:border-accent-strong';

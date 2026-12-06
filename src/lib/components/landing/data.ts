@@ -5,6 +5,7 @@ export const targets = [
 	{ name: 'typescript', runtime: 'TypeScript, ES2022+', client: 'Yes', server: 'Yes' },
 	{ name: 'javascript', runtime: 'JavaScript, ES6', client: 'Yes', server: 'Yes' },
 	{ name: 'python', runtime: 'Python 3.11+, httpx, WSGI', client: 'Yes', server: 'Yes' },
+	{ name: 'rust', runtime: 'Rust 1.88+, tower, reqwest', client: 'Yes', server: 'Yes' },
 	{
 		name: 'kotlin',
 		runtime: 'Coroutines, kotlinx.serialization',
