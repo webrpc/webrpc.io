@@ -293,7 +293,7 @@ async fn upsert_item(&self, ctx: &RequestContext, item: Item) -> Result<Item, We
 }
 ```
 
-A service with routes answers outside its `<basepath><Service>/` prefix. Mount it as the fallback:
+When a REST route falls outside `<basepath><Service>/`, mount the server as the fallback:
 
 ```rust
 let app = axum::Router::new().fallback_service(server);
