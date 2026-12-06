@@ -319,8 +319,8 @@ The client calls a method's first route. See [REST routes](/docs/schema/rest-rou
 | `file`, `[]file`                                 | `WebrpcFile`, `Vec<WebrpcFile>`       |
 | optional `name?: T`                              | `Option<T>`                           |
 
-- Structs derive `Debug, Clone, PartialEq, Default`, plus `Eq` and `Hash` when no field, at any depth, is a float or `any`. A struct with a file field derives only `Debug` and `Default`.
-- A required field on a recursive cycle is `Option<Box<T>>`, as Go sends `null` for a nil pointer. Fields are `snake_case` and keep their wire name.
+- Structs derive `Debug, Clone, PartialEq, Default`, plus `Eq` and `Hash` when no field, at any depth, is a float or `any`. A struct with a file field derives only `Debug` and `Default`. Fields are `snake_case` and keep their wire name.
+- A required field on a recursive cycle is `Option<Box<T>>`, as Go sends `null` for a nil pointer.
 - Enums derive `Copy`, `Eq`, `Ord` and `Hash`. `as_str()` and `Display` give a member's JSON name. An int-backed enum is `#[repr]` of its integer type, with the schema values as discriminants.
 - Methods marked `@deprecated` get `#[deprecated]` on the client and the server trait.
 
