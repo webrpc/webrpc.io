@@ -5,7 +5,7 @@ description: Generate Rust types, a server trait served by any tower-compatible 
 
 ## Overview
 
-The `rust` target generates one module of Rust 1.88+ code for edition 2024. It makes both the server and the client.
+The `rust` target generates one module of Rust 1.88+ code for edition 2024. It makes both the server and the client. It ships with webrpc-gen v0.54.0 and later.
 
 - Serde types for every struct, enum and error.
 - A server trait with one `async fn` per RPC, and a server that is a tower `Service` over `http` types. Mount it on axum, hyper or any tower-based stack. `handle(request)` serves the rest.
