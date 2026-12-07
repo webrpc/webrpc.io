@@ -98,7 +98,7 @@ match api.adopt_pet(&AdoptPetRequest { id }).await {
 
 ## Python
 
-Raise the generated class, such as `AlreadyAdopted`. Pass the underlying cause as its argument.
+Raise the generated class, such as `AlreadyAdopted`. Its argument, the cause, goes to the client, so log internal details on the server instead.
 
 ```python title="adopt.py"
 if pet.status == PetStatus.Adopted:
@@ -106,7 +106,8 @@ if pet.status == PetStatus.Adopted:
 try:
     self.db.save(pet)
 except DatabaseError as err:
-    raise WebrpcInternalError(str(err)) from err
+    logger.exception("saving pet %s", pet.id)
+    raise WebrpcInternalError() from err
 ```
 
 On the client, catch the class.

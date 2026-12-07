@@ -87,12 +87,13 @@ service Users
 - Only the default RPC path changes. REST routes are served as written, and the names in generated code stay as declared.
 - Two methods that end up on the same path are a schema error. So is a route that matches a default path.
 - Put `pathcase` in the root file. An imported file may omit it or repeat the same value.
+- `pathcase` needs webrpc-gen v0.57.0 or newer.
 
 > [!TIP]
 > A service name starts with an ASCII uppercase letter, `A` to `Z`. To update an older schema with `service users`, rename it to `service Users`, then keep the old URLs:
 >
 > - If every old service and method name started in lowercase, as in `/rpc/users/getUser`, add `pathcase = camelCase`. It applies to every service and method in the schema.
-> - Otherwise leave `pathcase` out and add a route at each old path. For the old path `/rpc/users/GetUser`, add `+ POST /users/GetUser` under the method.
+> - Otherwise leave `pathcase` out. Where every target you generate supports [REST routes](/docs/schema/rest-routes#limits), add a route at each old path: for the old path `/rpc/users/GetUser`, add `+ POST /users/GetUser` under the method. Stream and file methods cannot have routes. For those, or for other targets, rewrite the old URL to the new one on your server or proxy, or move clients to the new path.
 
 ## Comments
 

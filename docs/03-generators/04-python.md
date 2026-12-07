@@ -15,7 +15,7 @@ The `python` target generates one module of Python 3.13+ code. The module import
 ruff, `mypy --strict` and pyright in strict mode pass on the generated module. [_examples/python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics) is a complete server, client and tests on the standard library alone. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) serves a service from FastAPI, Flask and Django. The snippets on this page use the python-basics schema.
 
 > [!NOTE]
-> This page covers the generator in webrpc `master`, which ships in the first release after v0.56.0. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560).
+> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560).
 
 ## Generate
 
@@ -122,7 +122,7 @@ The generated code imports no framework. A framework hosts the server in one of 
 | Flask     | `DispatcherMiddleware(app.wsgi_app, {"/api": wsgi_app(server)})`           | a view calling `server.handle` |
 | Django    | `DispatcherMiddleware(get_wsgi_application(), {"/api": wsgi_app(server)})` | a view calling `server.handle` |
 
-`DispatcherMiddleware` comes from werkzeug. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) has each of these, with tests. A view builds an `HTTPRequest` from the framework's request. It checks the request with `preflight` before it reads a bounded body:
+`DispatcherMiddleware` comes from werkzeug. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) has each of these, with tests. A view builds an `HTTPRequest` from the framework's request. It checks the request with `preflight` before it reads a bounded body. This view is from python-frameworks, whose schema has `basepath = /rpc`. List every HTTP verb your routes use in `methods`:
 
 ```python title="flask_app.py"
 @app.route("/rpc/<path:method>", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
@@ -211,7 +211,7 @@ Every webrpc and schema error is a subclass of `WebrpcError`, with a fixed name,
 raise UserNotFound(f"no user {user_id}")
 ```
 
-On the client, catch the class. `err.status`, `err.code`, `err.name` and `err.cause` hold what the server sent. An unknown code raises a plain `WebrpcError`.
+On the client, catch the class. Its `status`, `code`, `name` and `message` come from the generated class, and `err.cause` from the server. A code the client does not know raises a plain `WebrpcError` that keeps what the server sent.
 
 ## REST routes
 
@@ -278,7 +278,8 @@ The Python API changed. Regenerate, then update your code:
 - The client no longer uses httpx. `ExampleClient(base_url, client=httpx.Client())` becomes `ExampleClient(base_url)`, or `ExampleClient(base_url, httpx_transport(httpx.Client()))` with the transport from transports.py.
 - `ExampleServer(service)` is no longer a WSGI app. Serve `wsgi_app(ExampleServer(service))`.
 - Service methods take a `RequestContext` first: `def get_user_v2(self, ctx, get_user_request)`.
-- Fields and arguments are `snake_case`, `user.user_id` for `user.userId`, and dataclasses take keyword arguments only. The JSON on the wire does not change.
+- Fields and arguments are `snake_case`, `user.user_id` for `user.userId`, and dataclasses take keyword arguments only.
+- Inline arguments and outputs with `json` metadata are sent under their `json` name, as the Go generator does. v0.56.0 sent their schema name. An argument or output with `json = -` is not sent. Struct fields and everything else keep their wire names.
 - `WebRPCError` is now `WebrpcError`. An error's first argument is its cause, as in `UserNotFound("no user 7")`, and its message is fixed.
 - Enums are `StrEnum`s.
 - Methods with REST routes now generate, and the client calls their routes.
