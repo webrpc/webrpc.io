@@ -26,12 +26,11 @@ const micro = readFileSync(need('micro.txt'), 'utf8');
 
 const round = (n, digits) => Number(n.toFixed(digits));
 
-// Display label and own (webrpc) flag per contender id.
+// Display label and own (webrpc) flag per contender id. Frameworks only: the hand-written REST baseline is left out.
 const LABELS = {
 	'webrpc-jsonv1': 'webrpc (json)',
 	'webrpc-jsonv2': 'webrpc (json/v2)',
 	'webrpc-sonic': 'webrpc (sonic)',
-	rest: 'REST',
 	'grpc-gateway': 'grpc-gateway',
 	'grpc-web': 'gRPC-Web (Envoy)',
 	'connect-json': 'Connect (json)',
@@ -50,7 +49,6 @@ const browserCodecOp = {
 	'webrpc-jsonv1': 'json (JSON.stringify/parse)',
 	'webrpc-jsonv2': 'json (JSON.stringify/parse)',
 	'webrpc-sonic': 'json (JSON.stringify/parse)',
-	rest: 'json (JSON.stringify/parse)',
 	'grpc-gateway': 'json (JSON.stringify/parse)',
 	'connect-json': 'protobuf-es json (toJsonString/fromJsonString)',
 	'connect-proto': 'protobuf-es binary (toBinary/fromBinary)',
@@ -67,7 +65,6 @@ const goServerCodec = {
 	'webrpc-jsonv1': ['webrpc-jsonv1', 'webrpc-jsonv1'],
 	'webrpc-jsonv2': ['webrpc-jsonv2', 'webrpc-jsonv2'],
 	'webrpc-sonic': ['webrpc-sonic', 'webrpc-sonic'],
-	rest: ['rest', 'rest'],
 	'grpc-gateway': [PROTOJSON_GO, 'grpc-gateway'],
 	'connect-json': [PROTOJSON_GO, 'connect-json'],
 	'connect-proto': [PROTOBUF_GO, PROTOBUF_GO],
@@ -107,7 +104,7 @@ const goCodecFor = (id) => {
 // Codec rows: browser groups share one op; Go rows are per server codec.
 const codecGroups = [
 	['webrpc-jsonv1', 'webrpc-jsonv2', 'webrpc-sonic'],
-	['rest', 'grpc-gateway'],
+	['grpc-gateway'],
 	['connect-json'],
 	['connect-proto', 'connect-grpcweb', 'twirp-proto'],
 	['twirp-json'],
@@ -117,7 +114,6 @@ const goCodecGroups = [
 	['webrpc-jsonv1'],
 	['webrpc-jsonv2'],
 	['webrpc-sonic'],
-	['rest'],
 	['grpc-gateway'],
 	['connect-json'],
 	['twirp-json'],

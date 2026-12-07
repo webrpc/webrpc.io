@@ -183,55 +183,6 @@
 			}
 		},
 		{
-			"id": "rest",
-			"label": "REST",
-			"own": false,
-			"http1": {
-				"go": {
-					"rps": 9893,
-					"rpsFlagged": true,
-					"p50Ms": 0.275,
-					"p50Flagged": false,
-					"p90Ms": 0.397,
-					"p99Ms": 0.637,
-					"p99Flagged": false,
-					"utilization": 0.218
-				},
-				"browser": {
-					"rps": 4189,
-					"rpsFlagged": false,
-					"p50Ms": 0.82,
-					"p50Flagged": true,
-					"p90Ms": 22.481,
-					"p99Ms": 42.772,
-					"p99Flagged": true,
-					"utilization": 0.301
-				}
-			},
-			"h2tls": {
-				"go": {
-					"rps": 8846,
-					"rpsFlagged": true,
-					"p50Ms": 0.347,
-					"p50Flagged": false,
-					"p90Ms": 0.932,
-					"p99Ms": 6.479,
-					"p99Flagged": false,
-					"utilization": 0.244
-				},
-				"browser": {
-					"rps": 3812,
-					"rpsFlagged": false,
-					"p50Ms": 0.686,
-					"p50Flagged": true,
-					"p90Ms": 21.95,
-					"p99Ms": 42.69,
-					"p99Flagged": true,
-					"utilization": 0.331
-				}
-			}
-		},
-		{
 			"id": "grpc-gateway",
 			"label": "grpc-gateway",
 			"own": false,
@@ -586,10 +537,10 @@
 				"decodeUs": 13.12
 			},
 			{
-				"label": "REST, grpc-gateway",
-				"names": ["REST", "grpc-gateway"],
+				"label": "grpc-gateway",
+				"names": ["grpc-gateway"],
 				"own": false,
-				"ids": ["rest", "grpc-gateway"],
+				"ids": ["grpc-gateway"],
 				"encodeUs": 5.93,
 				"decodeUs": 13.12
 			},
@@ -652,14 +603,6 @@
 				"decodeUs": 1.06
 			},
 			{
-				"label": "REST",
-				"names": ["REST"],
-				"own": false,
-				"ids": ["rest"],
-				"encodeUs": 20.59,
-				"decodeUs": 2.74
-			},
-			{
 				"label": "grpc-gateway",
 				"names": ["grpc-gateway"],
 				"own": false,
@@ -700,13 +643,6 @@
 			"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
 			"minBytes": 6947,
 			"gzipBytes": 2029
-		},
-		{
-			"label": "REST",
-			"own": false,
-			"ids": ["rest"],
-			"minBytes": 503,
-			"gzipBytes": 352
 		},
 		{
 			"label": "grpc-gateway",
