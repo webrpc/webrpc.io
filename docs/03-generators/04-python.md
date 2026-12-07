@@ -16,7 +16,7 @@ The `python` target generates one module of Python 3.13+ code. The module import
 ruff, `mypy --strict` and pyright in strict mode pass on the generated module. [_examples/python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics) is a complete server, client and tests on the standard library alone. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) serves a service from FastAPI, Flask and Django. The snippets on this page use the python-basics schema.
 
 > [!NOTE]
-> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560). [Streams](#streams) need the next release (unreleased): v0.57.0 rejects stream methods.
+> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560). [Streams](#streams) need v0.58.0 and later: v0.57.0 rejects stream methods.
 
 ## Generate
 
