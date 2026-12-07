@@ -578,7 +578,7 @@
 	"codec": {
 		"browser": [
 			{
-				"label": "webrpc (json) +2",
+				"label": "webrpc",
 				"names": ["webrpc (json)", "webrpc (json/v2)", "webrpc (sonic)"],
 				"own": true,
 				"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
@@ -586,7 +586,7 @@
 				"decodeUs": 13.12
 			},
 			{
-				"label": "REST +1",
+				"label": "REST, grpc-gateway",
 				"names": ["REST", "grpc-gateway"],
 				"own": false,
 				"ids": ["rest", "grpc-gateway"],
@@ -602,7 +602,7 @@
 				"decodeUs": 110.59
 			},
 			{
-				"label": "Connect (proto) +2",
+				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto)",
 				"names": ["Connect (proto)", "Connect (gRPC-Web)", "Twirp (proto)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto"],
@@ -684,7 +684,7 @@
 				"decodeUs": 7.23
 			},
 			{
-				"label": "Connect (proto) +3",
+				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto), gRPC-Web (Envoy)",
 				"names": ["Connect (proto)", "Connect (gRPC-Web)", "Twirp (proto)", "gRPC-Web (Envoy)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto", "grpc-web"],

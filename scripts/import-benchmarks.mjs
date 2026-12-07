@@ -127,9 +127,11 @@ const groupLabel = (ids) =>
 	ids.length === WEBRPC_JSON.length && ids.every((id, i) => id === WEBRPC_JSON[i])
 		? 'webrpc (json, json/v2, sonic)'
 		: ids.map((id) => LABELS[id]).join(', ');
-// Codec rows share one op, so the short label keeps the first name; `names` keeps the full list.
+// All three webrpc builds share one TypeScript client, so one name covers them.
 const shortLabel = (ids) =>
-	ids.length > 1 ? `${LABELS[ids[0]]} +${ids.length - 1}` : LABELS[ids[0]];
+	ids.length > 1 && ids.every((id) => WEBRPC_JSON.includes(id))
+		? 'webrpc'
+		: ids.map((id) => LABELS[id]).join(', ');
 
 const codecOp = (name) => {
 	const op = codec.ops[name];
