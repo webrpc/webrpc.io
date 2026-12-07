@@ -36,6 +36,8 @@ curl -i -X POST https://api.example.com/v1/pets \
 
 A `{name}` in the path binds to a request field with the same name. The field must be required and a scalar.
 
+Scalars are booleans, numbers, strings, timestamps, enums and `bigint`. A `bigint` param is written in decimal, as an optional `-` and digits, such as `-42`. Any other form, such as `0x1f` or `+5`, gets a 400.
+
 ```ridl
   - GetPet(GetPetRequest) => (GetPetResponse)
     + GET /pets/{id}
