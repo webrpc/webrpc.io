@@ -5,6 +5,7 @@ export const LANDING_SAMPLES: Record<string, { file: string; lang: string }> = {
 	'hero.ridl': { file: 'hero-api.ridl', lang: 'ridl' },
 	'hero.go': { file: 'hero-server.go', lang: 'go' },
 	'hero.rs': { file: 'hero-server.rs', lang: 'rust' },
+	'hero.tsServer': { file: 'hero-server.ts', lang: 'typescript' },
 	'hero.ts': { file: 'hero-client.ts', lang: 'typescript' },
 	'hero.curl': { file: 'hero-curl.sh', lang: 'bash' },
 	'schema.ridl': { file: 'schema-pet.ridl', lang: 'ridl' },
