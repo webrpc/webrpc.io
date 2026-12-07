@@ -11,6 +11,7 @@ The `python` target generates one module of Python 3.13+ code. The module import
 - A sync client and an async client per service. They send requests with a transport: `urllib.request` by default, or any HTTP library you wrap.
 - A server per service with a framework-free core, `handle(request)`, plus `wsgi_app` and `asgi_app` to serve it from any WSGI or ASGI server or framework.
 - [REST routes](/docs/schema/rest-routes) on the client and the server.
+- [Streams](#streams) and [files](#files), wire-compatible with the Go server and client.
 
 ruff, `mypy --strict` and pyright in strict mode pass on the generated module. [_examples/python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics) is a complete server, client and tests on the standard library alone. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) serves a service from FastAPI, Flask and Django. The snippets on this page use the python-basics schema.
 
@@ -150,7 +151,7 @@ except UserNotFound as err:
     print(err.status, err.cause)
 ```
 
-`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`.
+`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`. A schema with stream or file methods adds `max_body_size=32 << 20`; see [Files](#files).
 
 - `base_url` is everything before the method path: `http://host`, or `http://host/api` for an app mounted at `/api`.
 - `headers` go on every request.
@@ -238,6 +239,42 @@ async with async_client.count(3) as numbers:  # the request is sent here
 
 A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
 
+## Files
+
+A [`file`](/docs/schema/files) argument or output is a `WebrpcFile`, held whole in memory:
+
+```python
+@dataclass(frozen=True, slots=True)
+class WebrpcFile:
+    data: bytes
+    name: str | None = None  # the file name the sender gave
+    content_type: str | None = None  # its media type
+```
+
+The service takes files and returns one like any other value. The client sends uploads as `multipart/form-data` and returns a download as a `WebrpcFile`, as Go's client and server do.
+
+```python title="service.py"
+# Upload(title: string, data: file) => (id: uint64)
+def upload(self, ctx: RequestContext, title: str, data: WebrpcFile) -> int:
+    return self.store.save(title, data.name, data.data)
+
+
+# Download(id: uint64) => (data: file)
+def download(self, ctx: RequestContext, id: int) -> WebrpcFile:
+    doc = self.store.load(id)
+    return WebrpcFile(doc.data, name=doc.name, content_type="application/pdf")
+```
+
+```python title="client.py"
+id = client.upload("Report", WebrpcFile(pdf, name="report.pdf", content_type="application/pdf"))
+report = client.download(id)  # await it on the async client
+```
+
+- The server's `max_body_size` caps the whole upload. It doesn't cap the file a method returns.
+- The client's `max_body_size`, 32 MiB by default, caps what it reads itself: each stream message, and a file method's upload and response. Other responses are read whole by the transport.
+- A required file whose part is missing gets `400 WebrpcBadRequest` before the method runs, where Go passes `nil`. A part's bytes are kept as sent: a `quoted-printable` part is not decoded, as Go decodes it.
+- Go's client sends uploads chunked, which `wsgiref` can't read. Serve uploads from Go clients with gunicorn, werkzeug's server or over ASGI.
+
 ## Errors
 
 Every webrpc and schema error is a subclass of `WebrpcError`, with a fixed name, code, message and HTTP status. Raise one with an optional cause:
@@ -293,6 +330,7 @@ To test through the client and the server, pass `server.handle` as the transport
 | enum                                             | `StrEnum`                                |
 | required struct field, argument or output        | `T \| None`                              |
 | optional `name?: T`                              | `T \| None = None`                       |
+| `file`                                           | `WebrpcFile`, see [Files](#files)        |
 
 - Fields, arguments and methods are the `snake_case` of the schema name, such as `user_id` for `userId`. The wire keeps the schema name. A Python keyword, or a builtin the module uses, gets a `_` suffix, such as `class_` or `int_`.
 - Two names that would collide in Python fail generation, with a message naming both.
@@ -301,9 +339,9 @@ To test through the client and the server, pass `server.handle` as the transport
 
 ## Limits
 
-- Stream inputs and the `file` type fail generation.
+- Stream inputs fail generation.
 - Timestamps keep microsecond precision. The nanoseconds of a Go timestamp are dropped.
-- Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value.
+- Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value. So is a missing required file, which Go passes as `nil`.
 
 ## Migrate from v0.56.0
 
