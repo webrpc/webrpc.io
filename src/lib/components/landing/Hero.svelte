@@ -9,17 +9,20 @@
 		{ id: 'ridl', label: 'api.ridl' },
 		{ id: 'go', label: 'Go server' },
 		{ id: 'rust', label: 'Rust server' },
-		{ id: 'ts', label: 'TypeScript client' },
+		{ id: 'tsServer', label: 'TS server' },
+		{ id: 'ts', label: 'TS client' },
 		{ id: 'curl', label: 'curl' }
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		ridl: samples['hero.ridl'],
 		go: samples['hero.go'],
 		rust: samples['hero.rs'],
+		tsServer: samples['hero.tsServer'],
 		ts: samples['hero.ts'],
 		curl: samples['hero.curl']
 	});
 	let selected = $state('ridl');
+	const moreLabel = 'And a lot more language support! see docs :)';
 
 	const installTabs = [
 		{ id: 'brew', label: 'Homebrew' },
@@ -169,7 +172,23 @@
 	<div
 		class="min-w-0 flex-[1_1_480px] overflow-hidden rounded-2xl border border-panel-line bg-panel"
 	>
-		<TabList id="hero" label="Example files" {tabs} bind:selected />
+		<TabList id="hero" label="Example files" {tabs} bind:selected compact>
+			{#snippet trailing()}
+				<a
+					href={docsHref('generators/go')}
+					aria-label={moreLabel}
+					class="group relative inline-flex min-h-12 shrink-0 items-center px-2.5 text-[18px] text-on-dark-muted hover:text-mist focus-visible:text-mist"
+				>
+					<span aria-hidden="true">+</span>
+					<span
+						aria-hidden="true"
+						class="pointer-events-none absolute top-full right-0 z-10 mt-1 w-max max-w-[220px] rounded-lg border border-panel-line bg-panel px-3 py-2 text-[14px] text-mist opacity-0 transition-opacity duration-[120ms] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+					>
+						{moreLabel}
+					</span>
+				</a>
+			{/snippet}
+		</TabList>
 		<div
 			role="tabpanel"
 			id="hero-panel"
