@@ -62,6 +62,7 @@ Use the JSON format when a tool writes your schema. Write RIDL by hand. `webrpc-
 ## Top-level keys
 
 - `webrpc`, `name`, `version` and `basepath` match the RIDL header.
+- `pathcase` is optional and takes the same values as the RIDL header: `"literal"`, `"camelCase"` or `"PascalCase"`. Leave it out for `literal`. See [Path casing](/docs/schema/ridl-overview#path-casing).
 - `types` holds structs, enums and aliases.
 - `errors` holds the errors. Each has `code`, `name`, `message` and `httpStatus`.
 - `services` holds the services.

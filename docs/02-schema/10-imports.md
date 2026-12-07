@@ -42,6 +42,7 @@ import ../model/ids.ridl
 - Type, service, field and error names ignore case when checked for duplicates.
 - Import member names must match the declared spelling.
 - Circular imports are an error. File A cannot import B while B imports A.
+- `basepath` and `pathcase` come from the root file. An imported file may omit them or repeat the same value.
 
 > [!TIP]
 > Keep an import in a codegen root only when you need its types in the generated package. An import that no name uses can still pull types into the output.

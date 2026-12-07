@@ -57,6 +57,19 @@ Every [sprig v3](https://masterminds.github.io/sprig/) function works. The excep
 > [!NOTE]
 > `isBasicType` still works, but it is deprecated. Use `isCoreType`.
 
+### Paths
+
+| Function                 | Use                                                          |
+| ------------------------ | ------------------------------------------------------------ |
+| `MethodRPCPath METHOD`   | Default RPC path of a method, `{basepath}{Service}/{Method}` |
+| `ServiceRPCName SERVICE` | Service name as it appears in that path                      |
+| `MethodRPCName METHOD`   | Method name as it appears in that path                       |
+
+All three apply the schema's [`pathcase`](/docs/schema/ridl-overview#path-casing).
+
+> [!NOTE]
+> Build default paths with these helpers. A template that joins `.BasePath`, the service name and the method name itself ignores `pathcase`.
+
 ### Dictionaries
 
 Dictionaries pass several values into a sub-template.

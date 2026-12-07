@@ -52,6 +52,13 @@ service Intents
 
 `ridlfmt` normalizes each route line to four spaces of indent, followed by the `+` line. It keeps the routes in the order you wrote them.
 
+## Header lines
+
+`ridlfmt` formats each header line as `key = value` and keeps the value as written.
+
+> [!NOTE]
+> An older `ridlfmt` stops with `unknown section` on a schema that sets `pathcase`. Install the latest version to format it.
+
 ## Editor setup
 
 To format on save in VS Code or Neovim, see [Editor setup](/docs/tooling/editor-setup).

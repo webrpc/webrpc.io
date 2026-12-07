@@ -62,6 +62,34 @@ Every schema starts with `webrpc = v1`. The other header lines describe your app
 - `name` is the name of your app.
 - `version` is the version of your schema.
 - `basepath` is the prefix for every route, required when a schema defines services. Use `/v1` for new services; `/rpc` keeps the paths `webrpc-gen` used by default before, and `/` or any other prefix also works. Put `basepath` in the root file passed to `webrpc-gen`, including when its services come from imports; imported files may omit it or repeat the same value.
+- `pathcase` sets the case of the first letter of the service and method names in default RPC paths. It is optional. See [Path casing](#path-casing).
+
+## Path casing
+
+A method without a [REST route](/docs/schema/rest-routes) is served at `POST {basepath}{Service}/{Method}`. By default, both names appear in the path as you wrote them. Add `pathcase` to the header to change the case of their first letter.
+
+```ridl
+basepath = /v1
+pathcase = camelCase
+
+service Users
+  - GetUser(GetUserRequest) => (GetUserResponse)
+```
+
+| `pathcase`          | Method `GetUser`    | Method `getUser`    |
+| ------------------- | ------------------- | ------------------- |
+| `literal` (default) | `/v1/Users/GetUser` | `/v1/Users/getUser` |
+| `camelCase`         | `/v1/users/getUser` | `/v1/users/getUser` |
+| `PascalCase`        | `/v1/Users/GetUser` | `/v1/Users/GetUser` |
+
+- The value ignores case, so `camelcase` also works. Any other value is a schema error.
+- Only the first letter changes. `GetURL` becomes `getURL`.
+- Only the default RPC path changes. REST routes are served as written, and the names in generated code stay as declared.
+- Two methods that end up on the same path are a schema error. So is a route that matches a default path.
+- Put `pathcase` in the root file. An imported file may omit it or repeat the same value.
+
+> [!TIP]
+> Service names start with an uppercase letter. To keep lowercase URLs such as `/rpc/users/getUser` from an older schema, rename `service users` to `service Users` and add `pathcase = camelCase`.
 
 ## Comments
 

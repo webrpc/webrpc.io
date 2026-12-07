@@ -77,6 +77,8 @@ A method can have more than one route. The first route is the one clients call. 
 
 > [!NOTE]
 > A route replaces the default RPC path, `POST {basepath}{Service}/{Method}`. List the old path as a route to keep it working.
+>
+> [`pathcase`](/docs/schema/ridl-overview#path-casing) changes default RPC paths only. Routes are served as written.
 
 ## Errors on routes
 
