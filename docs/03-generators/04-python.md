@@ -220,7 +220,7 @@ async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
 
 `handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs.
 
-The client method returns a reader. Iterate it. Leave it with `with` or `break` to close the connection. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
+The client method returns a reader. Iterate it. To leave a stream early, use `with` or `async with`, or call `close()` or `aclose()`, which closes the connection. A bare `break` doesn't guarantee cleanup: the connection stays open while the reader is still referenced. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
 
 ```python title="client.py"
 with client.count(3) as numbers:
