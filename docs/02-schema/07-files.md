@@ -41,7 +41,7 @@ The Go server caps upload bodies at 32 MiB by default. Set `MaxUploadSize` on th
 
 The Rust server caps the whole request body at 32 MiB by default. Set `max_body_size` in `ServerOptions` to change the cap. See [Files](/docs/generators/rust#files) on the Rust page.
 
-The Python server caps the whole request body at 32 MiB by default. Set `max_body_size` on the server to change the cap. See [Files](/docs/generators/python#files) on the Python page.
+The Python server (v0.58.0 and later) caps the whole request body at 32 MiB by default. Set `max_body_size` on the server to change the cap. See [Files](/docs/generators/python#files) on the Python page.
 
 ## Download
 
