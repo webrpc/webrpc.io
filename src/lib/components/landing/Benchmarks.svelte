@@ -157,6 +157,14 @@
 			: 'Response encode + request decode, µs: ') +
 			codec.map((r) => `${r.label} ${r.valueText}`).join('; ')
 	);
+	const byId = (id: string) => data.latency.find((r) => r.id === id);
+	const browserRps = (id: string, t: Transport) => byId(id)?.[t].browser?.rps ?? 0;
+	const codecOf = (rows: typeof data.codec.go, id: string) => rows.find((r) => r.ids.includes(id));
+	const goJson = codecOf(data.codec.go, 'webrpc-jsonv1');
+	const goProto = codecOf(data.codec.go, 'twirp-proto');
+	const webJson = codecOf(data.codec.browser, 'webrpc-jsonv1');
+	const webProto = codecOf(data.codec.browser, 'twirp-proto');
+	const sizeOf = (id: string) => data.size.find((r) => r.ids.includes(id))?.gzipBytes ?? 0;
 	const sizeSummary = $derived(
 		'Gzipped browser client size: ' + size.map((r) => `${r.label} ${r.valueText}`).join('; ')
 	);
@@ -182,6 +190,14 @@
 			{/if}{data.run.rounds}
 			{data.run.rounds === 1 ? 'round' : 'rounds'} on {data.machine.cpu} · {data.run.id}
 		</p>
+		{#if preliminary}
+			<p class="m-0 rounded-xl border border-dashed border-muted px-4 py-3 text-[14px] text-body">
+				<strong class="text-fg">Preliminary.</strong> This is a quick run: {data.run.rounds}
+				{data.run.rounds === 1 ? 'round' : 'rounds'} of {data.run.durationS} s on a laptop ({data
+					.machine.cpu}). The full 10 × 10 s run on a dedicated Apple M5 is pending. Expect numbers
+				to move.
+			</p>
+		{/if}
 	</div>
 
 	<figure class="m-0 flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-surface p-5.5">
@@ -463,6 +479,110 @@
 				</div>
 			</details>
 		</figure>
+	</div>
+
+	<div class="flex max-w-[760px] flex-col gap-1">
+		<h3 class="m-0 text-[18px] font-semibold text-fg">How to read these numbers</h3>
+		<details class="border-b border-line text-[14px] text-body">
+			<summary class="min-h-11 cursor-pointer py-2.5 font-medium text-fg">
+				What do these benchmarks measure?
+			</summary>
+			<div class="flex flex-col gap-2 pb-3">
+				<p class="m-0">
+					A web app calling its API from the browser (headless Chromium), plus the server cost
+					behind it. Service-to-service calls are not measured.
+				</p>
+				<p class="m-0">
+					Every framework gets the same Go server, the same {kb(data.payload.responseBytes)} KB JSON response
+					(6.7 KB as protobuf) and gzip. The page is served from the same origin.
+				</p>
+				<p class="m-0">
+					Chrome sets the limits: up to {data.conns.http1} connections per host on HTTP/1.1, one multiplexed
+					connection on HTTP/2. gRPC-Web goes through Envoy.
+				</p>
+				<p class="m-0">
+					Full method:
+					<a
+						class="text-accent-strong underline underline-offset-4"
+						href="https://github.com/webrpc/benchmarks"
+					>
+						github.com/webrpc/benchmarks
+					</a>.
+				</p>
+			</div>
+		</details>
+		<details class="border-b border-line text-[14px] text-body">
+			<summary class="min-h-11 cursor-pointer py-2.5 font-medium text-fg">
+				Why is HTTP/2 + TLS slower here?
+			</summary>
+			<div class="flex flex-col gap-2 pb-3">
+				<p class="m-0">
+					Browsers pick HTTP/2 on any HTTPS site, so it is what your users get. On localhost it
+					looks slower for three reasons.
+				</p>
+				<ul class="m-0 flex list-disc flex-col gap-1 pl-5">
+					<li>Our HTTP/1.1 run is cleartext. HTTP/2 also pays for TLS.</li>
+					<li>All calls share one connection.</li>
+					<li>Go's HTTP/2 stack does more work per request: framing, HPACK, flow control.</li>
+				</ul>
+				<p class="m-0">
+					On real networks HTTP/2 wins. There is no handshake per connection and no 6-connection
+					cap.
+				</p>
+				<p class="m-0">
+					In the browser the gap is small. webrpc (json) does {int(
+						browserRps('webrpc-jsonv1', 'http1')
+					)}
+					calls/s on HTTP/1.1 and {int(browserRps('webrpc-jsonv1', 'h2tls'))} on HTTP/2 + TLS.
+				</p>
+			</div>
+		</details>
+		<details class="border-b border-line text-[14px] text-body">
+			<summary class="min-h-11 cursor-pointer py-2.5 font-medium text-fg">
+				Why do Twirp and Connect (proto) look fast on the server?
+			</summary>
+			<div class="flex flex-col gap-2 pb-3">
+				<ul class="m-0 flex list-disc flex-col gap-1 pl-5">
+					<li>
+						protobuf-go is cheaper than encoding/json. Response encode takes {goProto
+							? us(goProto.encodeUs)
+							: ''} µs against {goJson ? us(goJson.encodeUs) : ''} µs.
+					</li>
+					<li>Protobuf is about half the bytes, so gzip has less to do.</li>
+					<li>Req/s also counts the Go client's own decode.</li>
+				</ul>
+				<p class="m-0">
+					Server CPU per request narrows the gap: webrpc (json) 146 µs, Twirp (proto) 123 µs, webrpc
+					(sonic) 127 µs.
+				</p>
+				<p class="m-0">
+					In the browser it flips. JSON.parse decodes a response in {webJson
+						? us(webJson.decodeUs)
+						: ''} µs. protobuf-es takes {webProto ? us(webProto.decodeUs) : ''} µs. webrpc (json) does
+					{int(browserRps('webrpc-jsonv1', 'http1'))} calls/s against {int(
+						browserRps('twirp-proto', 'http1')
+					)} for Twirp (proto), with a {kb(sizeOf('webrpc-jsonv1'))} KB client instead of {kb(
+						sizeOf('twirp-proto')
+					)} KB.
+				</p>
+			</div>
+		</details>
+		<details class="border-b border-line text-[14px] text-body">
+			<summary class="min-h-11 cursor-pointer py-2.5 font-medium text-fg">
+				What's next for the webrpc Go server?
+			</summary>
+			<div class="flex flex-col gap-2 pb-3">
+				<p class="m-0">
+					Content-Length and fewer allocations. Tracked in
+					<a
+						class="text-accent-strong underline underline-offset-4"
+						href="https://github.com/webrpc/webrpc/issues/579"
+					>
+						webrpc#579
+					</a>. The sonic codec already closes most of the server gap.
+				</p>
+			</div>
+		</details>
 	</div>
 
 	<p class="m-0 text-[14px] text-muted">
