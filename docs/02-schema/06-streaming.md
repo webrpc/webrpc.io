@@ -14,7 +14,7 @@ service PetStore
 
 The server sends many `PetEvent` values. The client gets them one at a time.
 
-The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C#, Rust and Python exit with an error. Python does not support streaming output either.
+The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C#, Rust and Python exit with an error.
 
 ```ridl
 service Example
@@ -80,6 +80,28 @@ for {
 ## Server and client in Rust
 
 The Rust server gives the method a writer to `send` each message. The Rust client returns a reader that you call `next()` on, which is also a `futures_core::Stream`. The Rust server sends keep-alive lines only when `ServerOptions` has a `KeepAlive`. See [Streams](/docs/generators/rust#streams) on the Rust page.
+
+## Server and client in Python
+
+The Python service returns an iterator: a generator, or an async generator for an async service. Each `yield` sends one message. Raise an error to end the stream with it.
+
+```python title="service.py"
+class PetStoreService:
+    def watch_pets(self, ctx: RequestContext, watch_pets_request: WatchPetsRequest | None) -> Iterator[PetEvent | None]:
+        for event in self.pets.subscribe():
+            yield event
+```
+
+The client method returns a reader. Iterate it, and use `with` to close the connection when you stop early. A message that is a struct is `PetEvent | None`, as for a unary call. Keep-alive lines never appear as messages.
+
+```python title="client.py"
+with client.watch_pets(WatchPetsRequest()) as events:
+    for event in events:
+        if event is not None:
+            render(event)
+```
+
+The sync call raises an HTTP error, such as a `4xx` before the stream starts, at the call. The async client sends the request on `async with` or on the first pull of `async for`, and raises there. The Python server sends a keep-alive line every 10 seconds while the method waits. Set `stream_keep_alive` on the server to change it, or `None` to turn it off. See [Streams](/docs/generators/python#streams) on the Python page.
 
 ## Errors in a stream
 
