@@ -14,7 +14,7 @@ service PetStore
 
 The server sends many `PetEvent` values. The client gets them one at a time.
 
-The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C# and Rust exit with an error.
+The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C#, Rust and Python exit with an error. Python does not support streaming output either.
 
 ```ridl
 service Example

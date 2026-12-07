@@ -61,7 +61,7 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 - [Dart](https://webrpc.io/docs/generators/dart): Generate a Dart client for Dart 3.1 or newer. Client only for now.
 - [Swift](https://webrpc.io/docs/generators/swift): Generate a Swift client for Swift 5.9 or newer. Client only for now.
 - [C#](https://webrpc.io/docs/generators/csharp): Generate a C# client for C# 8 and .NET Standard 2.0, including Unity. Client only for now.
-- [Python](https://webrpc.io/docs/generators/python): Generate Python 3.11 dataclasses, an httpx client and a WSGI server with the python target.
+- [Python](https://webrpc.io/docs/generators/python): Generate Python 3.13+ types, sync and async clients, and a server for WSGI, ASGI or any framework, with no dependencies, with the python target.
 - [Rust](https://webrpc.io/docs/generators/rust): Generate Rust types, a server trait served by any tower-compatible framework and an async client with the rust target.
 - [OpenAPI](https://webrpc.io/docs/generators/openapi): Export your webrpc schema as an OpenAPI 3.0.0 spec, then use any OpenAPI generator for clients and servers.
 
