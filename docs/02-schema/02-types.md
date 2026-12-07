@@ -53,7 +53,7 @@ struct Maps
   - usersByID: map<string,User>
 ```
 
-Map keys must be `string`, an integer, or an enum (enum keys work in v0.58.0 and later). Aliases, structs, lists, and maps are not supported as map keys.
+Map keys can be `string`, an integer type, or an enum. The parser also accepts an alias of an enum, but generated code is broken for it in several targets, so avoid it. Struct, list and map keys are rejected.
 
 ## Aliases
 
