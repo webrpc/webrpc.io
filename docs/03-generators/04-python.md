@@ -63,7 +63,7 @@ app = wsgi_app(ExampleServer(ExampleService()))
 make_server("127.0.0.1", 4242, app).serve_forever()
 ```
 
-Any WSGI server runs `app`, such as gunicorn, uWSGI or waitress. The server answers `POST <basepath><Service>/<Method>`, with the schema's [`pathcase`](/docs/schema/ridl-overview#path-casing), and the REST routes of its methods. `wsgi_app` takes several servers, such as every service of the schema, and sends each request to the one with a route for its path. It serves the paths below its mount point.
+Any WSGI server runs `app`, such as gunicorn, uWSGI or waitress. The server answers a method without routes at `POST <basepath><Service>/<Method>`, with the schema's [`pathcase`](/docs/schema/ridl-overview#path-casing). A method with routes is served only on its routes. `wsgi_app` takes several servers, such as every service of the schema, and sends each request to the one with a route for its path. It serves the paths below its mount point.
 
 ### Hooks and options
 
@@ -282,6 +282,7 @@ The Python API changed. Regenerate, then update your code:
 - Inline arguments and outputs with `json` metadata are sent under their `json` name, as the Go generator does. v0.56.0 sent their schema name. A `json = -` argument is never in the JSON body but is still sent as a path or query param when its route has one, and a `json = -` output is never sent. Struct fields and everything else keep their wire names.
 - `WebRPCError` is now `WebrpcError`. An error's first argument is its cause, as in `UserNotFound("no user 7")`, and its message is fixed.
 - Enums are `StrEnum`s.
+- `[]uint8` is `bytes`, sent as a base64 string, as Go sends it. v0.56.0 sent a list of integers. Old and new peers can't decode each other's `[]uint8` values, so upgrade both sides together.
 - A method with REST routes is served and called only on its routes. v0.56.0 ignored routes and used the default RPC path, `POST <basepath><Service>/<Method>`, for every method. So a v0.56.0 client gets a `404` from an upgraded server on a routed method, and an upgraded client fails against a v0.56.0 server. Upgrade clients and servers together, or keep old clients working with a route at the old RPC path, such as `+ POST /Items/GetItem` for `/rpc/Items/GetItem` with `basepath = /rpc`.
 
 ## Next steps
