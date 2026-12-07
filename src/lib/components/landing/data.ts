@@ -4,7 +4,12 @@ export const targets = [
 	{ name: 'golang', runtime: 'Go 1.24+', client: 'Yes', server: 'Yes' },
 	{ name: 'typescript', runtime: 'TypeScript, ES2022+', client: 'Yes', server: 'Yes' },
 	{ name: 'javascript', runtime: 'JavaScript, ES6', client: 'Yes', server: 'Yes' },
-	{ name: 'python', runtime: 'Python 3.11+, httpx, WSGI', client: 'Yes', server: 'Yes' },
+	{
+		name: 'python',
+		runtime: 'Python 3.13+, stdlib only, WSGI and ASGI',
+		client: 'Yes',
+		server: 'Yes'
+	},
 	{ name: 'rust', runtime: 'Rust 1.88+, reqwest, any HTTP server', client: 'Yes', server: 'Yes' },
 	{
 		name: 'kotlin',

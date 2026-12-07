@@ -77,6 +77,8 @@ A method can have more than one route. The first route is the one clients call. 
 
 > [!NOTE]
 > A route replaces the default RPC path, `POST {basepath}{Service}/{Method}`. List the old path as a route to keep it working.
+>
+> [`pathcase`](/docs/schema/ridl-overview#path-casing) changes default RPC paths only. Routes are served as written, so spell an old path exactly as it was served: with `pathcase = camelCase` that is `+ POST /users/getUser`, not `+ POST /Users/GetUser`.
 
 ## Errors on routes
 
@@ -86,9 +88,8 @@ Typed errors keep the HTTP status you declared for them. See [Errors](/docs/sche
 
 - Stream methods are POST-only. They cannot have a route. See [Streaming](/docs/schema/streaming).
 - Methods with a `file` type cannot have a route. See [Files](/docs/schema/files).
-- Go, TypeScript and Rust support routes.
+- Go, TypeScript, Rust and Python support routes.
 - C# generates client calls for routes.
-- Python ignores routes. Every method is called as `POST <basepath><Service>/<Method>`.
 - JavaScript, Kotlin, Dart, Swift and OpenAPI exit with an error.
 
 ## Next steps

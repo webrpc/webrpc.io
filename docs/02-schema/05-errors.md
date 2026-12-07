@@ -96,6 +96,31 @@ match api.adopt_pet(&AdoptPetRequest { id }).await {
 }
 ```
 
+## Python
+
+Raise the generated class, such as `AlreadyAdopted`. Its argument, the cause, goes to the client, so log internal details on the server instead.
+
+```python title="adopt.py"
+import logging
+
+if pet.status == PetStatus.Adopted:
+    raise AlreadyAdopted()
+try:
+    self.db.save(pet)
+except DatabaseError as err:
+    logging.exception("saving pet %s", pet.id)
+    raise WebrpcInternalError() from err
+```
+
+On the client, catch the class.
+
+```python title="client.py"
+try:
+    resp = api.adopt_pet(AdoptPetRequest(id=pet_id))
+except AlreadyAdopted:
+    show_too_late()
+```
+
 ## Built-in errors
 
 webrpc reserves zero and negative codes for transport errors.
