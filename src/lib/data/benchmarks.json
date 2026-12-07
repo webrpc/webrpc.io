@@ -1,0 +1,681 @@
+{
+	"run": {
+		"id": "2026-12-07T142935Z-ad3a4a5-dirty-v0.53.0-darwin-arm64",
+		"date": "2026-12-07",
+		"rounds": 1,
+		"durationS": 5,
+		"warmupS": 2,
+		"preliminary": true
+	},
+	"machine": {
+		"cpu": "Apple M4 Pro",
+		"cores": 12,
+		"os": "macOS 26.7.3 (Darwin 25.6.0)",
+		"arch": "darwin/arm64",
+		"goVersion": "go1.27.4",
+		"webrpcGenVersion": "v0.53.0",
+		"chromium": "159.0.8154.6"
+	},
+	"payload": {
+		"responseBytes": 13891,
+		"gzipBytes": 3449
+	},
+	"rates": {
+		"browser": {
+			"rps": 1261,
+			"concurrency": 64
+		},
+		"go": {
+			"rps": 2154,
+			"concurrency": 64
+		}
+	},
+	"conns": {
+		"h2tls": 1,
+		"http1": 6
+	},
+	"latency": [
+		{
+			"id": "webrpc-jsonv1",
+			"label": "webrpc (json)",
+			"own": true,
+			"http1": {
+				"go": {
+					"rps": 9787,
+					"p50Ms": 0.277,
+					"p90Ms": 0.413,
+					"p99Ms": 0.692,
+					"serverCpuUs": 190.1,
+					"utilization": 0.22,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 4209,
+					"p50Ms": 0.66,
+					"p90Ms": 22.28,
+					"p99Ms": 39.146,
+					"utilization": 0.3,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 8990,
+					"p50Ms": 0.374,
+					"p90Ms": 2.681,
+					"p99Ms": 30.815,
+					"serverCpuUs": 231.6,
+					"utilization": 0.24,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 3544,
+					"p50Ms": 0.747,
+					"p90Ms": 27.665,
+					"p99Ms": 46.875,
+					"utilization": 0.356,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "webrpc-jsonv2",
+			"label": "webrpc (json/v2)",
+			"own": true,
+			"http1": {
+				"go": {
+					"rps": 10128,
+					"p50Ms": 0.282,
+					"p90Ms": 0.45,
+					"p99Ms": 1.935,
+					"serverCpuUs": 194.7,
+					"utilization": 0.213,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3868,
+					"p50Ms": 0.864,
+					"p90Ms": 29.963,
+					"p99Ms": 86.157,
+					"utilization": 0.326,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 9101,
+					"p50Ms": 0.427,
+					"p90Ms": 3.021,
+					"p99Ms": 60.767,
+					"serverCpuUs": 229.4,
+					"utilization": 0.237,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 3530,
+					"p50Ms": 0.651,
+					"p90Ms": 29.868,
+					"p99Ms": 105.883,
+					"utilization": 0.357,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "webrpc-sonic",
+			"label": "webrpc (sonic)",
+			"own": true,
+			"http1": {
+				"go": {
+					"rps": 14301,
+					"p50Ms": 0.231,
+					"p90Ms": 0.284,
+					"p99Ms": 0.463,
+					"serverCpuUs": 163.1,
+					"utilization": 0.151,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 4159,
+					"p50Ms": 0.486,
+					"p90Ms": 0.716,
+					"p99Ms": 52.46,
+					"utilization": 0.303,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 12347,
+					"p50Ms": 0.296,
+					"p90Ms": 0.516,
+					"p99Ms": 4.939,
+					"serverCpuUs": 200.5,
+					"utilization": 0.174,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3616,
+					"p50Ms": 0.604,
+					"p90Ms": 24.039,
+					"p99Ms": 47.55,
+					"utilization": 0.349,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "rest",
+			"label": "REST",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 9893,
+					"p50Ms": 0.275,
+					"p90Ms": 0.397,
+					"p99Ms": 0.637,
+					"serverCpuUs": 181.9,
+					"utilization": 0.218,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 4189,
+					"p50Ms": 0.82,
+					"p90Ms": 22.481,
+					"p99Ms": 42.772,
+					"utilization": 0.301,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 8846,
+					"p50Ms": 0.347,
+					"p90Ms": 0.932,
+					"p99Ms": 6.479,
+					"serverCpuUs": 227.2,
+					"utilization": 0.244,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3812,
+					"p50Ms": 0.686,
+					"p90Ms": 21.95,
+					"p99Ms": 42.69,
+					"utilization": 0.331,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "grpc-gateway",
+			"label": "grpc-gateway",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 4358,
+					"p50Ms": 0.653,
+					"p90Ms": 1.224,
+					"p99Ms": 94.271,
+					"serverCpuUs": 581.5,
+					"utilization": 0.494,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 3224,
+					"p50Ms": 0.746,
+					"p90Ms": 23.853,
+					"p99Ms": 185.26,
+					"utilization": 0.391,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 4308,
+					"p50Ms": 10.991,
+					"p90Ms": 40.479,
+					"p99Ms": 63.039,
+					"serverCpuUs": 584,
+					"utilization": 0.5,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 2875,
+					"p50Ms": 2.212,
+					"p90Ms": 38.546,
+					"p99Ms": 64.187,
+					"utilization": 0.439,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "grpc-web",
+			"label": "gRPC-Web (Envoy)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 9870,
+					"p50Ms": 0.313,
+					"p90Ms": 0.392,
+					"p99Ms": 0.582,
+					"serverCpuUs": 243.4,
+					"utilization": 0.218,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 2709,
+					"p50Ms": 19.328,
+					"p90Ms": 53.722,
+					"p99Ms": 91.888,
+					"utilization": 0.465,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 10613,
+					"p50Ms": 0.375,
+					"p90Ms": 4.371,
+					"p99Ms": 14.383,
+					"serverCpuUs": 142.8,
+					"utilization": 0.203,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 2522,
+					"p50Ms": 9.916,
+					"p90Ms": 37.396,
+					"p99Ms": 57.418,
+					"utilization": 0.5,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "connect-json",
+			"label": "Connect (json)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 5724,
+					"p50Ms": 0.403,
+					"p90Ms": 0.701,
+					"p99Ms": 11.039,
+					"serverCpuUs": 289.3,
+					"utilization": 0.376,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3052,
+					"p50Ms": 18.538,
+					"p90Ms": 82.033,
+					"p99Ms": 114.819,
+					"utilization": 0.413,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 6048,
+					"p50Ms": 0.783,
+					"p90Ms": 16.295,
+					"p99Ms": 39.263,
+					"serverCpuUs": 340.3,
+					"utilization": 0.356,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 2627,
+					"p50Ms": 1.984,
+					"p90Ms": 47.373,
+					"p99Ms": 94.559,
+					"utilization": 0.48,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "connect-proto",
+			"label": "Connect (proto)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 14527,
+					"p50Ms": 0.217,
+					"p90Ms": 0.284,
+					"p99Ms": 0.942,
+					"serverCpuUs": 157.8,
+					"utilization": 0.148,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3494,
+					"p50Ms": 0.581,
+					"p90Ms": 26.983,
+					"p99Ms": 53.808,
+					"utilization": 0.361,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 12424,
+					"p50Ms": 0.339,
+					"p90Ms": 4.595,
+					"p99Ms": 26.239,
+					"serverCpuUs": 185.1,
+					"utilization": 0.173,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 3224,
+					"p50Ms": 0.742,
+					"p90Ms": 30.399,
+					"p99Ms": 54.299,
+					"utilization": 0.391,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "connect-grpcweb",
+			"label": "Connect (gRPC-Web)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 13596,
+					"p50Ms": 0.225,
+					"p90Ms": 0.333,
+					"p99Ms": 62.463,
+					"serverCpuUs": 168.1,
+					"utilization": 0.158,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 3255,
+					"p50Ms": 0.633,
+					"p90Ms": 28.657,
+					"p99Ms": 42.349,
+					"utilization": 0.387,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 11827,
+					"p50Ms": 0.296,
+					"p90Ms": 0.701,
+					"p99Ms": 18.159,
+					"serverCpuUs": 221.4,
+					"utilization": 0.182,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3024,
+					"p50Ms": 0.73,
+					"p90Ms": 32.317,
+					"p99Ms": 51.462,
+					"utilization": 0.417,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "twirp-json",
+			"label": "Twirp (json)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 5041,
+					"p50Ms": 0.466,
+					"p90Ms": 0.798,
+					"p99Ms": 10.679,
+					"serverCpuUs": 380.9,
+					"utilization": 0.427,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 2996,
+					"p50Ms": 5.696,
+					"p90Ms": 44.801,
+					"p99Ms": 173.511,
+					"utilization": 0.421,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 4319,
+					"p50Ms": 9.143,
+					"p90Ms": 58.239,
+					"p99Ms": 241.919,
+					"serverCpuUs": 425.5,
+					"utilization": 0.499,
+					"flagged": true
+				},
+				"browser": {
+					"rps": 2686,
+					"p50Ms": 0.875,
+					"p90Ms": 36.493,
+					"p99Ms": 62.215,
+					"utilization": 0.469,
+					"flagged": true
+				}
+			}
+		},
+		{
+			"id": "twirp-proto",
+			"label": "Twirp (proto)",
+			"own": false,
+			"http1": {
+				"go": {
+					"rps": 12958,
+					"p50Ms": 0.23,
+					"p90Ms": 0.352,
+					"p99Ms": 1.792,
+					"serverCpuUs": 157.4,
+					"utilization": 0.166,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3848,
+					"p50Ms": 0.525,
+					"p90Ms": 15.351,
+					"p99Ms": 47.973,
+					"utilization": 0.328,
+					"flagged": true
+				}
+			},
+			"h2tls": {
+				"go": {
+					"rps": 11695,
+					"p50Ms": 0.289,
+					"p90Ms": 0.633,
+					"p99Ms": 4.991,
+					"serverCpuUs": 188.8,
+					"utilization": 0.184,
+					"flagged": false
+				},
+				"browser": {
+					"rps": 3583,
+					"p50Ms": 0.598,
+					"p90Ms": 22.39,
+					"p99Ms": 45.449,
+					"utilization": 0.352,
+					"flagged": true
+				}
+			}
+		}
+	],
+	"codec": {
+		"browser": [
+			{
+				"label": "webrpc (json, json/v2, sonic)",
+				"own": true,
+				"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
+				"encodeUs": 5.93,
+				"decodeUs": 13.12
+			},
+			{
+				"label": "REST, grpc-gateway",
+				"own": false,
+				"ids": ["rest", "grpc-gateway"],
+				"encodeUs": 5.93,
+				"decodeUs": 13.12
+			},
+			{
+				"label": "Connect (json)",
+				"own": false,
+				"ids": ["connect-json"],
+				"encodeUs": 43.32,
+				"decodeUs": 110.59
+			},
+			{
+				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto)",
+				"own": false,
+				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto"],
+				"encodeUs": 34.89,
+				"decodeUs": 35.12
+			},
+			{
+				"label": "Twirp (json)",
+				"own": false,
+				"ids": ["twirp-json"],
+				"encodeUs": 47.24,
+				"decodeUs": 65.9
+			},
+			{
+				"label": "gRPC-Web (Envoy)",
+				"own": false,
+				"ids": ["grpc-web"],
+				"encodeUs": 208.34,
+				"decodeUs": 65.81
+			}
+		],
+		"go": [
+			{
+				"label": "webrpc (json)",
+				"own": true,
+				"ids": ["webrpc-jsonv1"],
+				"encodeUs": 20.56,
+				"decodeUs": 2.88
+			},
+			{
+				"label": "webrpc (json/v2)",
+				"own": true,
+				"ids": ["webrpc-jsonv2"],
+				"encodeUs": 20.81,
+				"decodeUs": 2.87
+			},
+			{
+				"label": "webrpc (sonic)",
+				"own": true,
+				"ids": ["webrpc-sonic"],
+				"encodeUs": 20.15,
+				"decodeUs": 1.06
+			},
+			{
+				"label": "REST",
+				"own": false,
+				"ids": ["rest"],
+				"encodeUs": 20.59,
+				"decodeUs": 2.74
+			},
+			{
+				"label": "grpc-gateway",
+				"own": false,
+				"ids": ["grpc-gateway"],
+				"encodeUs": 71.1,
+				"decodeUs": 7.26
+			},
+			{
+				"label": "Connect (json)",
+				"own": false,
+				"ids": ["connect-json"],
+				"encodeUs": 71.1,
+				"decodeUs": 7.26
+			},
+			{
+				"label": "Twirp (json)",
+				"own": false,
+				"ids": ["twirp-json"],
+				"encodeUs": 92.23,
+				"decodeUs": 7.23
+			},
+			{
+				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto), gRPC-Web (Envoy)",
+				"own": false,
+				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto", "grpc-web"],
+				"encodeUs": 8.16,
+				"decodeUs": 1.4
+			}
+		]
+	},
+	"size": [
+		{
+			"label": "webrpc (json, json/v2, sonic)",
+			"own": true,
+			"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
+			"minBytes": 6947,
+			"gzipBytes": 2029
+		},
+		{
+			"label": "REST",
+			"own": false,
+			"ids": ["rest"],
+			"minBytes": 503,
+			"gzipBytes": 352
+		},
+		{
+			"label": "grpc-gateway",
+			"own": false,
+			"ids": ["grpc-gateway"],
+			"minBytes": 513,
+			"gzipBytes": 358
+		},
+		{
+			"label": "gRPC-Web (Envoy)",
+			"own": false,
+			"ids": ["grpc-web"],
+			"minBytes": 507482,
+			"gzipBytes": 72107
+		},
+		{
+			"label": "Connect (json)",
+			"own": false,
+			"ids": ["connect-json"],
+			"minBytes": 125049,
+			"gzipBytes": 35032
+		},
+		{
+			"label": "Connect (proto)",
+			"own": false,
+			"ids": ["connect-proto"],
+			"minBytes": 125033,
+			"gzipBytes": 35024
+		},
+		{
+			"label": "Connect (gRPC-Web)",
+			"own": false,
+			"ids": ["connect-grpcweb"],
+			"minBytes": 124169,
+			"gzipBytes": 34674
+		},
+		{
+			"label": "Twirp (json)",
+			"own": false,
+			"ids": ["twirp-json"],
+			"minBytes": 105133,
+			"gzipBytes": 28974
+		},
+		{
+			"label": "Twirp (proto)",
+			"own": false,
+			"ids": ["twirp-proto"],
+			"minBytes": 71137,
+			"gzipBytes": 20035
+		}
+	]
+}

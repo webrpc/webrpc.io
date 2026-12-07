@@ -40,8 +40,12 @@ export default defineConfig(
 		ignores: ['src/lib/components/landing/samples/**']
 	},
 	{
-		// Letter's server snippet and the build step that runs it: plain JavaScript outside tsconfig.
-		files: ['functions/_middleware.js', 'scripts/letter-worker.js'],
+		// Letter's server snippet and the build steps that run it: plain JavaScript outside tsconfig.
+		files: [
+			'functions/_middleware.js',
+			'scripts/letter-worker.js',
+			'scripts/import-benchmarks.mjs'
+		],
 		extends: [ts.configs.disableTypeChecked]
 	},
 	{

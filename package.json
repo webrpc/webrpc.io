@@ -16,6 +16,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"gen": "wrangler types",
+		"bench:import": "node scripts/import-benchmarks.mjs",
 		"test": "vitest run"
 	},
 	"devDependencies": {

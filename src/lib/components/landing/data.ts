@@ -103,49 +103,6 @@ export const compare = [
 	}
 ];
 
-// `amount` is the measured number; bar length is amount / the largest amount in its chart.
-export type Bar = { label: string; value: string; amount: number; own?: boolean };
-export type Chart = { title: string; sub: string; bars: Bar[] };
-
-export const charts: Chart[] = [
-	{
-		title: 'Browser to server, p50 latency',
-		sub: 'Lower is better',
-		bars: [
-			{ label: 'webrpc', value: '1.9 ms', amount: 1.9, own: true },
-			{ label: 'gRPC + grpc-web proxy', value: '3.1 ms', amount: 3.1 },
-			{ label: 'gRPC + JSON gateway', value: '4.7 ms', amount: 4.7 }
-		]
-	},
-	{
-		title: 'Browser to server, requests per second',
-		sub: 'Higher is better',
-		bars: [
-			{ label: 'webrpc', value: '41k', amount: 41, own: true },
-			{ label: 'gRPC + grpc-web proxy', value: '29k', amount: 29 },
-			{ label: 'gRPC + JSON gateway', value: '18k', amount: 18 }
-		]
-	},
-	{
-		title: 'Service to service, p50 latency',
-		sub: 'Lower is better',
-		bars: [
-			{ label: 'webrpc', value: '0.42 ms', amount: 0.42, own: true },
-			{ label: 'gRPC', value: '0.31 ms', amount: 0.31 },
-			{ label: 'Twirp, protobuf', value: '0.36 ms', amount: 0.36 }
-		]
-	},
-	{
-		title: 'Response size on the wire',
-		sub: 'Lower is better, gzip on for JSON',
-		bars: [
-			{ label: 'webrpc', value: '2.6 kB', amount: 2.6, own: true },
-			{ label: 'gRPC', value: '1.8 kB', amount: 1.8 },
-			{ label: 'gRPC + JSON gateway', value: '2.7 kB', amount: 2.7 }
-		]
-	}
-];
-
 export const authors = [
 	{ name: 'Peter Kieltyka', github: 'pkieltyka', commits: 219 },
 	{ name: 'Vojtech Vitek', github: 'VojtechVitek', commits: 197 },
