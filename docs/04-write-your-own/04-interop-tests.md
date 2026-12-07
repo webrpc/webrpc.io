@@ -27,17 +27,18 @@ The server exits after `-timeout`.
 
 ## Flags
 
-| Flag                       | Default                 | What it does                                                   |
-| -------------------------- | ----------------------- | -------------------------------------------------------------- |
-| `-server`                  |                         | Run the test server                                            |
-| `-client`                  |                         | Run the client tests                                           |
-| `-port`                    | `9988`                  | Server port, with `-server`                                    |
-| `-timeout`                 | `1m`                    | Server lifetime, or wait limit with `-waitForServer`           |
-| `-url`                     | `http://localhost:9988` | Server URL, with `-client` or `-waitForServer`                 |
-| `-waitForServer`           |                         | Wait until the server is ready                                 |
-| `-rest`                    |                         | Use the REST suite, `TestApiRest`, with `-server` or `-client` |
-| `-skip`                    |                         | Comma-separated case names to skip                             |
-| `-printRIDL`, `-printJSON` |                         | Print the reference schema                                     |
+| Flag                       | Default                 | What it does                                                                                                                         |
+| -------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `-server`                  |                         | Run the test server                                                                                                                  |
+| `-client`                  |                         | Run the client tests                                                                                                                 |
+| `-port`                    | `9988`                  | Server port, with `-server`                                                                                                          |
+| `-timeout`                 | `1m`                    | Server lifetime, or wait limit with `-waitForServer`                                                                                 |
+| `-url`                     | `http://localhost:9988` | Server URL, with `-client` or `-waitForServer`                                                                                       |
+| `-waitForServer`           |                         | Wait until the server is ready                                                                                                       |
+| `-rest`                    |                         | Use the REST suite, `TestApiRest`, with `-server` or `-client`                                                                       |
+| `-stream`                  |                         | Use the streaming suite (`Stream` in `tests/schema/stream.ridl`), with `-server`, `-client`, or `-waitForServer` (v0.58.0 and later) |
+| `-skip`                    |                         | Comma-separated case names to skip                                                                                                   |
+| `-printRIDL`, `-printJSON` |                         | Print the reference schema                                                                                                           |
 
 ## Skip cases
 
@@ -57,6 +58,16 @@ Add `-rest` to run the REST routes suite instead of the RPC suite.
 ```sh title="terminal"
 webrpc-test -server -rest -port=9988 -timeout=1m &
 webrpc-test -client -rest -url=http://localhost:9988
+```
+
+## Streaming suite
+
+In v0.58.0 and later, add `-stream` to run the streaming suite (`Stream` in [tests/schema/stream.ridl](https://github.com/webrpc/webrpc/blob/master/tests/schema/stream.ridl)) instead of the RPC suite. It works with `-server`, `-client`, and `-waitForServer`.
+
+```sh title="terminal"
+webrpc-test -server -stream -port=9988 -timeout=1m &
+webrpc-test -waitForServer -stream -url=http://localhost:9988 -timeout=1m
+webrpc-test -client -stream -url=http://localhost:9988
 ```
 
 ## Run the repo's suites

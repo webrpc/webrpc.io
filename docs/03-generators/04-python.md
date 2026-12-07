@@ -11,11 +11,12 @@ The `python` target generates one module of Python 3.13+ code. The module import
 - A sync client and an async client per service. They send requests with a transport: `urllib.request` by default, or any HTTP library you wrap.
 - A server per service with a framework-free core, `handle(request)`, plus `wsgi_app` and `asgi_app` to serve it from any WSGI or ASGI server or framework.
 - [REST routes](/docs/schema/rest-routes) on the client and the server.
+- [Streams](#streams) and [files](#files), wire-compatible with the Go server and client.
 
 ruff, `mypy --strict` and pyright in strict mode pass on the generated module. [_examples/python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics) is a complete server, client and tests on the standard library alone. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) serves a service from FastAPI, Flask and Django. The snippets on this page use the python-basics schema.
 
 > [!NOTE]
-> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560).
+> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560). [Streams](#streams) and [files](#files) need v0.58.0 and later: v0.57.0 rejects stream methods and the `file` type.
 
 ## Generate
 
@@ -133,6 +134,8 @@ def webrpc(method: str) -> Response:
     response = server.preflight(head)
     if response is None:
         response = server.handle(replace(head, body=request.stream.read(server.max_body_size + 1)))
+    if getattr(response, "stream", None) is not None:  # a stream method (v0.58.0 and later): sent line by line
+        return Response(response.stream, response.status, response.headers)
     return Response(response.body, response.status, response.headers)
 ```
 
@@ -150,7 +153,7 @@ except UserNotFound as err:
     print(err.status, err.cause)
 ```
 
-`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`.
+`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`. A service with stream or file methods adds `max_body_size=32 << 20`; see [Files](#files).
 
 - `base_url` is everything before the method path: `http://host`, or `http://host/api` for an app mounted at `/api`.
 - `headers` go on every request.
@@ -184,7 +187,7 @@ client = ExampleClient("http://test", ExampleServer(ExampleService()).handle)
 
 ### Async client
 
-`AsyncExampleClient` has the same methods, as `async def`:
+`AsyncExampleClient` has the same methods, as `async def` — except stream methods, which are plain `def` methods returning an `AsyncStreamReader` (do not `await` them):
 
 ```python
 response = await AsyncExampleClient("http://127.0.0.1:4242").get_user_v2(GetUserRequest(user_id=1))
@@ -202,6 +205,79 @@ async with aiohttp.ClientSession() as session:
 ```
 
 A server's `handle_async` is an `AsyncTransport`, for in-process tests.
+
+## Streams
+
+A method with a stream output, `=> stream (...)`, returns an iterator of its results. The service method is a generator, or an async generator for an async service. Each `yield` is one message, a tuple when there are several outputs. Raise an error to end the stream with it.
+
+```python title="service.py"
+# Count(n: uint32) => stream (number: uint32)
+class SyncService:  # for handle and wsgi_app
+    def count(self, ctx: RequestContext, n: int) -> Iterator[int]:
+        yield from range(1, n + 1)
+
+
+class AsyncService:  # for handle_async and asgi_app
+    async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
+        for number in range(1, n + 1):
+            yield number
+```
+
+`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs. Under `asgi_app`, an async method is cancelled at once; a sync method's pull in flight finishes in its worker thread first. Under `wsgi_app` it happens once the WSGI server fails to write, after the pull in flight returns.
+
+The client method returns a reader. Iterate it. To leave a stream early, use `with` or `async with`, or call `close()` or `aclose()`, which closes the connection. A bare `break` doesn't guarantee cleanup: the connection stays open while the reader is still referenced. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
+
+```python title="client.py"
+with client.count(3) as numbers:
+    for number in numbers:
+        print(number)
+
+async with async_client.count(3) as numbers:  # the request is sent here
+    async for number in numbers:
+        print(number)
+```
+
+- The sync call raises an HTTP error, such as a `4xx` before the stream, at the call.
+- The async client sends the request on `async with`, or on the first pull of `async for` without it, and raises there.
+- An error the server sends on the stream raises its class on the next pull. A read error, or a body that ends mid-line or before its `Content-Length`, raises `WebrpcStreamLost`. A body that ends cleanly after a complete line ends the iteration.
+
+A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. Only `UrllibTransport` checks a body cut short of its `Content-Length`: a custom transport must raise from its chunk iterator when the body ends early, and its stream iterator must provide `close()` (or `aclose()` for an async transport) so early exit releases the connection. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
+
+## Files
+
+A [`file`](/docs/schema/files) argument or output is a `WebrpcFile`, held whole in memory:
+
+```python
+@dataclass(frozen=True, slots=True)
+class WebrpcFile:
+    data: bytes
+    name: str | None = None  # the file name the sender gave
+    content_type: str | None = None  # its media type
+```
+
+The service takes files and returns one like any other value. The client sends uploads as `multipart/form-data` and returns a download as a `WebrpcFile`, as Go's client and server do.
+
+```python title="service.py"
+# Upload(title: string, data: file) => (id: uint64)
+def upload(self, ctx: RequestContext, title: str, data: WebrpcFile) -> int:
+    return self.store.save(title, data.name, data.data)
+
+
+# Download(id: uint64) => (data: file)
+def download(self, ctx: RequestContext, id: int) -> WebrpcFile:
+    doc = self.store.load(id)
+    return WebrpcFile(doc.data, name=doc.name, content_type="application/pdf")
+```
+
+```python title="client.py"
+id = client.upload("Report", WebrpcFile(pdf, name="report.pdf", content_type="application/pdf"))
+report = client.download(id)  # await it on the async client
+```
+
+- The server's `max_body_size` caps the whole upload. It doesn't cap the file a method returns.
+- The client's `max_body_size`, 32 MiB by default, caps what it reads itself: each stream message, and a file method's upload and response. Other responses are read whole by the transport.
+- A required file whose part is missing gets `400 WebrpcBadRequest` before the method runs, where Go passes `nil`. A part's bytes are kept as sent: a `quoted-printable` part is not decoded, as Go decodes it.
+- Go's client sends uploads chunked, which `wsgiref` can't read. Serve uploads from Go clients with gunicorn, werkzeug's server or over ASGI.
 
 ## Errors
 
@@ -258,6 +334,7 @@ To test through the client and the server, pass `server.handle` as the transport
 | enum                                             | `StrEnum`                                |
 | required struct field, argument or output        | `T \| None`                              |
 | optional `name?: T`                              | `T \| None = None`                       |
+| `file`                                           | `WebrpcFile`, see [Files](#files)        |
 
 - Fields, arguments and methods are the `snake_case` of the schema name, such as `user_id` for `userId`. The wire keeps the schema name. A Python keyword, or a builtin the module uses, gets a `_` suffix, such as `class_` or `int_`.
 - Two names that would collide in Python fail generation, with a message naming both.
@@ -266,9 +343,10 @@ To test through the client and the server, pass `server.handle` as the transport
 
 ## Limits
 
-- Streaming methods and the `file` type fail generation.
+- Stream inputs fail generation.
+- Stream methods with a succinct `any` or `map` output, or a top-level `webrpcError` output key, fail generation.
 - Timestamps keep microsecond precision. The nanoseconds of a Go timestamp are dropped.
-- Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value.
+- Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value. So is a missing required file, which Go passes as `nil`.
 
 ## Migrate from v0.56.0
 

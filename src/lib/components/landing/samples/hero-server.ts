@@ -5,7 +5,7 @@ const petStore: PetStoreServer = {
     if (!pet) throw new PetNotFoundError()
     return { pet }
   },
-  // listPets, createPet, adoptPet ...
+  // listPets, createPet, adoptPet, watchPets ...
 }
 
 const app = new Hono()

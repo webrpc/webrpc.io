@@ -13,6 +13,7 @@ export const LANDING_SAMPLES: Record<string, { file: string; lang: string }> = {
 	'agents.generated': { file: 'agents-generate.sh', lang: 'bash' },
 	'streaming.schema': { file: 'streaming-watch.ridl', lang: 'ridl' },
 	'streaming.ts': { file: 'streaming-client.ts', lang: 'typescript' },
+	'streaming.tsServer': { file: 'streaming-server.ts', lang: 'typescript' },
 	'streaming.goServer': { file: 'streaming-server.go', lang: 'go' },
 	'streaming.goClient': { file: 'streaming-client.go', lang: 'go' },
 	'streaming.rustServer': { file: 'streaming-server.rs', lang: 'rust' },
