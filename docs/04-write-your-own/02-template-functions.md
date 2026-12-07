@@ -101,6 +101,8 @@ Dictionaries pass several values into a sub-template.
 | `camelCase`, `pascalCase`                  | Convert to `camelCase` or `PascalCase`    |
 | `snakeCase`, `kebabCase`                   | Convert to `snake_case` or `kebab-case`   |
 
+In v0.58.0 and later, `snakeCase` keeps acronyms together (`HTTPStatusV2` becomes `http_status_v2`).
+
 ### Lists and defaults
 
 | Function                    | Use                                             |
