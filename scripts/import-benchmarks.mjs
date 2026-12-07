@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isFlagged, nsToUs } from './benchmarks-lib.mjs';
 
 const runDir = process.argv[2];
 if (!runDir) {
@@ -93,7 +94,7 @@ const goMicroUs = (kind, key) => {
 	const name = `Benchmark${kind}/${key}`;
 	const samples = goNs.get(name);
 	if (!samples) throw new Error(`micro.txt has no ${name}`);
-	return round(median(samples) / 1000, 2);
+	return nsToUs(median(samples));
 };
 const goCodecFor = (id) => {
 	const [enc, dec] = goServerCodec[id];
@@ -126,6 +127,9 @@ const groupLabel = (ids) =>
 	ids.length === WEBRPC_JSON.length && ids.every((id, i) => id === WEBRPC_JSON[i])
 		? 'webrpc (json, json/v2, sonic)'
 		: ids.map((id) => LABELS[id]).join(', ');
+// Codec rows share one op, so the short label keeps the first name; `names` keeps the full list.
+const shortLabel = (ids) =>
+	ids.length > 1 ? `${LABELS[ids[0]]} +${ids.length - 1}` : LABELS[ids[0]];
 
 const codecOp = (name) => {
 	const op = codec.ops[name];
@@ -135,7 +139,8 @@ const codecOp = (name) => {
 const browserCodecRows = codecGroups.map((ids) => {
 	const op = codecOp(browserCodecOp[ids[0]]);
 	return {
-		label: groupLabel(ids),
+		label: shortLabel(ids),
+		names: ids.map((id) => LABELS[id]),
 		own: ids.some(isOwn),
 		ids,
 		encodeUs: round(op.encode.medianUs, 2),
@@ -144,7 +149,14 @@ const browserCodecRows = codecGroups.map((ids) => {
 });
 const goCodecRows = goCodecGroups.map((ids) => {
 	const { encodeUs, decodeUs } = goCodecFor(ids[0]);
-	return { label: groupLabel(ids), own: ids.some(isOwn), ids, encodeUs, decodeUs };
+	return {
+		label: shortLabel(ids),
+		names: ids.map((id) => LABELS[id]),
+		own: ids.some(isOwn),
+		ids,
+		encodeUs,
+		decodeUs
+	};
 });
 
 // Client bundle sizes: one row per contender, or one row for the webrpc clients that share a bundle.
@@ -177,22 +189,25 @@ const cell = (id, transport) => {
 	const result = {
 		go: {
 			rps: round(go.e2e_rps.median, 0),
+			rpsFlagged: isFlagged(go.e2e_rps),
 			p50Ms: round(go.p50_ms.median, 3),
+			p50Flagged: isFlagged(go.p50_ms),
 			p90Ms: round(go.p90_ms.median, 3),
 			p99Ms: round(go.p99_ms.median, 3),
-			serverCpuUs: round(go.server_cpu_us_per_req.median, 1),
-			utilization: round(go.utilization, 3),
-			flagged: go.flagged_rounds > 0
+			p99Flagged: isFlagged(go.p99_ms),
+			utilization: round(go.utilization, 3)
 		}
 	};
 	if (b) {
 		result.browser = {
 			rps: round(b.max_rps.median, 0),
+			rpsFlagged: isFlagged(b.max_rps),
 			p50Ms: round(b.p50_ms.median, 3),
+			p50Flagged: isFlagged(b.p50_ms),
 			p90Ms: round(b.p90_ms.median, 3),
 			p99Ms: round(b.p99_ms.median, 3),
-			utilization: round(b.utilization, 3),
-			flagged: b.flagged_rounds > 0
+			p99Flagged: isFlagged(b.p99_ms),
+			utilization: round(b.utilization, 3)
 		};
 	}
 	return result;

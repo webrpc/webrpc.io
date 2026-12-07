@@ -44,7 +44,9 @@ export default defineConfig(
 		files: [
 			'functions/_middleware.js',
 			'scripts/letter-worker.js',
-			'scripts/import-benchmarks.mjs'
+			'scripts/import-benchmarks.mjs',
+			'scripts/benchmarks-lib.mjs',
+			'scripts/benchmarks-lib.test.mjs'
 		],
 		extends: [ts.configs.disableTypeChecked]
 	},

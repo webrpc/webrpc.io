@@ -42,39 +42,45 @@
 			"http1": {
 				"go": {
 					"rps": 9787,
+					"rpsFlagged": true,
 					"p50Ms": 0.277,
+					"p50Flagged": false,
 					"p90Ms": 0.413,
 					"p99Ms": 0.692,
-					"serverCpuUs": 190.1,
-					"utilization": 0.22,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.22
 				},
 				"browser": {
 					"rps": 4209,
+					"rpsFlagged": false,
 					"p50Ms": 0.66,
+					"p50Flagged": true,
 					"p90Ms": 22.28,
 					"p99Ms": 39.146,
-					"utilization": 0.3,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.3
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 8990,
+					"rpsFlagged": true,
 					"p50Ms": 0.374,
+					"p50Flagged": true,
 					"p90Ms": 2.681,
 					"p99Ms": 30.815,
-					"serverCpuUs": 231.6,
-					"utilization": 0.24,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.24
 				},
 				"browser": {
 					"rps": 3544,
+					"rpsFlagged": false,
 					"p50Ms": 0.747,
+					"p50Flagged": true,
 					"p90Ms": 27.665,
 					"p99Ms": 46.875,
-					"utilization": 0.356,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.356
 				}
 			}
 		},
@@ -85,39 +91,45 @@
 			"http1": {
 				"go": {
 					"rps": 10128,
+					"rpsFlagged": true,
 					"p50Ms": 0.282,
+					"p50Flagged": false,
 					"p90Ms": 0.45,
 					"p99Ms": 1.935,
-					"serverCpuUs": 194.7,
-					"utilization": 0.213,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.213
 				},
 				"browser": {
 					"rps": 3868,
+					"rpsFlagged": false,
 					"p50Ms": 0.864,
+					"p50Flagged": true,
 					"p90Ms": 29.963,
 					"p99Ms": 86.157,
-					"utilization": 0.326,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.326
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 9101,
+					"rpsFlagged": true,
 					"p50Ms": 0.427,
+					"p50Flagged": true,
 					"p90Ms": 3.021,
 					"p99Ms": 60.767,
-					"serverCpuUs": 229.4,
-					"utilization": 0.237,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.237
 				},
 				"browser": {
 					"rps": 3530,
+					"rpsFlagged": false,
 					"p50Ms": 0.651,
+					"p50Flagged": true,
 					"p90Ms": 29.868,
 					"p99Ms": 105.883,
-					"utilization": 0.357,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.357
 				}
 			}
 		},
@@ -128,39 +140,45 @@
 			"http1": {
 				"go": {
 					"rps": 14301,
+					"rpsFlagged": false,
 					"p50Ms": 0.231,
+					"p50Flagged": false,
 					"p90Ms": 0.284,
 					"p99Ms": 0.463,
-					"serverCpuUs": 163.1,
-					"utilization": 0.151,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.151
 				},
 				"browser": {
 					"rps": 4159,
+					"rpsFlagged": false,
 					"p50Ms": 0.486,
+					"p50Flagged": true,
 					"p90Ms": 0.716,
 					"p99Ms": 52.46,
-					"utilization": 0.303,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.303
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 12347,
+					"rpsFlagged": false,
 					"p50Ms": 0.296,
+					"p50Flagged": false,
 					"p90Ms": 0.516,
 					"p99Ms": 4.939,
-					"serverCpuUs": 200.5,
-					"utilization": 0.174,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.174
 				},
 				"browser": {
 					"rps": 3616,
+					"rpsFlagged": false,
 					"p50Ms": 0.604,
+					"p50Flagged": true,
 					"p90Ms": 24.039,
 					"p99Ms": 47.55,
-					"utilization": 0.349,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.349
 				}
 			}
 		},
@@ -171,39 +189,45 @@
 			"http1": {
 				"go": {
 					"rps": 9893,
+					"rpsFlagged": true,
 					"p50Ms": 0.275,
+					"p50Flagged": false,
 					"p90Ms": 0.397,
 					"p99Ms": 0.637,
-					"serverCpuUs": 181.9,
-					"utilization": 0.218,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.218
 				},
 				"browser": {
 					"rps": 4189,
+					"rpsFlagged": false,
 					"p50Ms": 0.82,
+					"p50Flagged": true,
 					"p90Ms": 22.481,
 					"p99Ms": 42.772,
-					"utilization": 0.301,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.301
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 8846,
+					"rpsFlagged": true,
 					"p50Ms": 0.347,
+					"p50Flagged": false,
 					"p90Ms": 0.932,
 					"p99Ms": 6.479,
-					"serverCpuUs": 227.2,
-					"utilization": 0.244,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.244
 				},
 				"browser": {
 					"rps": 3812,
+					"rpsFlagged": false,
 					"p50Ms": 0.686,
+					"p50Flagged": true,
 					"p90Ms": 21.95,
 					"p99Ms": 42.69,
-					"utilization": 0.331,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.331
 				}
 			}
 		},
@@ -214,39 +238,45 @@
 			"http1": {
 				"go": {
 					"rps": 4358,
+					"rpsFlagged": false,
 					"p50Ms": 0.653,
+					"p50Flagged": true,
 					"p90Ms": 1.224,
 					"p99Ms": 94.271,
-					"serverCpuUs": 581.5,
-					"utilization": 0.494,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.494
 				},
 				"browser": {
 					"rps": 3224,
+					"rpsFlagged": false,
 					"p50Ms": 0.746,
+					"p50Flagged": true,
 					"p90Ms": 23.853,
 					"p99Ms": 185.26,
-					"utilization": 0.391,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.391
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 4308,
+					"rpsFlagged": false,
 					"p50Ms": 10.991,
+					"p50Flagged": true,
 					"p90Ms": 40.479,
 					"p99Ms": 63.039,
-					"serverCpuUs": 584,
-					"utilization": 0.5,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.5
 				},
 				"browser": {
 					"rps": 2875,
+					"rpsFlagged": false,
 					"p50Ms": 2.212,
+					"p50Flagged": true,
 					"p90Ms": 38.546,
 					"p99Ms": 64.187,
-					"utilization": 0.439,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.439
 				}
 			}
 		},
@@ -257,39 +287,45 @@
 			"http1": {
 				"go": {
 					"rps": 9870,
+					"rpsFlagged": false,
 					"p50Ms": 0.313,
+					"p50Flagged": false,
 					"p90Ms": 0.392,
 					"p99Ms": 0.582,
-					"serverCpuUs": 243.4,
-					"utilization": 0.218,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.218
 				},
 				"browser": {
 					"rps": 2709,
+					"rpsFlagged": false,
 					"p50Ms": 19.328,
+					"p50Flagged": true,
 					"p90Ms": 53.722,
 					"p99Ms": 91.888,
-					"utilization": 0.465,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.465
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 10613,
+					"rpsFlagged": true,
 					"p50Ms": 0.375,
+					"p50Flagged": true,
 					"p90Ms": 4.371,
 					"p99Ms": 14.383,
-					"serverCpuUs": 142.8,
-					"utilization": 0.203,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.203
 				},
 				"browser": {
 					"rps": 2522,
+					"rpsFlagged": false,
 					"p50Ms": 9.916,
+					"p50Flagged": true,
 					"p90Ms": 37.396,
 					"p99Ms": 57.418,
-					"utilization": 0.5,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.5
 				}
 			}
 		},
@@ -300,39 +336,45 @@
 			"http1": {
 				"go": {
 					"rps": 5724,
+					"rpsFlagged": true,
 					"p50Ms": 0.403,
+					"p50Flagged": false,
 					"p90Ms": 0.701,
 					"p99Ms": 11.039,
-					"serverCpuUs": 289.3,
-					"utilization": 0.376,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.376
 				},
 				"browser": {
 					"rps": 3052,
+					"rpsFlagged": false,
 					"p50Ms": 18.538,
+					"p50Flagged": true,
 					"p90Ms": 82.033,
 					"p99Ms": 114.819,
-					"utilization": 0.413,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.413
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 6048,
+					"rpsFlagged": true,
 					"p50Ms": 0.783,
+					"p50Flagged": true,
 					"p90Ms": 16.295,
 					"p99Ms": 39.263,
-					"serverCpuUs": 340.3,
-					"utilization": 0.356,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.356
 				},
 				"browser": {
 					"rps": 2627,
+					"rpsFlagged": false,
 					"p50Ms": 1.984,
+					"p50Flagged": true,
 					"p90Ms": 47.373,
 					"p99Ms": 94.559,
-					"utilization": 0.48,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.48
 				}
 			}
 		},
@@ -343,39 +385,45 @@
 			"http1": {
 				"go": {
 					"rps": 14527,
+					"rpsFlagged": true,
 					"p50Ms": 0.217,
+					"p50Flagged": false,
 					"p90Ms": 0.284,
 					"p99Ms": 0.942,
-					"serverCpuUs": 157.8,
-					"utilization": 0.148,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.148
 				},
 				"browser": {
 					"rps": 3494,
+					"rpsFlagged": false,
 					"p50Ms": 0.581,
+					"p50Flagged": true,
 					"p90Ms": 26.983,
 					"p99Ms": 53.808,
-					"utilization": 0.361,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.361
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 12424,
+					"rpsFlagged": true,
 					"p50Ms": 0.339,
+					"p50Flagged": true,
 					"p90Ms": 4.595,
 					"p99Ms": 26.239,
-					"serverCpuUs": 185.1,
-					"utilization": 0.173,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.173
 				},
 				"browser": {
 					"rps": 3224,
+					"rpsFlagged": false,
 					"p50Ms": 0.742,
+					"p50Flagged": true,
 					"p90Ms": 30.399,
 					"p99Ms": 54.299,
-					"utilization": 0.391,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.391
 				}
 			}
 		},
@@ -386,39 +434,45 @@
 			"http1": {
 				"go": {
 					"rps": 13596,
+					"rpsFlagged": true,
 					"p50Ms": 0.225,
+					"p50Flagged": true,
 					"p90Ms": 0.333,
 					"p99Ms": 62.463,
-					"serverCpuUs": 168.1,
-					"utilization": 0.158,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.158
 				},
 				"browser": {
 					"rps": 3255,
+					"rpsFlagged": false,
 					"p50Ms": 0.633,
+					"p50Flagged": true,
 					"p90Ms": 28.657,
 					"p99Ms": 42.349,
-					"utilization": 0.387,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.387
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 11827,
+					"rpsFlagged": false,
 					"p50Ms": 0.296,
+					"p50Flagged": false,
 					"p90Ms": 0.701,
 					"p99Ms": 18.159,
-					"serverCpuUs": 221.4,
-					"utilization": 0.182,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.182
 				},
 				"browser": {
 					"rps": 3024,
+					"rpsFlagged": false,
 					"p50Ms": 0.73,
+					"p50Flagged": true,
 					"p90Ms": 32.317,
 					"p99Ms": 51.462,
-					"utilization": 0.417,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.417
 				}
 			}
 		},
@@ -429,39 +483,45 @@
 			"http1": {
 				"go": {
 					"rps": 5041,
+					"rpsFlagged": true,
 					"p50Ms": 0.466,
+					"p50Flagged": false,
 					"p90Ms": 0.798,
 					"p99Ms": 10.679,
-					"serverCpuUs": 380.9,
-					"utilization": 0.427,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.427
 				},
 				"browser": {
 					"rps": 2996,
+					"rpsFlagged": false,
 					"p50Ms": 5.696,
+					"p50Flagged": true,
 					"p90Ms": 44.801,
 					"p99Ms": 173.511,
-					"utilization": 0.421,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.421
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 4319,
+					"rpsFlagged": true,
 					"p50Ms": 9.143,
+					"p50Flagged": true,
 					"p90Ms": 58.239,
 					"p99Ms": 241.919,
-					"serverCpuUs": 425.5,
-					"utilization": 0.499,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.499
 				},
 				"browser": {
 					"rps": 2686,
+					"rpsFlagged": false,
 					"p50Ms": 0.875,
+					"p50Flagged": true,
 					"p90Ms": 36.493,
 					"p99Ms": 62.215,
-					"utilization": 0.469,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.469
 				}
 			}
 		},
@@ -472,39 +532,45 @@
 			"http1": {
 				"go": {
 					"rps": 12958,
+					"rpsFlagged": true,
 					"p50Ms": 0.23,
+					"p50Flagged": false,
 					"p90Ms": 0.352,
 					"p99Ms": 1.792,
-					"serverCpuUs": 157.4,
-					"utilization": 0.166,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.166
 				},
 				"browser": {
 					"rps": 3848,
+					"rpsFlagged": false,
 					"p50Ms": 0.525,
+					"p50Flagged": true,
 					"p90Ms": 15.351,
 					"p99Ms": 47.973,
-					"utilization": 0.328,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.328
 				}
 			},
 			"h2tls": {
 				"go": {
 					"rps": 11695,
+					"rpsFlagged": true,
 					"p50Ms": 0.289,
+					"p50Flagged": false,
 					"p90Ms": 0.633,
 					"p99Ms": 4.991,
-					"serverCpuUs": 188.8,
-					"utilization": 0.184,
-					"flagged": false
+					"p99Flagged": false,
+					"utilization": 0.184
 				},
 				"browser": {
 					"rps": 3583,
+					"rpsFlagged": false,
 					"p50Ms": 0.598,
+					"p50Flagged": true,
 					"p90Ms": 22.39,
 					"p99Ms": 45.449,
-					"utilization": 0.352,
-					"flagged": true
+					"p99Flagged": true,
+					"utilization": 0.352
 				}
 			}
 		}
@@ -512,14 +578,16 @@
 	"codec": {
 		"browser": [
 			{
-				"label": "webrpc (json, json/v2, sonic)",
+				"label": "webrpc (json) +2",
+				"names": ["webrpc (json)", "webrpc (json/v2)", "webrpc (sonic)"],
 				"own": true,
 				"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
 				"encodeUs": 5.93,
 				"decodeUs": 13.12
 			},
 			{
-				"label": "REST, grpc-gateway",
+				"label": "REST +1",
+				"names": ["REST", "grpc-gateway"],
 				"own": false,
 				"ids": ["rest", "grpc-gateway"],
 				"encodeUs": 5.93,
@@ -527,13 +595,15 @@
 			},
 			{
 				"label": "Connect (json)",
+				"names": ["Connect (json)"],
 				"own": false,
 				"ids": ["connect-json"],
 				"encodeUs": 43.32,
 				"decodeUs": 110.59
 			},
 			{
-				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto)",
+				"label": "Connect (proto) +2",
+				"names": ["Connect (proto)", "Connect (gRPC-Web)", "Twirp (proto)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto"],
 				"encodeUs": 34.89,
@@ -541,6 +611,7 @@
 			},
 			{
 				"label": "Twirp (json)",
+				"names": ["Twirp (json)"],
 				"own": false,
 				"ids": ["twirp-json"],
 				"encodeUs": 47.24,
@@ -548,6 +619,7 @@
 			},
 			{
 				"label": "gRPC-Web (Envoy)",
+				"names": ["gRPC-Web (Envoy)"],
 				"own": false,
 				"ids": ["grpc-web"],
 				"encodeUs": 208.34,
@@ -557,6 +629,7 @@
 		"go": [
 			{
 				"label": "webrpc (json)",
+				"names": ["webrpc (json)"],
 				"own": true,
 				"ids": ["webrpc-jsonv1"],
 				"encodeUs": 20.56,
@@ -564,6 +637,7 @@
 			},
 			{
 				"label": "webrpc (json/v2)",
+				"names": ["webrpc (json/v2)"],
 				"own": true,
 				"ids": ["webrpc-jsonv2"],
 				"encodeUs": 20.81,
@@ -571,6 +645,7 @@
 			},
 			{
 				"label": "webrpc (sonic)",
+				"names": ["webrpc (sonic)"],
 				"own": true,
 				"ids": ["webrpc-sonic"],
 				"encodeUs": 20.15,
@@ -578,6 +653,7 @@
 			},
 			{
 				"label": "REST",
+				"names": ["REST"],
 				"own": false,
 				"ids": ["rest"],
 				"encodeUs": 20.59,
@@ -585,6 +661,7 @@
 			},
 			{
 				"label": "grpc-gateway",
+				"names": ["grpc-gateway"],
 				"own": false,
 				"ids": ["grpc-gateway"],
 				"encodeUs": 71.1,
@@ -592,6 +669,7 @@
 			},
 			{
 				"label": "Connect (json)",
+				"names": ["Connect (json)"],
 				"own": false,
 				"ids": ["connect-json"],
 				"encodeUs": 71.1,
@@ -599,13 +677,15 @@
 			},
 			{
 				"label": "Twirp (json)",
+				"names": ["Twirp (json)"],
 				"own": false,
 				"ids": ["twirp-json"],
 				"encodeUs": 92.23,
 				"decodeUs": 7.23
 			},
 			{
-				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto), gRPC-Web (Envoy)",
+				"label": "Connect (proto) +3",
+				"names": ["Connect (proto)", "Connect (gRPC-Web)", "Twirp (proto)", "gRPC-Web (Envoy)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto", "grpc-web"],
 				"encodeUs": 8.16,
