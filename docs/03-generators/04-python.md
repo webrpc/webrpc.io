@@ -16,7 +16,7 @@ The `python` target generates one module of Python 3.13+ code. The module import
 ruff, `mypy --strict` and pyright in strict mode pass on the generated module. [_examples/python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics) is a complete server, client and tests on the standard library alone. [_examples/python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) serves a service from FastAPI, Flask and Django. The snippets on this page use the python-basics schema.
 
 > [!NOTE]
-> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560).
+> This page covers the Python generator of webrpc-gen v0.57.0 and later. Earlier releases generate an httpx client and a WSGI-only server. See [Migrate from v0.56.0](#migrate-from-v0560). [Streams](#streams) need the next release (unreleased): v0.57.0 rejects stream methods.
 
 ## Generate
 
@@ -134,6 +134,8 @@ def webrpc(method: str) -> Response:
     response = server.preflight(head)
     if response is None:
         response = server.handle(replace(head, body=request.stream.read(server.max_body_size + 1)))
+    if isinstance(response.stream, Iterator):  # a stream method: sent line by line
+        return Response(response.stream, response.status, response.headers)
     return Response(response.body, response.status, response.headers)
 ```
 
@@ -219,7 +221,7 @@ async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
         yield number
 ```
 
-`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs.
+`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs. Under `asgi_app` that happens at once. Under `wsgi_app` it happens once the WSGI server fails to write, after the pull in flight returns.
 
 The client method returns a reader. Iterate it. To leave a stream early, use `with` or `async with`, or call `close()` or `aclose()`, which closes the connection. A bare `break` doesn't guarantee cleanup: the connection stays open while the reader is still referenced. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
 
@@ -235,7 +237,7 @@ async with async_client.count(3) as numbers:  # the request is sent here
 
 - The sync call raises an HTTP error, such as a `4xx` before the stream, at the call.
 - The async client sends the request on `async with`, or on the first pull of `async for` without it, and raises there.
-- An error the server sends on the stream raises its class on the next pull. A dropped connection raises `WebrpcStreamLost`.
+- An error the server sends on the stream raises its class on the next pull. A read error, or a body that ends mid-line or before its `Content-Length`, raises `WebrpcStreamLost`. A body that ends cleanly after a complete line ends the iteration.
 
 A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
 
