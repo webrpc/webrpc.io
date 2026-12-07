@@ -6,6 +6,7 @@
 
 	const tabs = [
 		{ id: 'ts', label: 'TypeScript' },
+		{ id: 'tsServer', label: 'TS server' },
 		{ id: 'goServer', label: 'Go server' },
 		{ id: 'goClient', label: 'Go client' },
 		{ id: 'rustServer', label: 'Rust server' },
@@ -14,6 +15,7 @@
 	];
 	const tabSamples = $derived<Record<string, string>>({
 		ts: samples['streaming.ts'],
+		tsServer: samples['streaming.tsServer'],
 		goServer: samples['streaming.goServer'],
 		goClient: samples['streaming.goClient'],
 		rustServer: samples['streaming.rustServer'],

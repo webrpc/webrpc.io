@@ -45,6 +45,22 @@ func (s *Server) WatchPets(
 
 The stream writer sends a keep-alive ping while the stream is open. Set `StreamKeepAliveInterval` on the server to change the period. A negative value turns the ping off.
 
+## Server in TypeScript
+
+In v0.58.0 and later, the generated server method receives a `WebrpcStreamWriter` as its third argument and returns `Promise<void>`. Call `await stream.write(event)` for each message, and watch `stream.signal` for client disconnect. Returning closes the stream; throwing a `WebrpcError` sends it as the final frame.
+
+```ts title="server.ts"
+const petStore: PetStoreServer<Ctx> = {
+	async watchPets(_ctx, _req, stream) {
+		for await (const event of pets.subscribe({ signal: stream.signal })) {
+			await stream.write(event);
+		}
+	}
+};
+```
+
+The server sends a keep-alive ping every 10 seconds by default. Pass `{ streamKeepAliveInterval }` as the fourth argument to `servePetStoreRpc` to change the period in milliseconds, or a negative value to turn it off. Generated TypeScript clients assume pings at least every ~10 seconds (11 s idle timeout), so only raise or disable it when your clients do not enforce that limit. See [Streaming](/docs/generators/typescript#streaming) on the TypeScript page.
+
 ## Client in TypeScript
 
 Pass `onMessage` to receive each message. Pass `onError` to handle a failed stream.
