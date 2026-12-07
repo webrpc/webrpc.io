@@ -101,7 +101,7 @@ Dictionaries pass several values into a sub-template.
 | `camelCase`, `pascalCase`                  | Convert to `camelCase` or `PascalCase`    |
 | `snakeCase`, `kebabCase`                   | Convert to `snake_case` or `kebab-case`   |
 
-In v0.58.0 and later, `snakeCase` keeps acronyms together (`HTTPStatusV2` becomes `http_status_v2`).
+In v0.58.0 and later, `camelCase`, `pascalCase`, `snakeCase` and `kebabCase` share one acronym-aware splitter: `HTTPStatusV2` becomes `httpStatusV2` / `HttpStatusV2` / `http_status_v2` / `http-status-v2`, `URLs` becomes `urls` / `Urls`, and `userIDs` becomes `userIds` / `user_ids`.
 
 ### Lists and defaults
 
