@@ -134,7 +134,7 @@ def webrpc(method: str) -> Response:
     response = server.preflight(head)
     if response is None:
         response = server.handle(replace(head, body=request.stream.read(server.max_body_size + 1)))
-    if isinstance(response.stream, Iterator):  # a stream method: sent line by line
+    if response.stream is not None:  # a stream method (v0.58.0 and later): sent line by line
         return Response(response.stream, response.status, response.headers)
     return Response(response.body, response.status, response.headers)
 ```
@@ -212,16 +212,18 @@ A method with a stream output, `=> stream (...)`, returns an iterator of its res
 
 ```python title="service.py"
 # Count(n: uint32) => stream (number: uint32)
-def count(self, ctx: RequestContext, n: int) -> Iterator[int]:
-    yield from range(1, n + 1)
+class SyncService:  # for handle and wsgi_app
+    def count(self, ctx: RequestContext, n: int) -> Iterator[int]:
+        yield from range(1, n + 1)
 
 
-async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
-    for number in range(1, n + 1):
-        yield number
+class AsyncService:  # for handle_async and asgi_app
+    async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
+        for number in range(1, n + 1):
+            yield number
 ```
 
-`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs. Under `asgi_app` that happens at once. Under `wsgi_app` it happens once the WSGI server fails to write, after the pull in flight returns.
+`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs. Under `asgi_app`, an async method is cancelled at once; a sync method's pull in flight finishes in its worker thread first. Under `wsgi_app` it happens once the WSGI server fails to write, after the pull in flight returns.
 
 The client method returns a reader. Iterate it. To leave a stream early, use `with` or `async with`, or call `close()` or `aclose()`, which closes the connection. A bare `break` doesn't guarantee cleanup: the connection stays open while the reader is still referenced. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
 
@@ -239,7 +241,7 @@ async with async_client.count(3) as numbers:  # the request is sent here
 - The async client sends the request on `async with`, or on the first pull of `async for` without it, and raises there.
 - An error the server sends on the stream raises its class on the next pull. A read error, or a body that ends mid-line or before its `Content-Length`, raises `WebrpcStreamLost`. A body that ends cleanly after a complete line ends the iteration.
 
-A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
+A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. Only `UrllibTransport` checks a body cut short of its `Content-Length`: a custom transport must raise from its chunk iterator when the body ends early. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
 
 ## Files
 
