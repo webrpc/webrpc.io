@@ -175,7 +175,7 @@
 		<TabList id="hero" label="Example files" {tabs} bind:selected compact>
 			{#snippet trailing()}
 				<a
-					href={docsHref('generators/go')}
+					href="#generators"
 					aria-label={moreLabel}
 					class="group relative inline-flex min-h-12 shrink-0 items-center px-2.5 text-[18px] text-on-dark-muted hover:text-mist focus-visible:text-mist"
 				>
