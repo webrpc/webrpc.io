@@ -203,6 +203,41 @@ async with aiohttp.ClientSession() as session:
 
 A server's `handle_async` is an `AsyncTransport`, for in-process tests.
 
+## Streams
+
+A method with a stream output, `=> stream (...)`, returns an iterator of its results. The service method is a generator, or an async generator for an async service. Each `yield` is one message, a tuple when there are several outputs. Raise an error to end the stream with it.
+
+```python title="service.py"
+# Count(n: uint32) => stream (number: uint32)
+def count(self, ctx: RequestContext, n: int) -> Iterator[int]:
+    yield from range(1, n + 1)
+
+
+async def count(self, ctx: RequestContext, n: int) -> AsyncIterator[int]:
+    for number in range(1, n + 1):
+        yield number
+```
+
+`handle`, `wsgi_app` and `asgi_app` send each message as one JSON line, as the Go server does. While the method waits, the server sends a keep-alive line every 10 seconds. Set `ExampleServer(service, stream_keep_alive=...)` to change it, or `None` to turn it off. When the client leaves, the server closes the generator, so its `finally` runs.
+
+The client method returns a reader. Iterate it. Leave it with `with` or `break` to close the connection. Keep-alive lines never appear as messages, and a struct message is `T | None`, as for a unary call.
+
+```python title="client.py"
+with client.count(3) as numbers:
+    for number in numbers:
+        print(number)
+
+async with async_client.count(3) as numbers:  # the request is sent here
+    async for number in numbers:
+        print(number)
+```
+
+- The sync call raises an HTTP error, such as a `4xx` before the stream, at the call.
+- The async client sends the request on `async with`, or on the first pull of `async for` without it, and raises there.
+- An error the server sends on the stream raises its class on the next pull. A dropped connection raises `WebrpcStreamLost`.
+
+A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
+
 ## Errors
 
 Every webrpc and schema error is a subclass of `WebrpcError`, with a fixed name, code, message and HTTP status. Raise one with an optional cause:
@@ -266,7 +301,7 @@ To test through the client and the server, pass `server.handle` as the transport
 
 ## Limits
 
-- Streaming methods and the `file` type fail generation.
+- Stream inputs and the `file` type fail generation.
 - Timestamps keep microsecond precision. The nanoseconds of a Go timestamp are dropped.
 - Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value.
 
