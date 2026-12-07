@@ -99,7 +99,7 @@ The Rust server gives the method a writer to `send` each message. The Rust clien
 
 ## Server and client in Python
 
-The Python service returns an iterator: a generator, or an async generator for an async service. Each `yield` sends one message. Raise an error to end the stream with it.
+In v0.58.0 and later, the Python service returns an iterator: a generator, or an async generator for an async service. Each `yield` sends one message. Raise an error to end the stream with it.
 
 ```python title="service.py"
 class PetStoreService:

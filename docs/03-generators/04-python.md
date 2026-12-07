@@ -134,7 +134,7 @@ def webrpc(method: str) -> Response:
     response = server.preflight(head)
     if response is None:
         response = server.handle(replace(head, body=request.stream.read(server.max_body_size + 1)))
-    if response.stream is not None:  # a stream method (v0.58.0 and later): sent line by line
+    if getattr(response, "stream", None) is not None:  # a stream method (v0.58.0 and later): sent line by line
         return Response(response.stream, response.status, response.headers)
     return Response(response.body, response.status, response.headers)
 ```
@@ -153,7 +153,7 @@ except UserNotFound as err:
     print(err.status, err.cause)
 ```
 
-`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`. A schema with stream or file methods adds `max_body_size=32 << 20`; see [Files](#files).
+`ExampleClient(base_url, transport=None, *, headers=None)` has one method per RPC, in `snake_case`. A service with stream or file methods adds `max_body_size=32 << 20`; see [Files](#files).
 
 - `base_url` is everything before the method path: `http://host`, or `http://host/api` for an app mounted at `/api`.
 - `headers` go on every request.
@@ -187,7 +187,7 @@ client = ExampleClient("http://test", ExampleServer(ExampleService()).handle)
 
 ### Async client
 
-`AsyncExampleClient` has the same methods, as `async def`:
+`AsyncExampleClient` has the same methods, as `async def` — except stream methods, which are plain `def` methods returning an `AsyncStreamReader` (do not `await` them):
 
 ```python
 response = await AsyncExampleClient("http://127.0.0.1:4242").get_user_v2(GetUserRequest(user_id=1))
@@ -241,7 +241,7 @@ async with async_client.count(3) as numbers:  # the request is sent here
 - The async client sends the request on `async with`, or on the first pull of `async for` without it, and raises there.
 - An error the server sends on the stream raises its class on the next pull. A read error, or a body that ends mid-line or before its `Content-Length`, raises `WebrpcStreamLost`. A body that ends cleanly after a complete line ends the iteration.
 
-A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. Only `UrllibTransport` checks a body cut short of its `Content-Length`: a custom transport must raise from its chunk iterator when the body ends early. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
+A transport streams when `request.stream_response` is set. It returns at the response headers, with the body's chunks in `HTTPResponse.stream`. `UrllibTransport` and the transports in transports.py do this. Only `UrllibTransport` checks a body cut short of its `Content-Length`: a custom transport must raise from its chunk iterator when the body ends early, and its stream iterator must provide `close()` (or `aclose()` for an async transport) so early exit releases the connection. In a framework view, return `response.stream` as the framework's streaming response, as in [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks).
 
 ## Files
 
@@ -344,6 +344,7 @@ To test through the client and the server, pass `server.handle` as the transport
 ## Limits
 
 - Stream inputs fail generation.
+- Stream methods with a succinct `any` or `map` output, or a top-level `webrpcError` output key, fail generation.
 - Timestamps keep microsecond precision. The nanoseconds of a Go timestamp are dropped.
 - Decoding is stricter than Go's. A missing required scalar, string, timestamp or enum, or an unknown enum value, is an error where Go reads the zero value. So is a missing required file, which Go passes as `nil`.
 
