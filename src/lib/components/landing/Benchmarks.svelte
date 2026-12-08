@@ -98,13 +98,14 @@
 	);
 
 	const browserCalls = data.rates.browser?.concurrency ?? 6;
+	const goVer = data.machine.goVersion.replace(/^go/, '');
 	const throughputTitle = $derived(
-		source === 'browser' ? 'Browser → Go server throughput' : 'Go client → Go server throughput'
+		source === 'browser' ? 'Browser throughput' : 'Go client throughput'
 	);
 	const throughputCaption = $derived(
 		source === 'browser'
-			? `Max req/s from Chromium ${chromeMajor}, ${browserCalls} calls in flight. Higher is better.`
-			: `Max req/s from a Go client, ${data.conns.http1} connections, ${data.rates.go.concurrency} in flight. Higher is better.`
+			? `Chromium ${chromeMajor} → Go ${goVer} server, ${browserCalls} calls in flight. Max req/s, higher is better.`
+			: `Go ${goVer} client → Go ${goVer} server, ${data.conns.http1} connections, ${data.rates.go.concurrency} in flight. Max req/s, higher is better.`
 	);
 	const runDate = new Date(`${data.run.date}T00:00:00Z`).toLocaleDateString('en-GB', {
 		day: 'numeric',
