@@ -152,7 +152,7 @@
 		<h2
 			class="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(30px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
 		>
-			Browser benchmark
+			Framework comparison
 			{#if preliminary}
 				<span
 					class="rounded-full border border-dashed border-muted px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap text-fg"
