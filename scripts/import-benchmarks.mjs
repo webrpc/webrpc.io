@@ -53,8 +53,8 @@ const browserCodecOp = {
 	'connect-json': 'protobuf-es json (toJsonString/fromJsonString)',
 	'connect-proto': 'protobuf-es binary (toBinary/fromBinary)',
 	'connect-grpcweb': 'protobuf-es binary (toBinary/fromBinary)',
-	'twirp-proto': 'protobuf-es binary (toBinary/fromBinary)',
-	'twirp-json': 'twirp json (JSON.stringify(toJson) / fromJson(JSON.parse))',
+	'twirp-proto': 'protobuf-ts binary (toBinary/fromBinary, twirp-proto)',
+	'twirp-json': 'protobuf-ts json (toJsonString / fromJson(JSON.parse), twirp-json)',
 	'grpc-web': 'google-protobuf binary (serializeBinary/deserializeBinary)'
 };
 
@@ -106,7 +106,8 @@ const codecGroups = [
 	['webrpc-jsonv1', 'webrpc-jsonv2', 'webrpc-sonic'],
 	['grpc-gateway'],
 	['connect-json'],
-	['connect-proto', 'connect-grpcweb', 'twirp-proto'],
+	['connect-proto', 'connect-grpcweb'],
+	['twirp-proto'],
 	['twirp-json'],
 	['grpc-web']
 ];
@@ -175,7 +176,8 @@ const sizeGroups = [
 ];
 const sizeRows = sizeGroups.map(sizeRow);
 
-// Throughput and latency: one row per contender, both transports; browser phase first, Go track beside it.
+// Throughput and server CPU: one row per contender, both transports; browser phase first, Go track beside it.
+// Latency is left out: its medians were unusable in the current run.
 const goCells = new Map(summary.results.map((r) => [`${r.contender}|${r.transport}`, r]));
 const browserCells = new Map(
 	(summary.browser?.results ?? []).map((r) => [`${r.contender}|${r.transport}`, r])
@@ -185,32 +187,13 @@ const cell = (id, transport) => {
 	if (!go) throw new Error(`summary.json has no ${id} ${transport} row`);
 	const b = browserCells.get(`${id}|${transport}`);
 	const result = {
-		go: {
-			rps: round(go.e2e_rps.median, 0),
-			rpsFlagged: isFlagged(go.e2e_rps),
-			p50Ms: round(go.p50_ms.median, 3),
-			p50Flagged: isFlagged(go.p50_ms),
-			p90Ms: round(go.p90_ms.median, 3),
-			p99Ms: round(go.p99_ms.median, 3),
-			p99Flagged: isFlagged(go.p99_ms),
-			utilization: round(go.utilization, 3)
-		}
+		serverCpuUs: round(go.server_cpu_us_per_req.median, 0),
+		go: { rps: round(go.e2e_rps.median, 0), rpsFlagged: isFlagged(go.e2e_rps) }
 	};
-	if (b) {
-		result.browser = {
-			rps: round(b.max_rps.median, 0),
-			rpsFlagged: isFlagged(b.max_rps),
-			p50Ms: round(b.p50_ms.median, 3),
-			p50Flagged: isFlagged(b.p50_ms),
-			p90Ms: round(b.p90_ms.median, 3),
-			p99Ms: round(b.p99_ms.median, 3),
-			p99Flagged: isFlagged(b.p99_ms),
-			utilization: round(b.utilization, 3)
-		};
-	}
+	if (b) result.browser = { rps: round(b.max_rps.median, 0), rpsFlagged: isFlagged(b.max_rps) };
 	return result;
 };
-const latency = contenders.map((id) => ({
+const results = contenders.map((id) => ({
 	id,
 	label: LABELS[id],
 	own: isOwn(id),
@@ -220,6 +203,10 @@ const latency = contenders.map((id) => ({
 
 const webrpcPayload = summary.results.find(
 	(r) => r.contender === 'webrpc-jsonv1' && r.transport === 'http1'
+);
+
+const protoPayload = summary.results.find(
+	(r) => r.contender === 'connect-proto' && r.transport === 'http1'
 );
 
 const data = {
@@ -242,16 +229,15 @@ const data = {
 	},
 	payload: {
 		responseBytes: webrpcPayload.resp_bytes,
+		protoBytes: protoPayload.resp_bytes,
 		gzipBytes: webrpcPayload.gzip_bytes
 	},
 	rates: {
-		browser: summary.browser
-			? { rps: summary.browser.rate_rps, concurrency: summary.browser.concurrency }
-			: null,
-		go: { rps: summary.rate_rps, concurrency: summary.concurrency }
+		browser: summary.browser ? { concurrency: summary.browser.concurrency } : null,
+		go: { concurrency: summary.concurrency }
 	},
 	conns: summary.conns,
-	latency,
+	results,
 	codec: { browser: browserCodecRows, go: goCodecRows },
 	size: sizeRows
 };
@@ -259,5 +245,5 @@ const data = {
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(data, null, 1) + '\n');
 console.log(
-	`wrote ${out}: ${latency.length} contenders, ${browserCodecRows.length}+${goCodecRows.length} codec rows, ${sizeRows.length} size rows`
+	`wrote ${out}: ${results.length} contenders, ${browserCodecRows.length}+${goCodecRows.length} codec rows, ${sizeRows.length} size rows`
 );

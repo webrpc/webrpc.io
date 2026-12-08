@@ -4,16 +4,7 @@
 
 	type Transport = 'h2tls' | 'http1';
 	type Side = 'browser' | 'go';
-	type Cell = {
-		rps: number;
-		rpsFlagged: boolean;
-		p50Ms: number;
-		p50Flagged: boolean;
-		p90Ms: number;
-		p99Ms: number;
-		p99Flagged: boolean;
-		utilization: number;
-	};
+	type Cell = { rps: number; rpsFlagged: boolean };
 
 	const transports: { id: Transport; label: string }[] = [
 		{ id: 'h2tls', label: 'HTTP/2 + TLS' },
@@ -27,14 +18,11 @@
 	let transport = $state<Transport>('h2tls');
 	let side = $state<Side>('browser');
 	let throughputOpen = $state(false);
-	let latencyOpen = $state(false);
 	let codecOpen = $state(false);
 	let sizeOpen = $state(false);
 
 	const preliminary = data.run.rounds < 3;
 	const hasBrowser = data.rates.browser !== null;
-	const num = (v: number) => (v < 10 ? v.toFixed(2) : v.toFixed(1));
-	const ms = (v: number) => `${num(v)} ms`;
 	const int = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 0 });
 	const us = (v: number) => v.toFixed(1);
 	const kb = (bytes: number) => (bytes / 1000).toFixed(1);
@@ -61,22 +49,20 @@
 
 	// Chromium numbers only when every contender has them for this transport; otherwise the Go track.
 	const browserFor = (t: Transport) =>
-		hasBrowser && data.latency.every((row) => row[t].browser !== undefined);
-	const cellOf = (row: (typeof data.latency)[number], t: Transport): Cell => {
+		hasBrowser && data.results.every((row) => row[t].browser !== undefined);
+	const cellOf = (row: (typeof data.results)[number], t: Transport): Cell => {
 		const browser = row[t].browser;
 		return browserFor(t) && browser ? browser : row[t].go;
 	};
-	const cellsFor = (t: Transport) => data.latency.map((row) => ({ row, cell: cellOf(row, t) }));
+	const cellsFor = (t: Transport) => data.results.map((row) => ({ row, cell: cellOf(row, t) }));
 
 	const source = $derived(browserFor(transport) ? 'browser' : 'go');
-	const rate = $derived(source === 'browser' ? data.rates.browser?.rps : data.rates.go.rps);
 	const transportLabel = $derived(transports.find((t) => t.id === transport)?.label ?? '');
 	const chromeMajor = (data.machine.chromium ?? '').split('.')[0];
 	const goVersion = data.machine.goVersion.replace(/^go/, '');
 
 	// Table rows follow the same order as the chart they sit under.
 	const byRps = $derived([...cellsFor(transport)].sort((a, b) => b.cell.rps - a.cell.rps));
-	const byP50 = $derived([...cellsFor(transport)].sort((a, b) => a.cell.p50Ms - b.cell.p50Ms));
 
 	const throughput = $derived(
 		byRps.map(({ row, cell }) => ({
@@ -88,24 +74,6 @@
 		}))
 	);
 	const throughputFlagged = $derived(throughput.some((r) => r.flagged));
-
-	const latencyFlagged = (cell: Cell) => cell.p50Flagged || cell.p99Flagged;
-	const latency = $derived(
-		byP50.map(({ row, cell }) => ({
-			label: row.label,
-			own: row.own,
-			segments: [{ value: cell.p50Ms }],
-			flagged: latencyFlagged(cell),
-			valueText: `p50 ${num(cell.p50Ms)} · p99 ${num(cell.p99Ms)} ms${latencyFlagged(cell) ? ' · flagged' : ''}`
-		}))
-	);
-	const latencyNote = $derived(
-		source === 'browser' && latency.every((r) => r.flagged)
-			? 'Every browser latency round in this run was flagged for dispatch lag. Treat these as preliminary.'
-			: latency.some((r) => r.flagged)
-				? 'Hatched: flagged round.'
-				: ''
-	);
 
 	const codecRows = $derived(side === 'browser' ? data.codec.browser : data.codec.go);
 	const codecSorted = $derived(
@@ -142,10 +110,6 @@
 		`Max requests per second, ${transportLabel}: ` +
 			throughput.map((r) => `${r.label} ${r.valueText}`).join('; ')
 	);
-	const latencySummary = $derived(
-		`Latency, p50 bar at ${int(rate ?? 0)} req/s, ${transportLabel}: ` +
-			latency.map((r) => `${r.label} ${r.valueText}`).join('; ')
-	);
 	const codecCaveat = $derived(
 		side === 'browser'
 			? 'Browser, one response, µs. Bar: encode, then decode. Each client uses its own codec: webrpc returns plain objects, the protobuf clients return typed messages.'
@@ -157,8 +121,9 @@
 			: 'Response encode + request decode, µs: ') +
 			codec.map((r) => `${r.label} ${r.valueText}`).join('; ')
 	);
-	const byId = (id: string) => data.latency.find((r) => r.id === id);
+	const byId = (id: string) => data.results.find((r) => r.id === id);
 	const browserRps = (id: string, t: Transport) => byId(id)?.[t].browser?.rps ?? 0;
+	const cpuUs = (id: string) => int(byId(id)?.http1.serverCpuUs ?? 0);
 	const codecOf = (rows: typeof data.codec.go, id: string) => rows.find((r) => r.ids.includes(id));
 	const goJson = codecOf(data.codec.go, 'webrpc-jsonv1');
 	const goProto = codecOf(data.codec.go, 'twirp-proto');
@@ -203,7 +168,7 @@
 	<figure class="m-0 flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-surface p-5.5">
 		<figcaption class="flex flex-col gap-3">
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<strong class="text-[18px] font-semibold">Throughput and latency</strong>
+				<strong class="text-[18px] font-semibold">Throughput</strong>
 				<div class="flex rounded-full border border-line p-1" role="group" aria-label="Transport">
 					{#each transports as t (t.id)}
 						<button
@@ -232,7 +197,7 @@
 			{/if}
 		</figcaption>
 
-		<div class="grid gap-8 md:grid-cols-2">
+		<div class="grid gap-8">
 			<div class="flex min-w-0 flex-col gap-3">
 				<h3 class="m-0 text-[15px] font-semibold text-fg">
 					Max requests per second, higher is better
@@ -290,69 +255,11 @@
 					</div>
 				</details>
 			</div>
-
-			<div class="flex min-w-0 flex-col gap-3">
-				<h3 class="m-0 text-[15px] font-semibold text-fg">Latency, lower is better</h3>
-				<p class="m-0 text-[13px] text-muted">
-					Bar is p50. Open loop at {int(rate ?? 0)} req/s, the same rate for every contender.
-				</p>
-				<BarChart rows={latency} summary={latencySummary} />
-				{#if latencyNote}
-					<p class="m-0 text-[13px] text-muted">{latencyNote}</p>
-				{/if}
-				<details class="text-[14px] text-muted" bind:open={latencyOpen}>
-					<summary
-						class="min-h-11 cursor-pointer py-2 text-accent-strong underline-offset-4 hover:underline"
-					>
-						{latencyOpen ? 'Hide table' : 'Show table'}
-					</summary>
-					<div class="mt-2 overflow-x-auto">
-						<table class="w-full min-w-[320px] border-collapse tabular-nums">
-							<thead>
-								<tr>
-									<th
-										class="border-b border-line px-2 py-2 text-left text-[13px] font-medium text-muted"
-									>
-										Framework, {transportLabel}
-									</th>
-									<th
-										class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-									>
-										p50
-									</th>
-									<th
-										class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-									>
-										p90
-									</th>
-									<th
-										class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-									>
-										p99
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{#each byP50 as { row, cell } (row.id)}
-									<tr class={row.own ? 'font-bold text-fg' : 'text-body'}>
-										<th scope="row" class="border-b border-line px-2 py-2 text-left font-medium">
-											{row.label}
-										</th>
-										<td class="border-b border-line px-2 py-2 text-right">
-											{ms(cell.p50Ms)}{cell.p50Flagged ? ' · flagged' : ''}
-										</td>
-										<td class="border-b border-line px-2 py-2 text-right">{ms(cell.p90Ms)}</td>
-										<td class="border-b border-line px-2 py-2 text-right">
-											{ms(cell.p99Ms)}{cell.p99Flagged ? ' · flagged' : ''}
-										</td>
-									</tr>
-								{/each}
-							</tbody>
-						</table>
-					</div>
-				</details>
-			</div>
 		</div>
+		<p class="m-0 text-[13px] text-muted">
+			Latency is left out of this run: the load generator could not keep its send schedule on the
+			test machine. It will follow.
+		</p>
 	</figure>
 
 	<div class="grid gap-5 md:grid-cols-2">
@@ -494,7 +401,7 @@
 				</p>
 				<p class="m-0">
 					Every framework gets the same Go server, the same {kb(data.payload.responseBytes)} KB JSON response
-					(6.7 KB as protobuf) and gzip. The page is served from the same origin.
+					({kb(data.payload.protoBytes)} KB as protobuf) and gzip. The page is served from the same origin.
 				</p>
 				<p class="m-0">
 					Chrome sets the limits: up to {data.conns.http1} connections per host on HTTP/1.1, one multiplexed
@@ -552,13 +459,13 @@
 					<li>Req/s also counts the Go client's own decode.</li>
 				</ul>
 				<p class="m-0">
-					Server CPU per request narrows the gap: webrpc (json) 146 µs, Twirp (proto) 123 µs, webrpc
-					(sonic) 127 µs.
+					Server CPU per request narrows the gap: webrpc (json) {cpuUs('webrpc-jsonv1')} µs, Twirp (proto)
+					{cpuUs('twirp-proto')} µs, webrpc (sonic) {cpuUs('webrpc-sonic')} µs.
 				</p>
 				<p class="m-0">
 					In the browser it flips. JSON.parse decodes a response in {webJson
 						? us(webJson.decodeUs)
-						: ''} µs. protobuf-es takes {webProto ? us(webProto.decodeUs) : ''} µs. webrpc (json) does
+						: ''} µs. protobuf-ts takes {webProto ? us(webProto.decodeUs) : ''} µs. webrpc (json) does
 					{int(browserRps('webrpc-jsonv1', 'http1'))} calls/s against {int(
 						browserRps('twirp-proto', 'http1')
 					)} for Twirp (proto), with a {kb(sizeOf('webrpc-jsonv1'))} KB client instead of {kb(
