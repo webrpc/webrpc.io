@@ -19,6 +19,9 @@
 		...cells.flatMap((c) => (c.status === 'ok' && c.peak ? [c.peak.rps.median] : []))
 	);
 
+	const pairLabel = (client: string, server: string, rps: number) =>
+		`${names[client]} client → ${names[server]} server: ${int(rps)} req/s`;
+
 	const cellAt = (client: string, server: string) =>
 		cells.find((c) => c.client === client && c.server === server);
 
@@ -50,15 +53,23 @@
 	<div class="min-w-0 overflow-x-auto rounded-2xl border border-line bg-surface p-5.5">
 		<table class="w-full min-w-[520px] border-separate border-spacing-1 tabular-nums">
 			<caption class="mb-3 text-left text-[13px] text-muted">
-				Requests per second (req/s), higher is better. Rows: client. Columns: server.
+				Requests per second (req/s) for each client calling each server. Higher is better.
 			</caption>
 			<thead>
 				<tr>
-					<th scope="col" class="px-2 py-2 text-left text-[13px] font-medium text-muted">
-						Client \ Server
+					<td></td>
+					<th
+						scope="colgroup"
+						colspan={matrix.servers.length}
+						class="border-b border-line px-2 pb-2 text-center text-[13px] font-medium text-muted"
+					>
+						Server
 					</th>
+				</tr>
+				<tr>
+					<th scope="col" class="px-2 py-2 text-left text-[13px] font-medium text-muted">Client</th>
 					{#each matrix.servers as server (server)}
-						<th scope="col" class="px-2 py-2 text-right text-[13px] font-medium text-muted">
+						<th scope="col" class="px-2 py-2 text-right font-medium text-fg">
 							{names[server]}
 						</th>
 					{/each}
@@ -74,8 +85,10 @@
 								<td
 									class="rounded-md px-3 py-3 text-right text-[15px] font-medium text-fg"
 									style={shade(c.peak.rps.median)}
+									title={pairLabel(client, server, c.peak.rps.median)}
 								>
-									{int(c.peak.rps.median)}
+									<span aria-hidden="true">{int(c.peak.rps.median)}</span>
+									<span class="sr-only">{pairLabel(client, server, c.peak.rps.median)}</span>
 								</td>
 							{:else}
 								<td
