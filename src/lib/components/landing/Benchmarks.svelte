@@ -99,7 +99,7 @@
 
 	const browserCalls = data.rates.browser?.concurrency ?? 6;
 	const throughputTitle = $derived(
-		source === 'browser' ? 'Browser → server throughput' : 'Go client → server throughput'
+		source === 'browser' ? 'Browser → Go server throughput' : 'Go client → Go server throughput'
 	);
 	const throughputCaption = $derived(
 		source === 'browser'
