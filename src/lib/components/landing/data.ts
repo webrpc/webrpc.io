@@ -54,7 +54,7 @@ export const compare = [
 		hand: 'Direct'
 	},
 	{
-		what: 'Web client deps',
+		what: 'Web client dependencies',
 		webrpc: 'None, one generated file',
 		grpc: 'grpc-web and Protobuf runtimes',
 		twirp: 'Protobuf runtime',
