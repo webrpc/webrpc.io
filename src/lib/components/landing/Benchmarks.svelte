@@ -162,15 +162,12 @@
 			{/if}
 		</h2>
 		<p class="m-0 text-body">
-			This is a web-first benchmark: headless Chromium calls a Go server on one machine. It keeps {browserCalls}
-			calls in flight, like a real page. So req/s is what one browser tab can push, not the server's limit.
-			Every framework runs as a Go server. We also call each one from a Go client, shown beside the browser
-			numbers.
+			Headless Chromium calls each framework's Go server, {browserCalls} calls at a time, like a real
+			page. So req/s is what one browser tab can push, not the server's limit.
 		</p>
 		<p class="m-0 text-body">
-			The API is one call, GetTimeline, shaped like a social feed. It returns 20 posts with author,
-			text, counts, tags, links and timestamps: 13.9 KB as JSON. Every framework serves the same
-			generated data from its own Go server.
+			Every call is GetTimeline: a social feed of 20 posts, 13.9 KB of JSON, the same for every
+			framework.
 		</p>
 		<p class="m-0 text-[14px] text-muted" title={data.run.id}>
 			{#if data.run.preliminary && !preliminary}Preliminary ·
