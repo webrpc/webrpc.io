@@ -109,15 +109,9 @@
 		timeZone: 'UTC'
 	});
 	const article = /^[aeiou]/i.test(data.machine.cpu) ? 'an' : 'a';
-	const cores = data.machine.cores;
 	const capacity = [...data.results]
-		.map((row) => ({
-			row,
-			perCore: 1e6 / row.http1.serverCpuUs,
-			total: Math.round((cores * 1e6) / row.http1.serverCpuUs / 100) * 100
-		}))
+		.map((row) => ({ row, perCore: 1e6 / row.http1.serverCpuUs }))
 		.sort((a, b) => b.perCore - a.perCore);
-	const webrpcCapacity = capacity.find((c) => c.row.id === 'webrpc-jsonv1');
 
 	const throughputSubtitle = $derived(
 		source === 'browser'
@@ -158,7 +152,7 @@
 		<h2
 			class="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(30px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
 		>
-			Benchmarks in the browser
+			Browser benchmark
 			{#if preliminary}
 				<span
 					class="rounded-full border border-dashed border-muted px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap text-fg"
@@ -170,6 +164,8 @@
 		<p class="m-0 text-body">
 			This is a web-first benchmark: headless Chromium calls a Go server on one machine. It keeps {browserCalls}
 			calls in flight, like a real page. So req/s is what one browser tab can push, not the server's limit.
+			Every framework runs as a Go server. We also call each one from a Go client, shown beside the browser
+			numbers.
 		</p>
 		<p class="m-0 text-body">One timeline API, one Go server per framework, the same payload.</p>
 		<p class="m-0 text-[14px] text-muted" title={data.run.id}>
@@ -285,12 +281,7 @@
 		</div>
 		<div class="flex min-w-0 flex-col gap-3 border-t border-line pt-5">
 			<h3 class="m-0 text-[15px] font-semibold text-fg">Server capacity</h3>
-			<p class="m-0 text-[13px] text-muted">
-				Server CPU per call, measured during the run.
-				{#if webrpcCapacity}A {cores}-core server at this cost handles roughly {int(
-						webrpcCapacity.total
-					)} req/s with {webrpcCapacity.row.label}.{/if}
-			</p>
+			<p class="m-0 text-[13px] text-muted">Server CPU per call, measured during the run.</p>
 			<div class="overflow-x-auto">
 				<table class="w-full min-w-[320px] border-collapse text-[14px] tabular-nums">
 					<thead>
@@ -310,11 +301,6 @@
 							>
 								req/s per core
 							</th>
-							<th
-								class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-							>
-								req/s on {cores} cores
-							</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -327,7 +313,6 @@
 									{int(c.row.http1.serverCpuUs)}
 								</td>
 								<td class="border-b border-line px-2 py-2 text-right">{int(c.perCore)}</td>
-								<td class="border-b border-line px-2 py-2 text-right">{int(c.total)}</td>
 							</tr>
 						{/each}
 					</tbody>
