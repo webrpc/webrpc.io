@@ -14,7 +14,7 @@
 		{ href: resolve('/#agents'), label: 'Agents', phoneHidden: true },
 		{ href: resolve('/#generators'), label: 'Generators', phoneHidden: true },
 		{ href: resolve('/#compare'), label: 'Compare', phoneHidden: true },
-		{ href: resolve('/#benchmarks'), label: 'Benchmarks', phoneHidden: true },
+		{ href: resolve('/#benchmarks'), label: 'Benchmarks in the browser', phoneHidden: true },
 		...(BLOG_ENABLED ? [{ href: resolve('/blog'), label: 'Blog', route: '/blog' }] : [])
 	];
 
