@@ -51,11 +51,11 @@
 				<tr aria-hidden="true">
 					<td></td>
 					<td
-						class="px-2 pt-1 text-right text-[13px] font-medium tracking-wide text-muted uppercase"
+						colspan={matrix.servers.length}
+						class="px-2 pt-1 text-left text-[13px] font-medium tracking-wide text-muted uppercase sm:text-center"
 					>
 						Server
 					</td>
-					<td colspan={matrix.servers.length - 1}></td>
 				</tr>
 				<tr>
 					<th
