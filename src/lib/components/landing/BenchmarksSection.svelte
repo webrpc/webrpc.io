@@ -10,9 +10,9 @@
 		>
 			Benchmarks
 		</h2>
-		<p class="m-0 text-body">
-			Every test makes the same API call, GetTimeline. It returns a social feed of 20 posts: 13.9 KB
-			of JSON.
+		<p class="m-0 text-pretty text-body">
+			Every test makes the same API call, GetTimeline. It returns a social feed of 20
+			posts: 13.9&nbsp;KB&nbsp;of&nbsp;JSON.
 		</p>
 	</div>
 	<LanguageMatrix />
