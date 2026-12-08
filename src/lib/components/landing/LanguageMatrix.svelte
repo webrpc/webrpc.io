@@ -48,19 +48,21 @@
 				Requests per second. Higher is better.
 			</caption>
 			<thead>
+				<tr aria-hidden="true">
+					<td></td>
+					<td
+						class="px-2 pt-1 text-right text-[13px] font-medium tracking-wide text-muted uppercase"
+					>
+						Server
+					</td>
+					<td colspan={matrix.servers.length - 1}></td>
+				</tr>
 				<tr>
 					<th
 						scope="col"
-						class="px-2 py-2 text-left text-[13px] font-medium whitespace-nowrap text-muted"
+						class="px-2 py-2 text-left align-bottom text-[13px] font-medium tracking-wide text-muted uppercase"
 					>
-						<div
-							aria-hidden="true"
-							class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-						>
-							<span class="self-end sm:order-2 sm:self-auto">Server →</span>
-							<span class="self-start sm:order-1 sm:self-auto">Client ↓</span>
-						</div>
-						<span class="sr-only">Client rows, server columns</span>
+						Client
 					</th>
 					{#each matrix.servers as server (server)}
 						<th scope="col" class="px-2 py-2 text-right font-medium text-fg">
