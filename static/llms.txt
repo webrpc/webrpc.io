@@ -66,6 +66,9 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 - [Rust](https://webrpc.io/docs/generators/rust): Generate Rust types, a server trait served by any tower-compatible framework and an async client with the rust target.
 - [OpenAPI](https://webrpc.io/docs/generators/openapi): Export your webrpc schema as an OpenAPI 3.0.0 spec, then use any OpenAPI generator for clients and servers.
 
+## Docs: Guides
+- [Auth and ACL](https://webrpc.io/docs/guides/auth-and-acl): Add authentication and per-method access control to a webrpc server with plain HTTP middleware and one ACL table.
+
 ## Docs: Write your own
 - [Template basics](https://webrpc.io/docs/write-your-own/template-basics): Write a webrpc generator as Go templates. Start with a main template, read the schema, and print code.
 - [Template functions](https://webrpc.io/docs/write-your-own/template-functions): Functions your templates can call. Go text/template and sprig v3 come built in, and webrpc-gen adds helpers for schema types.

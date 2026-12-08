@@ -37,6 +37,8 @@ service Example
 
 `@auth` lists the auth methods that a method accepts. The OpenAPI target matches these names to the security schemes you pass to it.
 
+For sessions and per-method access control, see [Auth and ACL](/docs/guides/auth-and-acl).
+
 ## Custom annotations
 
 Any other name is yours to use. The Go server exposes the annotations of the running method.
