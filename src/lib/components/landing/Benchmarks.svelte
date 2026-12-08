@@ -149,7 +149,7 @@
 		<h3
 			class="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(26px,3.4vw,34px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
 		>
-			In the browser, vs other frameworks
+			Browser throughput vs other frameworks
 			{#if preliminary}
 				<span
 					class="rounded-full border border-dashed border-muted px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap text-fg"
