@@ -9,7 +9,9 @@ targets:
     on: [vite.config.ts, package.json, pnpm-lock.yaml, wrangler.jsonc, src/app.html]
     run: pnpm dev
     health: http://localhost:7735
-    link: http://localhost:7735
+    link:
+      url: http://localhost:7735
+      autoopen: true
 
   check:
     desc: svelte-check
