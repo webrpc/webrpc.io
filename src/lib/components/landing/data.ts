@@ -54,6 +54,14 @@ export const compare = [
 		hand: 'Direct'
 	},
 	{
+		what: 'Web client deps',
+		webrpc: 'None, one generated file',
+		grpc: 'grpc-web and Protobuf runtimes',
+		twirp: 'Protobuf runtime',
+		openapi: 'Varies by generator',
+		hand: 'None'
+	},
+	{
 		what: 'Streaming',
 		webrpc: 'Server to client, over plain HTTP',
 		grpc: 'Bidirectional, over HTTP/2',

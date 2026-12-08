@@ -7,6 +7,8 @@ description: Generate JavaScript (ES6) code for a client or a server with the ja
 
 The `javascript` target generates JavaScript for ES6. It makes both a client and a server.
 
+Like the TypeScript client, the generated client has no imports and needs no packages. It uses the browser's own `fetch`.
+
 ## Generate
 
 Generate a client for a web app:

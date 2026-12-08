@@ -7,6 +7,8 @@ description: Generate a typed TypeScript client for your web app, or a server, w
 
 The `typescript` target generates TypeScript for ES2022 or newer. It makes a client for web apps and a server for Node.js.
 
+The generated file has no imports and needs no packages. The client uses the platform's `fetch`, so it runs as it is in browsers, Node.js, Deno, Bun and workers.
+
 ## Generate a client
 
 Use `-client` to generate the client for your web app:

@@ -42,6 +42,7 @@ Running `webrpc-gen` on this file gives you typed `User` and `Example` code in y
 
 - **No client code to write.** The client comes from the schema.
 - **Plain HTTP and JSON.** A webrpc server is an HTTP server. Browsers, proxies and `curl` all work.
+- **Zero dependencies in the browser.** The TypeScript or JavaScript client is one generated file that calls the browser's own `fetch`. There is no runtime library, no Protobuf and no proxy. Drop it into your web app and call it.
 - **One binary.** `webrpc-gen` is the only tool you install.
 
 > [!NOTE]
