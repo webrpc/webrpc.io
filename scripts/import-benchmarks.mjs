@@ -1,15 +1,21 @@
-// Reads one benchmarks run dir and writes the slim src/lib/data/benchmarks.json the site renders.
+// Reads one benchmarks run dir and writes the slim src/lib/data/benchmarks.json and matrix.json the site renders.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isFlagged, nsToUs } from './benchmarks-lib.mjs';
+import { isFlagged, nsToUs, slimMatrix } from './benchmarks-lib.mjs';
 
-const runDir = process.argv[2];
-if (!runDir) {
-	console.error('usage: node scripts/import-benchmarks.mjs <run-dir>');
+const args = process.argv.slice(2);
+const matrixFlag = args.indexOf('--matrix');
+const matrixDir = matrixFlag === -1 ? null : args[matrixFlag + 1];
+if (matrixFlag !== -1) args.splice(matrixFlag, 2);
+const runDir = args[0];
+if (!runDir || (matrixFlag !== -1 && !matrixDir)) {
+	console.error('usage: node scripts/import-benchmarks.mjs <run-dir> [--matrix <matrix-run-dir>]');
 	process.exit(1);
 }
-const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/benchmarks.json');
+const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data');
+const out = join(dataDir, 'benchmarks.json');
+const matrixOut = join(dataDir, 'matrix.json');
 
 const need = (name) => {
 	const path = join(runDir, name);
@@ -17,6 +23,8 @@ const need = (name) => {
 	return path;
 };
 const readJson = (name) => JSON.parse(readFileSync(need(name), 'utf8'));
+// matrix.json comes from its own run dir (--matrix), else from the run dir itself.
+const matrixPath = join(matrixDir ?? runDir, 'matrix.json');
 
 const summary = readJson('summary.json');
 const meta = readJson('meta.json');
@@ -242,8 +250,16 @@ const data = {
 	size: sizeRows
 };
 
-mkdirSync(dirname(out), { recursive: true });
+mkdirSync(dataDir, { recursive: true });
 writeFileSync(out, JSON.stringify(data, null, 1) + '\n');
 console.log(
 	`wrote ${out}: ${results.length} contenders, ${browserCodecRows.length}+${goCodecRows.length} codec rows, ${sizeRows.length} size rows`
 );
+
+if (existsSync(matrixPath)) {
+	const matrix = slimMatrix(JSON.parse(readFileSync(matrixPath, 'utf8')));
+	writeFileSync(matrixOut, JSON.stringify(matrix, null, 1) + '\n');
+	console.log(`wrote ${matrixOut}: ${matrix.cells.length} cells`);
+} else {
+	console.log(`no matrix.json in ${runDir}: ${matrixOut} left as is`);
+}
