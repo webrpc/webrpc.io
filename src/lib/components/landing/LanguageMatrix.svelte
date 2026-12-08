@@ -53,9 +53,9 @@
 						scope="col"
 						class="px-2 py-2 text-left text-[13px] font-medium whitespace-nowrap text-muted"
 					>
-						<div aria-hidden="true" class="flex min-h-10 flex-col justify-between gap-1">
-							<span class="self-end">Server →</span>
-							<span class="self-start">Client ↓</span>
+						<div aria-hidden="true" class="flex items-baseline justify-between gap-6">
+							<span>Client ↓</span>
+							<span>Server →</span>
 						</div>
 						<span class="sr-only">Client rows, server columns</span>
 					</th>
