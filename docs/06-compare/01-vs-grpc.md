@@ -7,20 +7,21 @@ webrpc follows the gRPC workflow. You write a schema, then generate servers and 
 
 The wire format differs. webrpc sends JSON over HTTP. gRPC sends Protobuf over HTTP/2.
 
-|                | webrpc                             | gRPC                              |
-| -------------- | ---------------------------------- | --------------------------------- |
-| Schema         | RIDL or JSON                       | Protobuf                          |
-| On the wire    | JSON over HTTP                     | Protobuf over HTTP/2              |
-| Browser calls  | Direct, with `fetch`               | Needs grpc-web or a gateway       |
-| Streaming      | Server to client, over plain HTTP  | Bidirectional, over HTTP/2        |
-| Typed errors   | Declared per schema and per method | Status codes plus details         |
-| REST routes    | Opt in per method                  | Via gateway annotations           |
-| Custom codegen | Go templates, local or Git         | protoc plugin binaries            |
-| Toolchain      | One binary                         | protoc plus a plugin per language |
+|                         | webrpc                             | gRPC                              |
+| ----------------------- | ---------------------------------- | --------------------------------- |
+| Schema                  | RIDL or JSON                       | Protobuf                          |
+| On the wire             | JSON over HTTP                     | Protobuf over HTTP/2              |
+| Browser calls           | Direct, with `fetch`               | Needs grpc-web or a gateway       |
+| Web client dependencies | None, one generated file           | grpc-web and Protobuf runtimes    |
+| Streaming               | Server to client, over plain HTTP  | Bidirectional, over HTTP/2        |
+| Typed errors            | Declared per schema and per method | Status codes plus details         |
+| REST routes             | Opt in per method                  | Via gateway annotations           |
+| Custom codegen          | Go templates, local or Git         | protoc plugin binaries            |
+| Toolchain               | One binary                         | protoc plus a plugin per language |
 
 ## Pick webrpc for the web
 
-A browser calls a webrpc server with `fetch`. You do not need a grpc-web proxy or a gateway.
+A browser calls a webrpc server with `fetch`. You do not need a grpc-web proxy or a gateway. The generated web client has **zero dependencies in the browser**. It is one file, with no grpc-web or Protobuf runtime in your bundle.
 
 ## Pick gRPC for service to service
 

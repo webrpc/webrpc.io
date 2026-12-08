@@ -13,8 +13,10 @@
 			webrpc is web native. Everything you like about gRPC, minus the binary protocol: schema first,
 			generated servers and clients, streaming, typed errors. webrpc keeps that workflow and speaks
 			plain JSON over HTTP, so a browser calls it with <code class="inline-code">fetch</code>, with
-			no grpc-web proxy and no gateway in between. Reach for gRPC when every hop is service to
-			service and you need bidirectional streams or binary throughput.
+			no grpc-web proxy and no gateway in between.
+			<strong class="font-semibold text-fg">Zero dependencies in the browser:</strong> the generated web
+			client is one file, so drop it into your app and call it. Reach for gRPC when every hop is service
+			to service and you need bidirectional streams or binary throughput.
 		</p>
 	</div>
 	<ul class="m-0 flex list-none flex-col gap-4 p-0 sm:hidden">
@@ -78,7 +80,7 @@
 					<tr>
 						<th
 							scope="row"
-							class="border-b border-line px-4 py-4 text-left align-top font-medium whitespace-nowrap text-fg"
+							class="border-b border-line px-4 py-4 text-left align-top font-medium text-fg"
 						>
 							{row.what}
 						</th>
@@ -117,7 +119,8 @@
 			<h3 class="mt-0 mb-2 text-[20px] font-semibold">Web native, where gRPC needs a gateway</h3>
 			<p class="m-0 text-body">
 				Browsers cannot speak gRPC directly, so you add grpc-web or a JSON transcoding gateway and
-				operate one more hop. A webrpc server already speaks what the browser speaks.
+				operate one more hop. A webrpc server already speaks what the browser speaks, and its client
+				adds nothing to your bundle but the generated file.
 			</p>
 		</div>
 	</div>

@@ -6,6 +6,7 @@
 
 - You ship an API to browsers, mobile apps or other services, in more than one language, and don't want to write or sync clients, handlers and docs by hand.
 - You want plain JSON over HTTP that works with your existing HTTP router, proxies, browsers and `curl`, not a binary protocol.
+- You want zero dependencies in the browser: the generated TypeScript or JavaScript client is one file that uses the browser's own `fetch`.
 - You want the schema to be the single source of truth: change the schema, regenerate, then fix the code the compiler flags.
 - You use coding agents: the agent edits the schema and `webrpc-gen` writes the rest, so the output is reproducible and reviewable.
 

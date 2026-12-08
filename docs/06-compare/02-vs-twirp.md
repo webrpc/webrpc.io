@@ -7,20 +7,22 @@ webrpc is inspired by gRPC and Twirp. It has the same architecture and a similar
 
 The main differences are the schema, the streaming support, and the toolchain.
 
-|                | webrpc                             | Twirp                        |
-| -------------- | ---------------------------------- | ---------------------------- |
-| Schema         | RIDL or JSON                       | Protobuf                     |
-| On the wire    | JSON over HTTP                     | Protobuf or JSON over HTTP   |
-| Browser calls  | Direct, with `fetch`               | Direct, with JSON            |
-| Streaming      | Server to client, over plain HTTP  | No                           |
-| Typed errors   | Declared per schema and per method | Fixed code set plus metadata |
-| REST routes    | Opt in per method                  | No                           |
-| Custom codegen | Go templates, local or Git         | protoc plugin binaries       |
-| Toolchain      | One binary                         | protoc plus plugins          |
+|                         | webrpc                             | Twirp                        |
+| ----------------------- | ---------------------------------- | ---------------------------- |
+| Schema                  | RIDL or JSON                       | Protobuf                     |
+| On the wire             | JSON over HTTP                     | Protobuf or JSON over HTTP   |
+| Browser calls           | Direct, with `fetch`               | Direct, with JSON            |
+| Web client dependencies | None, one generated file           | Protobuf runtime             |
+| Streaming               | Server to client, over plain HTTP  | No                           |
+| Typed errors            | Declared per schema and per method | Fixed code set plus metadata |
+| REST routes             | Opt in per method                  | No                           |
+| Custom codegen          | Go templates, local or Git         | protoc plugin binaries       |
+| Toolchain               | One binary                         | protoc plus plugins          |
 
 ## Pick webrpc for
 
 - A RIDL schema, or JSON, instead of Protobuf
+- **Zero dependencies in the browser**: the web client is one generated file, with no Protobuf runtime in your bundle
 - Server to client streaming over plain HTTP
 - Errors that you declare in your own schema
 - Templates you can write and load from a folder or Git repo
