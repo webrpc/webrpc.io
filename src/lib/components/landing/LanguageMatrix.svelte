@@ -52,7 +52,7 @@
 					<td></td>
 					<td
 						colspan={matrix.servers.length}
-						class="px-2 pt-1 text-left text-[13px] font-medium tracking-wide text-muted uppercase sm:text-center"
+						class="px-2 pt-1 text-center text-[13px] font-medium tracking-wide text-muted uppercase"
 					>
 						Server
 					</td>
