@@ -42,8 +42,8 @@
 		</p>
 	</div>
 
-	<div class="min-w-0 overflow-x-auto rounded-2xl border border-line bg-surface p-5.5">
-		<table class="w-full min-w-[520px] border-separate border-spacing-1 tabular-nums">
+	<div class="min-w-0 overflow-x-auto rounded-2xl border border-line bg-surface p-3 sm:p-5.5">
+		<table class="w-full min-w-0 border-separate border-spacing-1 tabular-nums sm:min-w-[520px]">
 			<caption class="mb-3 text-left text-[13px] text-muted">
 				Requests per second. Higher is better.
 			</caption>
@@ -60,12 +60,15 @@
 				<tr>
 					<th
 						scope="col"
-						class="px-2 py-2 text-left align-bottom text-[13px] font-medium tracking-wide text-muted uppercase"
+						class="border-r border-b border-line px-1.5 py-2 text-left align-bottom text-[13px] font-medium tracking-wide text-muted uppercase sm:px-2"
 					>
 						Client
 					</th>
 					{#each matrix.servers as server (server)}
-						<th scope="col" class="px-2 py-2 text-right font-medium text-fg">
+						<th
+							scope="col"
+							class="border-b border-line px-1.5 py-2 text-right text-[13px] font-medium text-fg sm:px-2 sm:text-[15px]"
+						>
 							{names[server]}
 						</th>
 					{/each}
@@ -74,12 +77,17 @@
 			<tbody>
 				{#each clients as client (client)}
 					<tr>
-						<th scope="row" class="px-2 py-2 text-left font-medium text-fg">{names[client]}</th>
+						<th
+							scope="row"
+							class="border-r border-line px-1.5 py-2 text-left text-[13px] font-medium text-fg sm:px-2 sm:text-[15px]"
+						>
+							{names[client]}
+						</th>
 						{#each matrix.servers as server (server)}
 							{@const c = cellAt(client, server)}
 							{#if c?.status === 'ok' && c.peak}
 								<td
-									class="rounded-md px-3 py-3 text-right text-[15px] font-medium text-fg"
+									class="rounded-md px-1.5 py-2.5 text-right text-[13px] font-medium text-fg sm:px-3 sm:py-3 sm:text-[15px]"
 									style={shade(c.peak.rps.median)}
 									title={pairLabel(client, server, c.peak.rps.median)}
 								>
@@ -88,7 +96,7 @@
 								</td>
 							{:else}
 								<td
-									class="rounded-md border border-dashed border-muted px-3 py-3 text-right text-muted"
+									class="rounded-md border border-dashed border-muted px-1.5 py-2.5 text-right text-[13px] text-muted sm:px-3 sm:py-3 sm:text-[15px]"
 									title={c?.reason ?? 'not measured'}
 								>
 									–<span class="sr-only"> not measured{c?.reason ? `: ${c.reason}` : ''}</span>

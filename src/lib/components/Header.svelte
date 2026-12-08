@@ -7,14 +7,21 @@
 	let { stars }: { stars: number } = $props();
 	const starCount = $derived(stars.toLocaleString('en-US'));
 
+	let open = $state(false);
+	let toggle: HTMLButtonElement | undefined = $state();
+
+	const close = () => {
+		open = false;
+	};
+
 	// `route` is the path the link owns; hash-only links have none and are never "current".
-	// Landing sections hide on phones; the docs header keeps only Docs and GitHub.
+	// On phones every link lives in the menu, so no item is hidden.
 	const links = [
 		{ href: resolve('/docs'), label: 'Docs', route: '/docs' },
-		{ href: resolve('/#agents'), label: 'Agents', phoneHidden: true },
-		{ href: resolve('/#generators'), label: 'Generators', phoneHidden: true },
-		{ href: resolve('/#compare'), label: 'Compare', phoneHidden: true },
-		{ href: resolve('/#benchmarks'), label: 'Benchmarks', phoneHidden: true },
+		{ href: resolve('/#agents'), label: 'Agents' },
+		{ href: resolve('/#generators'), label: 'Generators' },
+		{ href: resolve('/#compare'), label: 'Compare' },
+		{ href: resolve('/#benchmarks'), label: 'Benchmarks' },
 		...(BLOG_ENABLED ? [{ href: resolve('/blog'), label: 'Blog', route: '/blog' }] : [])
 	];
 
@@ -23,7 +30,16 @@
 		(page.url.pathname === route || page.url.pathname.startsWith(`${route}/`));
 </script>
 
-<header class="on-dark bg-ink text-mist">
+<svelte:window
+	onkeydown={(e: KeyboardEvent) => {
+		if (open && e.key === 'Escape') {
+			close();
+			toggle?.focus();
+		}
+	}}
+/>
+
+<header class="on-dark relative bg-ink text-mist">
 	<div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-6">
 		<a
 			href={resolve('/')}
@@ -32,14 +48,42 @@
 		>
 			<img src={wordmark} alt="webrpc" height="26" class="h-[26px] w-auto" />
 		</a>
-		<nav aria-label="Main" class="ml-auto flex flex-wrap items-center gap-x-7 gap-y-1 text-base">
+		<button
+			bind:this={toggle}
+			type="button"
+			aria-label="Menu"
+			aria-expanded={open}
+			aria-controls="site-menu"
+			onclick={() => (open = !open)}
+			class="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] border border-ghost-line text-mist transition-[border-color] duration-[120ms] ease-out hover:border-accent focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none sm:hidden"
+		>
+			<svg
+				viewBox="0 0 24 24"
+				width="22"
+				height="22"
+				aria-hidden="true"
+				class="fill-none stroke-current stroke-2"
+			>
+				{#if open}
+					<path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+				{:else}
+					<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+				{/if}
+			</svg>
+		</button>
+		<nav
+			id="site-menu"
+			aria-label="Main"
+			class="flex flex-wrap items-center gap-x-7 gap-y-1 text-base max-sm:absolute max-sm:inset-x-0 max-sm:top-full max-sm:z-10 max-sm:flex-col max-sm:items-stretch max-sm:gap-0 max-sm:border-t max-sm:border-ghost-line max-sm:bg-ink max-sm:px-6 max-sm:pt-2 max-sm:pb-4 sm:ml-auto {open
+				? ''
+				: 'max-sm:hidden'}"
+		>
 			{#each links as link (link.label)}
 				<a
 					href={link.href}
+					onclick={close}
 					aria-current={isCurrent(link.route) ? 'page' : undefined}
-					class="group inline-flex min-h-11 items-center rounded-md px-2 text-mist {link.phoneHidden
-						? 'max-sm:hidden'
-						: ''}"
+					class="group inline-flex min-h-11 items-center rounded-md px-2 text-mist"
 				>
 					<span class="relative">
 						<span aria-hidden="true" class="nav-brace right-full mr-[0.1em]">
@@ -52,6 +96,7 @@
 			{/each}
 			<a
 				href="https://github.com/webrpc/webrpc"
+				onclick={close}
 				aria-label="GitHub, {starCount} stars"
 				class="group inline-flex min-h-11 items-center gap-2.5 rounded-[10px] border border-ghost-line px-4 py-2 text-mist transition-[border-color,color] duration-[120ms] ease-out hover:border-accent focus-visible:border-accent motion-reduce:transition-none"
 			>
