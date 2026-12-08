@@ -114,9 +114,6 @@
 		timeZone: 'UTC'
 	});
 	const article = /^[aeiou]/i.test(data.machine.cpu) ? 'an' : 'a';
-	const capacity = [...data.results]
-		.map((row) => ({ row, perCore: 1e6 / row.http1.serverCpuUs }))
-		.sort((a, b) => b.perCore - a.perCore);
 
 	const throughputSummary = $derived(
 		`Max requests per second, ${transportLabel}: ` +
@@ -162,6 +159,7 @@
 			{/if}
 		</h2>
 		<p class="m-0 text-body">
+			webrpc next to gRPC-Web, Connect, Twirp and grpc-gateway, measured from a real browser.
 			Headless Chromium calls each framework's Go server, {browserCalls} calls at a time, like a real
 			page. So req/s is what one browser tab can push, not the server's limit.
 		</p>
@@ -273,47 +271,6 @@
 					</div>
 				</details>
 			</div>
-		</div>
-		<div class="flex min-w-0 flex-col gap-3 border-t border-line pt-5">
-			<h3 class="m-0 text-[15px] font-semibold text-fg">Server capacity</h3>
-			<p class="m-0 text-[13px] text-muted">Server CPU per call, measured during the run.</p>
-			<div class="overflow-x-auto">
-				<table class="w-full min-w-[320px] border-collapse text-[14px] tabular-nums">
-					<thead>
-						<tr>
-							<th
-								class="border-b border-line px-2 py-2 text-left text-[13px] font-medium text-muted"
-							>
-								Framework
-							</th>
-							<th
-								class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-							>
-								CPU µs per call
-							</th>
-							<th
-								class="border-b border-line px-2 py-2 text-right text-[13px] font-medium text-muted"
-							>
-								req/s per core
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each capacity as c (c.row.id)}
-							<tr class={c.row.own ? 'font-bold text-fg' : 'text-body'}>
-								<th scope="row" class="border-b border-line px-2 py-2 text-left font-medium">
-									{c.row.label}
-								</th>
-								<td class="border-b border-line px-2 py-2 text-right">
-									{int(c.row.http1.serverCpuUs)}
-								</td>
-								<td class="border-b border-line px-2 py-2 text-right">{int(c.perCore)}</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-			<p class="m-0 text-[13px] text-muted">HTTP/1.1 run. Server CPU only, no load generator.</p>
 		</div>
 		<p class="m-0 text-[13px] text-muted">
 			Latency is left out of this run: the load generator could not keep its send schedule on the
