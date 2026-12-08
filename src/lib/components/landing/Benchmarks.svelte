@@ -167,7 +167,11 @@
 			Every framework runs as a Go server. We also call each one from a Go client, shown beside the browser
 			numbers.
 		</p>
-		<p class="m-0 text-body">One timeline API, one Go server per framework, the same payload.</p>
+		<p class="m-0 text-body">
+			The API is one call, GetTimeline, shaped like a social feed. It returns 20 posts with author,
+			text, counts, tags, links and timestamps: 13.9 KB as JSON. Every framework serves the same
+			generated data from its own Go server.
+		</p>
 		<p class="m-0 text-[14px] text-muted" title={data.run.id}>
 			{#if data.run.preliminary && !preliminary}Preliminary ·
 			{/if}{data.run.rounds}
