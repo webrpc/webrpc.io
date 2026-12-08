@@ -98,9 +98,13 @@
 	);
 
 	const browserCalls = data.rates.browser?.concurrency ?? 6;
-	const goClientLabel = `Go client (browser-like: ${data.conns.http1} connections, ${data.rates.go.concurrency} in flight)`;
 	const throughputTitle = $derived(
-		source === 'browser' ? 'Browser → server req/s (Chromium)' : `${goClientLabel} → server req/s`
+		source === 'browser' ? 'Browser → server throughput' : 'Go client → server throughput'
+	);
+	const throughputCaption = $derived(
+		source === 'browser'
+			? `Max req/s from Chromium ${chromeMajor}, ${browserCalls} calls in flight. Higher is better.`
+			: `Max req/s from a Go client, ${data.conns.http1} connections, ${data.rates.go.concurrency} in flight. Higher is better.`
 	);
 	const runDate = new Date(`${data.run.date}T00:00:00Z`).toLocaleDateString('en-GB', {
 		day: 'numeric',
@@ -113,11 +117,6 @@
 		.map((row) => ({ row, perCore: 1e6 / row.http1.serverCpuUs }))
 		.sort((a, b) => b.perCore - a.perCore);
 
-	const throughputSubtitle = $derived(
-		source === 'browser'
-			? 'Max req/s, closed loop, higher is better. The limit may be the browser tab, not the server.'
-			: 'Max req/s, closed loop, higher is better.'
-	);
 	const throughputSummary = $derived(
 		`Max requests per second, ${transportLabel}: ` +
 			throughput.map((r) => `${r.label} ${r.valueText}`).join('; ')
@@ -188,7 +187,7 @@
 	<figure class="m-0 flex min-w-0 flex-col gap-6 rounded-2xl border border-line bg-surface p-5.5">
 		<figcaption class="flex flex-col gap-3">
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<strong class="text-[18px] font-semibold">Throughput</strong>
+				<strong class="text-[18px] font-semibold">{throughputTitle}</strong>
 				<div class="flex rounded-full border border-line p-1" role="group" aria-label="Transport">
 					{#each transports as t (t.id)}
 						<button
@@ -207,9 +206,7 @@
 				</div>
 			</div>
 			<span class="text-[14px] text-muted">
-				{source === 'browser'
-					? `Chromium ${chromeMajor} → Go server, ${browserCalls} calls in flight.`
-					: `${goClientLabel}. Not a browser.`}
+				{throughputCaption}
 			</span>
 			{#if source === 'go' && transport === 'http1'}
 				<span class="text-[14px] text-muted">
@@ -221,10 +218,6 @@
 
 		<div class="grid gap-8">
 			<div class="flex min-w-0 flex-col gap-3">
-				<h3 class="m-0 text-[15px] font-semibold text-fg">
-					{throughputTitle}, higher is better
-				</h3>
-				<p class="m-0 text-[13px] text-muted">{throughputSubtitle}</p>
 				<BarChart rows={throughput} summary={throughputSummary} />
 				<p class="m-0 text-[13px] text-muted">
 					Median of {data.run.rounds}
