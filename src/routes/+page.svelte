@@ -13,8 +13,7 @@
 	import OpenApi from '#lib/components/landing/OpenApi.svelte';
 	import Production from '#lib/components/landing/Production.svelte';
 	import BackToTop from '#lib/components/landing/BackToTop.svelte';
-	import Benchmarks from '#lib/components/landing/Benchmarks.svelte';
-	import LanguageMatrix from '#lib/components/landing/LanguageMatrix.svelte';
+	import BenchmarksSection from '#lib/components/landing/BenchmarksSection.svelte';
 	import Rest from '#lib/components/landing/Rest.svelte';
 	import Ridl from '#lib/components/landing/Ridl.svelte';
 	import SchemaTree from '#lib/components/landing/SchemaTree.svelte';
@@ -73,8 +72,7 @@
 <Production samples={data.samples} />
 <Generators samples={data.samples} />
 <Compare />
-<LanguageMatrix />
-<Benchmarks />
+<BenchmarksSection />
 <Credits />
 <CallToAction />
 <BackToTop />

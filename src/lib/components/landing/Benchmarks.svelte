@@ -144,12 +144,12 @@
 	);
 </script>
 
-<section id="benchmarks" class="mx-auto flex max-w-[1120px] flex-col gap-7 px-6 py-14">
+<section id="benchmarks-browser" class="flex flex-col gap-7">
 	<div class="flex max-w-[760px] flex-col gap-4">
-		<h2
-			class="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(30px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
+		<h3
+			class="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(26px,3.4vw,34px)] leading-[1.1] font-semibold tracking-[-0.01em] text-fg"
 		>
-			Framework comparison
+			In the browser, vs other frameworks
 			{#if preliminary}
 				<span
 					class="rounded-full border border-dashed border-muted px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap text-fg"
@@ -157,15 +157,10 @@
 					Preliminary · n={data.run.rounds}
 				</span>
 			{/if}
-		</h2>
+		</h3>
 		<p class="m-0 text-body">
-			webrpc next to gRPC-Web, Connect, Twirp and grpc-gateway, measured from a real browser.
-			Headless Chromium calls each framework's Go server, {browserCalls} calls at a time, like a real
-			page. So req/s is what one browser tab can push, not the server's limit.
-		</p>
-		<p class="m-0 text-body">
-			Every call is GetTimeline: a social feed of 20 posts, 13.9 KB of JSON, the same for every
-			framework.
+			One Chromium tab calls each framework's Go server, {browserCalls} calls at a time. So req/s is what
+			one tab can push, not the server's limit.
 		</p>
 		<p class="m-0 text-[14px] text-muted" title={data.run.id}>
 			{#if data.run.preliminary && !preliminary}Preliminary ·
@@ -405,7 +400,7 @@
 	</div>
 
 	<div class="flex max-w-[760px] flex-col gap-1">
-		<h3 class="m-0 text-[18px] font-semibold text-fg">How to read these numbers</h3>
+		<h4 class="m-0 text-[18px] font-semibold text-fg">How to read these numbers</h4>
 		<details class="border-b border-line text-[14px] text-body">
 			<summary class="min-h-11 cursor-pointer py-2.5 font-medium text-fg">
 				What do these benchmarks measure?
