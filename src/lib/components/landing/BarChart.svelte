@@ -5,7 +5,6 @@
 		title?: string;
 		own: boolean;
 		segments: { value: number }[];
-		flagged: boolean;
 		valueText: string;
 	};
 </script>
@@ -21,8 +20,6 @@
 	const BAR_H = 14;
 	const VALUE_Y = 54;
 
-	// Per-instance id: two charts on the page must not share a pattern id.
-	const uid = $props.id();
 	const total = (row: BarRow) => row.segments.reduce((sum, s) => sum + s.value, 0);
 	const max = $derived(Math.max(1e-9, ...rows.map(total)));
 	const x = (value: number) => (value / max) * width;
@@ -42,20 +39,6 @@
 				{#if row.title}
 					<title>{row.title}</title>
 				{/if}
-				{#if row.flagged}
-					<!-- Hatch marks a flagged round; the valueText says so too, so color is not the only cue. -->
-					<defs>
-						<pattern
-							id="{uid}-{i}"
-							width="6"
-							height="6"
-							patternUnits="userSpaceOnUse"
-							patternTransform="rotate(45)"
-						>
-							<rect width="3" height="6" fill="currentColor" />
-						</pattern>
-					</defs>
-				{/if}
 				<text x="0" y={y + 14} class="fill-fg text-[14px] {row.own ? 'font-semibold' : ''}">
 					{row.label}
 				</text>
@@ -68,7 +51,7 @@
 						width={Math.max(0, x(start + segment.value) - x(start))}
 						height={BAR_H}
 						rx="3"
-						fill={row.flagged ? `url(#${uid}-${i})` : 'currentColor'}
+						fill="currentColor"
 						opacity={s ? 0.45 : 1}
 					/>
 				{/each}

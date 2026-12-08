@@ -69,11 +69,9 @@
 			label: row.label,
 			own: row.own,
 			segments: [{ value: cell.rps }],
-			flagged: cell.rpsFlagged,
-			valueText: `${int(cell.rps)} req/s${cell.rpsFlagged ? ' · flagged' : ''}`
+			valueText: `${int(cell.rps)} req/s`
 		}))
 	);
-	const throughputFlagged = $derived(throughput.some((r) => r.flagged));
 
 	const codecRows = $derived(side === 'browser' ? data.codec.browser : data.codec.go);
 	const codecSorted = $derived(
@@ -85,7 +83,6 @@
 			title: r.names.join(', '),
 			own: r.own,
 			segments: [{ value: r.encodeUs }, { value: r.decodeUs }],
-			flagged: false,
 			valueText: `encode ${us(r.encodeUs)} · decode ${us(r.decodeUs)} µs`
 		}))
 	);
@@ -96,7 +93,6 @@
 			label: r.label,
 			own: r.own,
 			segments: [{ value: r.gzipBytes / 1000 }],
-			flagged: false,
 			valueText: `${kb(r.gzipBytes)} KB gzipped · ${kb(r.minBytes)} KB minified`
 		}))
 	);
@@ -204,9 +200,11 @@
 				</h3>
 				<p class="m-0 text-[13px] text-muted">{throughputSubtitle}</p>
 				<BarChart rows={throughput} summary={throughputSummary} />
-				{#if throughputFlagged}
-					<p class="m-0 text-[13px] text-muted">Hatched: flagged round.</p>
-				{/if}
+				<p class="m-0 text-[13px] text-muted">
+					Median of {data.run.rounds}
+					{data.run.rounds === 1 ? 'round' : 'rounds'}. The Go client used as many CPU cores as the
+					server, so Go max req/s partly measures the client.
+				</p>
 				<details class="text-[14px] text-muted" bind:open={throughputOpen}>
 					<summary
 						class="min-h-11 cursor-pointer py-2 text-accent-strong underline-offset-4 hover:underline"
@@ -243,10 +241,10 @@
 											{row.label}
 										</th>
 										<td class="border-b border-line px-2 py-2 text-right">
-											{int(h.rps)} req/s{h.rpsFlagged ? ' · flagged' : ''}
+											{int(h.rps)} req/s
 										</td>
 										<td class="border-b border-line px-2 py-2 text-right">
-											{int(p.rps)} req/s{p.rpsFlagged ? ' · flagged' : ''}
+											{int(p.rps)} req/s
 										</td>
 									</tr>
 								{/each}
