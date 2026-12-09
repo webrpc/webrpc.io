@@ -1,10 +1,10 @@
 {
-	"date": "2026-12-08T18:54:38+01:00",
+	"date": "2026-12-09T03:03:10+01:00",
 	"machine": "Apple M4 Pro",
 	"webrpc_version": "v0.58.0",
-	"rounds": 1,
-	"warmup_s": 1,
-	"duration_s": 5,
+	"rounds": 5,
+	"warmup_s": 2,
+	"duration_s": 10,
 	"payload": {
 		"posts": 20,
 		"bytes": 13891
@@ -23,11 +23,11 @@
 			"status": "ok",
 			"reason": "",
 			"peak": {
-				"inflight": 16,
+				"inflight": 64,
 				"rps": {
-					"median": 22624,
-					"min": 22624,
-					"max": 22624
+					"median": 24052,
+					"min": 23244,
+					"max": 28117
 				}
 			},
 			"settings": {
@@ -41,11 +41,11 @@
 			"status": "ok",
 			"reason": "",
 			"peak": {
-				"inflight": 256,
+				"inflight": 64,
 				"rps": {
-					"median": 24907,
-					"min": 24907,
-					"max": 24907
+					"median": 27506,
+					"min": 26884,
+					"max": 31883
 				}
 			},
 			"settings": {
@@ -59,11 +59,11 @@
 			"status": "ok",
 			"reason": "",
 			"peak": {
-				"inflight": 256,
+				"inflight": 64,
 				"rps": {
-					"median": 21643,
-					"min": 21643,
-					"max": 21643
+					"median": 24641,
+					"min": 23190,
+					"max": 28545
 				}
 			},
 			"settings": {
@@ -77,47 +77,11 @@
 			"status": "ok",
 			"reason": "",
 			"peak": {
-				"inflight": 256,
-				"rps": {
-					"median": 10361,
-					"min": 10361,
-					"max": 10361
-				}
-			},
-			"settings": {
-				"transport": "http1",
-				"gzip": false
-			}
-		},
-		{
-			"client": "rust",
-			"server": "go",
-			"status": "ok",
-			"reason": "",
-			"peak": {
-				"inflight": 1024,
-				"rps": {
-					"median": 26165,
-					"min": 26165,
-					"max": 26165
-				}
-			},
-			"settings": {
-				"transport": "http1",
-				"gzip": false
-			}
-		},
-		{
-			"client": "rust",
-			"server": "rust",
-			"status": "ok",
-			"reason": "",
-			"peak": {
 				"inflight": 64,
 				"rps": {
-					"median": 31596,
-					"min": 31596,
-					"max": 31596
+					"median": 11789,
+					"min": 10556,
+					"max": 12974
 				}
 			},
 			"settings": {
@@ -127,33 +91,15 @@
 		},
 		{
 			"client": "rust",
-			"server": "node",
-			"status": "ok",
-			"reason": "",
-			"peak": {
-				"inflight": 1024,
-				"rps": {
-					"median": 27207,
-					"min": 27207,
-					"max": 27207
-				}
-			},
-			"settings": {
-				"transport": "http1",
-				"gzip": false
-			}
-		},
-		{
-			"client": "rust",
-			"server": "python",
+			"server": "go",
 			"status": "ok",
 			"reason": "",
 			"peak": {
 				"inflight": 256,
 				"rps": {
-					"median": 11396,
-					"min": 11396,
-					"max": 11396
+					"median": 28239,
+					"min": 27241,
+					"max": 32345
 				}
 			},
 			"settings": {
@@ -162,34 +108,88 @@
 			}
 		},
 		{
-			"client": "node",
-			"server": "go",
-			"status": "ok",
-			"reason": "",
-			"peak": {
-				"inflight": 1024,
-				"rps": {
-					"median": 14493,
-					"min": 14493,
-					"max": 14493
-				}
-			},
-			"settings": {
-				"transport": "http1",
-				"gzip": false
-			}
-		},
-		{
-			"client": "node",
+			"client": "rust",
 			"server": "rust",
 			"status": "ok",
 			"reason": "",
 			"peak": {
 				"inflight": 256,
 				"rps": {
-					"median": 16328,
-					"min": 16328,
-					"max": 16328
+					"median": 34212,
+					"min": 32509,
+					"max": 38811
+				}
+			},
+			"settings": {
+				"transport": "http1",
+				"gzip": false
+			}
+		},
+		{
+			"client": "rust",
+			"server": "node",
+			"status": "ok",
+			"reason": "",
+			"peak": {
+				"inflight": 1024,
+				"rps": {
+					"median": 31259,
+					"min": 27186,
+					"max": 35046
+				}
+			},
+			"settings": {
+				"transport": "http1",
+				"gzip": false
+			}
+		},
+		{
+			"client": "rust",
+			"server": "python",
+			"status": "ok",
+			"reason": "",
+			"peak": {
+				"inflight": 64,
+				"rps": {
+					"median": 12349,
+					"min": 11860,
+					"max": 13629
+				}
+			},
+			"settings": {
+				"transport": "http1",
+				"gzip": false
+			}
+		},
+		{
+			"client": "node",
+			"server": "go",
+			"status": "ok",
+			"reason": "",
+			"peak": {
+				"inflight": 64,
+				"rps": {
+					"median": 18495,
+					"min": 16151,
+					"max": 20468
+				}
+			},
+			"settings": {
+				"transport": "http1",
+				"gzip": false
+			}
+		},
+		{
+			"client": "node",
+			"server": "rust",
+			"status": "ok",
+			"reason": "",
+			"peak": {
+				"inflight": 64,
+				"rps": {
+					"median": 20086,
+					"min": 18018,
+					"max": 23390
 				}
 			},
 			"settings": {
@@ -205,9 +205,9 @@
 			"peak": {
 				"inflight": 64,
 				"rps": {
-					"median": 14110,
-					"min": 14110,
-					"max": 14110
+					"median": 17486,
+					"min": 16010,
+					"max": 18491
 				}
 			},
 			"settings": {
@@ -221,11 +221,11 @@
 			"status": "ok",
 			"reason": "",
 			"peak": {
-				"inflight": 64,
+				"inflight": 256,
 				"rps": {
-					"median": 8089,
-					"min": 8089,
-					"max": 8089
+					"median": 9084,
+					"min": 8795,
+					"max": 10827
 				}
 			},
 			"settings": {
@@ -241,9 +241,9 @@
 			"peak": {
 				"inflight": 16,
 				"rps": {
-					"median": 2316,
-					"min": 2316,
-					"max": 2316
+					"median": 2763,
+					"min": 2533,
+					"max": 3198
 				}
 			},
 			"settings": {
@@ -259,9 +259,9 @@
 			"peak": {
 				"inflight": 16,
 				"rps": {
-					"median": 2057,
-					"min": 2057,
-					"max": 2057
+					"median": 2937,
+					"min": 2665,
+					"max": 3306
 				}
 			},
 			"settings": {
@@ -277,9 +277,9 @@
 			"peak": {
 				"inflight": 16,
 				"rps": {
-					"median": 1857,
-					"min": 1857,
-					"max": 1857
+					"median": 2663,
+					"min": 2637,
+					"max": 3240
 				}
 			},
 			"settings": {
@@ -295,9 +295,9 @@
 			"peak": {
 				"inflight": 16,
 				"rps": {
-					"median": 2023,
-					"min": 2023,
-					"max": 2023
+					"median": 2446,
+					"min": 2295,
+					"max": 2801
 				}
 			},
 			"settings": {
@@ -313,9 +313,9 @@
 			"peak": {
 				"inflight": 6,
 				"rps": {
-					"median": 2949,
-					"min": 2949,
-					"max": 2949
+					"median": 2686,
+					"min": 2520,
+					"max": 3090
 				}
 			},
 			"settings": {
@@ -331,9 +331,9 @@
 			"peak": {
 				"inflight": 6,
 				"rps": {
-					"median": 2948,
-					"min": 2948,
-					"max": 2948
+					"median": 2748,
+					"min": 2606,
+					"max": 3246
 				}
 			},
 			"settings": {
@@ -349,9 +349,9 @@
 			"peak": {
 				"inflight": 6,
 				"rps": {
-					"median": 2600,
-					"min": 2600,
-					"max": 2600
+					"median": 2565,
+					"min": 2505,
+					"max": 3051
 				}
 			},
 			"settings": {
@@ -367,9 +367,9 @@
 			"peak": {
 				"inflight": 6,
 				"rps": {
-					"median": 2396,
-					"min": 2396,
-					"max": 2396
+					"median": 2353,
+					"min": 2276,
+					"max": 2746
 				}
 			},
 			"settings": {

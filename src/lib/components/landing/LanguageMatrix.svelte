@@ -5,17 +5,20 @@
 		go: 'Go',
 		rust: 'Rust',
 		node: 'Node.js',
-		python: 'Python'
+		python: 'Python',
+		browser: 'TypeScript (Chromium)'
 	};
 
-	// The browser row lives in Benchmarks.svelte; this grid is webrpc-to-webrpc only.
-	const clients = matrix.clients.filter((c) => c !== 'browser');
-	const cells = matrix.cells.filter((c) => c.client !== 'browser');
+	const clients = matrix.clients;
+	const cells = matrix.cells;
 
 	const int = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+	// Browser cells stay out of the scale so they do not dim the server-to-server shading.
 	const maxRps = Math.max(
 		1,
-		...cells.flatMap((c) => (c.status === 'ok' && c.peak ? [c.peak.rps.median] : []))
+		...cells.flatMap((c) =>
+			c.client !== 'browser' && c.status === 'ok' && c.peak ? [c.peak.rps.median] : []
+		)
 	);
 
 	const pairLabel = (client: string, server: string, rps: number) =>
@@ -107,5 +110,9 @@
 				{/each}
 			</tbody>
 		</table>
+		<p class="mt-3 mb-0 text-[13px] text-muted">
+			TypeScript (Chromium): the webrpc-gen TypeScript client in one Chromium tab, 6 calls in
+			flight. It is browser-bound.
+		</p>
 	</div>
 </section>
