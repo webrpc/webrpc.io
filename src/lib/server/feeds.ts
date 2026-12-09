@@ -44,8 +44,15 @@ export function sitemapPaths(routes: {
 	];
 }
 
-export function buildSitemap(paths: string[]): string {
-	const urls = paths.map((path) => `  <url><loc>${escapeXml(SITE_URL + path)}</loc></url>`);
+export function buildSitemap(
+	paths: string[],
+	lastmod: (path: string) => string | undefined = () => undefined
+): string {
+	const urls = paths.map((path) => {
+		const date = lastmod(path);
+		const tag = date ? `<lastmod>${escapeXml(date)}</lastmod>` : '';
+		return `  <url><loc>${escapeXml(SITE_URL + path)}</loc>${tag}</url>`;
+	});
 	return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
