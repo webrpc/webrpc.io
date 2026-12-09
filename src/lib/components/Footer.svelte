@@ -49,6 +49,13 @@
 			>
 				Discussions
 			</a>
+			<a
+				href="/llms.txt"
+				rel="external"
+				class="inline-flex min-h-11 items-center px-2 hover:text-accent"
+			>
+				llms.txt
+			</a>
 			{#if BLOG_ENABLED}
 				<a
 					href={resolve('/blog/rss.xml')}
