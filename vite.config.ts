@@ -31,7 +31,7 @@ function gitLastmod(): Plugin {
 				if (isShallow()) git(['fetch', '--unshallow', '--quiet']);
 				if (isShallow()) throw new Error('the clone is still shallow after git fetch --unshallow');
 				dates = parseGitLog(
-					git(['-c', 'core.quotePath=false', 'log', '--format=%x00%cI', '--name-only'])
+					git(['-c', 'core.quotePath=false', 'log', '-M', '--name-status', '--format=%x00%cI'])
 				);
 			} catch (error) {
 				this.warn(
