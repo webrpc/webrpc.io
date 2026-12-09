@@ -6,7 +6,7 @@
 		rust: 'Rust',
 		node: 'Node.js',
 		python: 'Python',
-		browser: 'TypeScript (Chromium)'
+		browser: 'Browser (Chromium)'
 	};
 
 	const clients = matrix.clients;
@@ -111,8 +111,10 @@
 			</tbody>
 		</table>
 		<p class="mt-3 mb-0 text-[13px] text-muted">
-			TypeScript (Chromium): the webrpc-gen TypeScript client in one Chromium tab, 6 calls in
-			flight. It is browser-bound.
+			Browser (Chromium): the webrpc-gen TypeScript client in one Chromium tab, 6 calls in flight.
+			It is browser-bound. Browser → Go is the same pairing as webrpc (sonic) HTTP/1.1 in
+			<a href="#benchmarks-browser" class="text-fg underline">Browser throughput</a>, which runs
+			with gzip on.
 		</p>
 	</div>
 </section>

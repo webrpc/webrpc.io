@@ -1,7 +1,7 @@
 {
 	"run": {
-		"id": "2026-12-08T003251Z-68a1611-v0.53.0-darwin-arm64",
-		"date": "2026-12-08",
+		"id": "2026-12-09T071455Z-7c5ed69-v0.58.0-darwin-arm64",
+		"date": "2026-12-09",
 		"rounds": 20,
 		"durationS": 10,
 		"warmupS": 10,
@@ -13,7 +13,7 @@
 		"os": "macOS 26.7.3 (Darwin 25.6.0)",
 		"arch": "darwin/arm64",
 		"goVersion": "go1.27.4",
-		"webrpcGenVersion": "v0.53.0",
+		"webrpcGenVersion": "v0.58.0",
 		"chromium": "159.0.8154.6"
 	},
 	"payload": {
@@ -39,25 +39,25 @@
 			"label": "webrpc (json)",
 			"own": true,
 			"http1": {
-				"serverCpuUs": 188,
+				"serverCpuUs": 185,
 				"go": {
-					"rps": 6797,
+					"rps": 8941,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 2021,
+					"rps": 2827,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 213,
+				"serverCpuUs": 221,
 				"go": {
-					"rps": 6791,
+					"rps": 7102,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1912,
-					"rpsFlagged": false
+					"rps": 2556,
+					"rpsFlagged": true
 				}
 			}
 		},
@@ -66,24 +66,24 @@
 			"label": "webrpc (json/v2)",
 			"own": true,
 			"http1": {
-				"serverCpuUs": 189,
+				"serverCpuUs": 185,
 				"go": {
-					"rps": 6802,
+					"rps": 8971,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 2024,
+					"rps": 2831,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 213,
+				"serverCpuUs": 217,
 				"go": {
-					"rps": 6834,
+					"rps": 7535,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1938,
+					"rps": 2586,
 					"rpsFlagged": true
 				}
 			}
@@ -93,24 +93,24 @@
 			"label": "webrpc (sonic)",
 			"own": true,
 			"http1": {
-				"serverCpuUs": 163,
+				"serverCpuUs": 162,
 				"go": {
-					"rps": 9747,
+					"rps": 12921,
 					"rpsFlagged": false
 				},
 				"browser": {
-					"rps": 2068,
+					"rps": 2871,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 187,
+				"serverCpuUs": 192,
 				"go": {
-					"rps": 9323,
-					"rpsFlagged": false
+					"rps": 10454,
+					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1972,
+					"rps": 2608,
 					"rpsFlagged": true
 				}
 			}
@@ -120,25 +120,25 @@
 			"label": "grpc-gateway",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 576,
+				"serverCpuUs": 568,
 				"go": {
-					"rps": 2888,
+					"rps": 3757,
 					"rpsFlagged": false
 				},
 				"browser": {
-					"rps": 1491,
-					"rpsFlagged": true
+					"rps": 2183,
+					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 552,
+				"serverCpuUs": 566,
 				"go": {
-					"rps": 3164,
-					"rpsFlagged": false
+					"rps": 3450,
+					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1479,
-					"rpsFlagged": false
+					"rps": 1955,
+					"rpsFlagged": true
 				}
 			}
 		},
@@ -147,24 +147,24 @@
 			"label": "gRPC-Web (Envoy)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 260,
+				"serverCpuUs": 234,
 				"go": {
-					"rps": 6557,
+					"rps": 8661,
 					"rpsFlagged": false
 				},
 				"browser": {
-					"rps": 1352,
+					"rps": 1946,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 149,
+				"serverCpuUs": 157,
 				"go": {
-					"rps": 7927,
+					"rps": 8282,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1396,
+					"rps": 1867,
 					"rpsFlagged": true
 				}
 			}
@@ -174,25 +174,25 @@
 			"label": "Connect (json)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 291,
+				"serverCpuUs": 290,
 				"go": {
-					"rps": 4316,
+					"rps": 5777,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1546,
-					"rpsFlagged": true
+					"rps": 2214,
+					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 321,
+				"serverCpuUs": 325,
 				"go": {
-					"rps": 4548,
+					"rps": 4972,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1457,
-					"rpsFlagged": false
+					"rps": 2021,
+					"rpsFlagged": true
 				}
 			}
 		},
@@ -201,24 +201,24 @@
 			"label": "Connect (proto)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 152,
+				"serverCpuUs": 150,
 				"go": {
-					"rps": 9563,
+					"rps": 12593,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1850,
-					"rpsFlagged": true
+					"rps": 2601,
+					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 170,
+				"serverCpuUs": 181,
 				"go": {
-					"rps": 9486,
+					"rps": 9500,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1749,
+					"rps": 2344,
 					"rpsFlagged": true
 				}
 			}
@@ -228,24 +228,24 @@
 			"label": "Connect (gRPC-Web)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 164,
+				"serverCpuUs": 161,
 				"go": {
-					"rps": 9086,
+					"rps": 12035,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1779,
+					"rps": 2502,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 205,
+				"serverCpuUs": 208,
 				"go": {
-					"rps": 9040,
-					"rpsFlagged": false
+					"rps": 9705,
+					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1695,
+					"rps": 2260,
 					"rpsFlagged": true
 				}
 			}
@@ -255,24 +255,24 @@
 			"label": "Twirp (json)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 377,
+				"serverCpuUs": 370,
 				"go": {
-					"rps": 3413,
+					"rps": 4558,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1469,
+					"rps": 2104,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 418,
+				"serverCpuUs": 436,
 				"go": {
-					"rps": 3733,
+					"rps": 4050,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1413,
+					"rps": 1908,
 					"rpsFlagged": true
 				}
 			}
@@ -282,25 +282,25 @@
 			"label": "Twirp (proto)",
 			"own": false,
 			"http1": {
-				"serverCpuUs": 156,
+				"serverCpuUs": 152,
 				"go": {
-					"rps": 8766,
+					"rps": 11644,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1660,
+					"rps": 2351,
 					"rpsFlagged": false
 				}
 			},
 			"h2tls": {
-				"serverCpuUs": 174,
+				"serverCpuUs": 179,
 				"go": {
-					"rps": 8914,
+					"rps": 9528,
 					"rpsFlagged": true
 				},
 				"browser": {
-					"rps": 1605,
-					"rpsFlagged": false
+					"rps": 2173,
+					"rpsFlagged": true
 				}
 			}
 		}
@@ -312,56 +312,56 @@
 				"names": ["webrpc (json)", "webrpc (json/v2)", "webrpc (sonic)"],
 				"own": true,
 				"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
-				"encodeUs": 8.52,
-				"decodeUs": 19.63
+				"encodeUs": 5.51,
+				"decodeUs": 13
 			},
 			{
 				"label": "grpc-gateway",
 				"names": ["grpc-gateway"],
 				"own": false,
 				"ids": ["grpc-gateway"],
-				"encodeUs": 8.52,
-				"decodeUs": 19.63
+				"encodeUs": 5.51,
+				"decodeUs": 13
 			},
 			{
 				"label": "Connect (json)",
 				"names": ["Connect (json)"],
 				"own": false,
 				"ids": ["connect-json"],
-				"encodeUs": 61.17,
-				"decodeUs": 144.3
+				"encodeUs": 43.63,
+				"decodeUs": 105.29
 			},
 			{
 				"label": "Connect (proto), Connect (gRPC-Web)",
 				"names": ["Connect (proto)", "Connect (gRPC-Web)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb"],
-				"encodeUs": 47,
-				"decodeUs": 63.21
+				"encodeUs": 35.94,
+				"decodeUs": 39.13
 			},
 			{
 				"label": "Twirp (proto)",
 				"names": ["Twirp (proto)"],
 				"own": false,
 				"ids": ["twirp-proto"],
-				"encodeUs": 334,
-				"decodeUs": 68.3
+				"encodeUs": 224.91,
+				"decodeUs": 39.86
 			},
 			{
 				"label": "Twirp (json)",
 				"names": ["Twirp (json)"],
 				"own": false,
 				"ids": ["twirp-json"],
-				"encodeUs": 84.45,
-				"decodeUs": 107.34
+				"encodeUs": 51.74,
+				"decodeUs": 70.69
 			},
 			{
 				"label": "gRPC-Web (Envoy)",
 				"names": ["gRPC-Web (Envoy)"],
 				"own": false,
 				"ids": ["grpc-web"],
-				"encodeUs": 309.96,
-				"decodeUs": 88.32
+				"encodeUs": 211.12,
+				"decodeUs": 59.87
 			}
 		],
 		"go": [
@@ -370,56 +370,56 @@
 				"names": ["webrpc (json)"],
 				"own": true,
 				"ids": ["webrpc-jsonv1"],
-				"encodeUs": 22.56,
-				"decodeUs": 2.95
+				"encodeUs": 29.61,
+				"decodeUs": 5.66
 			},
 			{
 				"label": "webrpc (json/v2)",
 				"names": ["webrpc (json/v2)"],
 				"own": true,
 				"ids": ["webrpc-jsonv2"],
-				"encodeUs": 21.69,
-				"decodeUs": 2.92
+				"encodeUs": 29.53,
+				"decodeUs": 5.53
 			},
 			{
 				"label": "webrpc (sonic)",
 				"names": ["webrpc (sonic)"],
 				"own": true,
 				"ids": ["webrpc-sonic"],
-				"encodeUs": 20.72,
-				"decodeUs": 1.1
+				"encodeUs": 30.04,
+				"decodeUs": 1.51
 			},
 			{
 				"label": "grpc-gateway",
 				"names": ["grpc-gateway"],
 				"own": false,
 				"ids": ["grpc-gateway"],
-				"encodeUs": 74.89,
-				"decodeUs": 7.39
+				"encodeUs": 118.31,
+				"decodeUs": 13.91
 			},
 			{
 				"label": "Connect (json)",
 				"names": ["Connect (json)"],
 				"own": false,
 				"ids": ["connect-json"],
-				"encodeUs": 74.89,
-				"decodeUs": 7.64
+				"encodeUs": 118.31,
+				"decodeUs": 10.63
 			},
 			{
 				"label": "Twirp (json)",
 				"names": ["Twirp (json)"],
 				"own": false,
 				"ids": ["twirp-json"],
-				"encodeUs": 83.73,
-				"decodeUs": 7.85
+				"encodeUs": 129.2,
+				"decodeUs": 12.39
 			},
 			{
 				"label": "Connect (proto), Connect (gRPC-Web), Twirp (proto), gRPC-Web (Envoy)",
 				"names": ["Connect (proto)", "Connect (gRPC-Web)", "Twirp (proto)", "gRPC-Web (Envoy)"],
 				"own": false,
 				"ids": ["connect-proto", "connect-grpcweb", "twirp-proto", "grpc-web"],
-				"encodeUs": 9.04,
-				"decodeUs": 1.45
+				"encodeUs": 11.88,
+				"decodeUs": 2.35
 			}
 		]
 	},
@@ -428,8 +428,8 @@
 			"label": "webrpc (json, json/v2, sonic)",
 			"own": true,
 			"ids": ["webrpc-jsonv1", "webrpc-jsonv2", "webrpc-sonic"],
-			"minBytes": 6947,
-			"gzipBytes": 2029
+			"minBytes": 7099,
+			"gzipBytes": 2082
 		},
 		{
 			"label": "grpc-gateway",
