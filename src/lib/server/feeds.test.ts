@@ -50,4 +50,14 @@ describe('sitemap', () => {
 		const xml = buildSitemap(['/a&b']);
 		expect(xml).toContain('<loc>https://webrpc.io/a&amp;b</loc>');
 	});
+
+	it('adds a lastmod only where the page has a date', () => {
+		const xml = buildSitemap(['/', '/docs/x'], (path) =>
+			path === '/' ? '2026-11-20T10:00:00+00:00' : undefined
+		);
+		expect(xml).toContain(
+			'<loc>https://webrpc.io/</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url>'
+		);
+		expect(xml).toContain('<loc>https://webrpc.io/docs/x</loc></url>');
+	});
 });
