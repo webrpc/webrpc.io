@@ -3,9 +3,13 @@ title: Auth and ACL
 description: Add authentication and per-method access control to a webrpc server with plain HTTP middleware and one ACL table.
 ---
 
-A generated Go server is a plain `http.Handler`, so auth is HTTP middleware in front of it. Your methods don't take a `token` argument, and you don't need an auth framework.
+webrpc doesn't decide how you do auth. A generated server is just handlers and endpoints over plain HTTP, so authentication and access control are yours to design: JWTs, sessions, cookies, API keys, your own middleware or your framework's. webrpc gives you the hooks and stays out of the way.
 
-The [golang-api-acl](https://github.com/webrpc/webrpc/tree/master/_examples/golang-api-acl) example shows the pattern: JWT sessions, roles from your user store, and one ACL table that every call is checked against. It is a few hundred lines of Go, in two files you can copy into your project and change:
+This guide shows one pattern that we use in practice and that works well: JWT sessions, roles from your user store, and one ACL table that every call is checked against. Take it as a starting point, not a rule.
+
+In Go, the generated server is a plain `http.Handler`, so auth is HTTP middleware in front of it. Your methods don't take a `token` argument, and you don't need an auth framework.
+
+The [golang-api-acl](https://github.com/webrpc/webrpc/tree/master/_examples/golang-api-acl) example has the full code. It is a few hundred lines of Go, in two files you can copy into your project and change:
 
 - `rpc/acl.go`: one line per method, saying who may call it.
 - `rpc/auth.go`: the middleware and helpers.
