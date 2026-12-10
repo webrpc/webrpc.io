@@ -1,6 +1,6 @@
 ---
 title: Streaming
-description: Stream typed messages from a server method over a plain HTTP response. Clients read each message as it arrives.
+description: Stream typed messages from a server method with SSE-style server-to-client streaming over plain HTTP. Clients read each message as it arrives.
 ---
 
 ## Declare a stream
@@ -23,7 +23,7 @@ service Example
 
 ## Wire format
 
-A stream is a plain HTTP response with `Content-Type: application/x-ndjson`. The server writes one JSON message per line. No new protocol is needed, so load balancers and proxies that handle HTTP keep working.
+webrpc streaming is SSE-style: server to client, over one long-lived plain HTTP response. The response has `Content-Type: application/x-ndjson`. The server writes one JSON message per line. Keep-alive pings are configurable: the Go, TypeScript and Python servers send one every 10 seconds by default, and the Rust server sends none unless you set it. It is not `text/event-stream`, so `EventSource` does not read it. Use a generated client. No new protocol is needed, so load balancers and proxies that handle HTTP keep working.
 
 ## Server in Go
 

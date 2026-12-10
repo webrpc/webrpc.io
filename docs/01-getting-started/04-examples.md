@@ -17,7 +17,7 @@ The [webrpc repo](https://github.com/webrpc/webrpc/tree/master/_examples) ships 
 | [python-basics](https://github.com/webrpc/webrpc/tree/master/_examples/python-basics)         | Python (WSGI)          | Python                            | A server, client and tests on the Python standard library alone.                 |
 | [python-frameworks](https://github.com/webrpc/webrpc/tree/master/_examples/python-frameworks) | FastAPI, Flask, Django | Python (httpx, requests, aiohttp) | One service mounted in each framework, and the async client.                     |
 | [node-ts](https://github.com/webrpc/webrpc/tree/master/_examples/node-ts)                     | Node.js (TypeScript)   | TypeScript web app                | A Node.js server with a TypeScript client.                                       |
-| [webrpc-streaming](https://github.com/webrpc/webrpc/tree/master/_examples/webrpc-streaming)   | Go                     | TypeScript web app                | A chat app that streams messages from the server over SSE.                       |
+| [webrpc-streaming](https://github.com/webrpc/webrpc/tree/master/_examples/webrpc-streaming)   | Go                     | TypeScript web app                | A chat app that streams messages from the server, SSE-style.                     |
 
 ## Run hello-webrpc
 

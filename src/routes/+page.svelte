@@ -30,7 +30,7 @@
 		url: SITE_URL,
 		logo: `${SITE_URL}/icon-512.png`,
 		description:
-			'webrpc is an open-source, schema-first toolchain for web APIs. One schema file generates typed servers, typed clients and OpenAPI docs, all speaking plain JSON over HTTP. In production since 2019.',
+			'webrpc is an open-source, schema-first toolchain for web APIs. One schema file generates typed servers, typed clients and OpenAPI docs, all speaking plain JSON over HTTP. Open source since 2019.',
 		foundingDate: '2019',
 		sameAs: ['https://github.com/webrpc', 'https://github.com/webrpc/webrpc'],
 		member: {

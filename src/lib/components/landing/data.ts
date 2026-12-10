@@ -63,7 +63,7 @@ export const compare = [
 	},
 	{
 		what: 'Streaming',
-		webrpc: 'Server to client, over plain HTTP',
+		webrpc: 'SSE-style, server to client over plain HTTP',
 		grpc: 'Bidirectional, over HTTP/2',
 		twirp: 'No',
 		openapi: 'Limited',

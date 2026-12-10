@@ -64,10 +64,11 @@ export async function loadDocs(
 			group = { title: humanizeSlug(groupSlug), slug: groupSlug, pages: [] };
 			groups.push(group);
 		}
-		const navItem = { title: frontmatter.title, route };
-		group.pages.push(navItem);
+		group.pages.push({ title: frontmatter.navTitle ?? frontmatter.title, route });
 		const page: DocPage = {
-			...navItem,
+			title: frontmatter.title,
+			route,
+			navTitle: frontmatter.navTitle,
 			group,
 			description: frontmatter.description,
 			source: key.slice(1),
@@ -85,6 +86,7 @@ export async function loadDocs(
 export function neighbours(pages: DocPage[], route: string) {
 	const i = pages.findIndex((p) => p.route === route);
 	if (i === -1) return { prev: null, next: null };
-	const toNav = (p: DocPage | undefined) => (p ? { title: p.title, route: p.route } : null);
+	const toNav = (p: DocPage | undefined) =>
+		p ? { title: p.navTitle ?? p.title, route: p.route } : null;
 	return { prev: toNav(pages[i - 1]), next: toNav(pages[i + 1]) };
 }
