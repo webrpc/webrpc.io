@@ -36,7 +36,7 @@ So webrpc is a different tool, not a drop-in replacement. Stainless read an Open
 
 webrpc reads RIDL or its own JSON schema. It has no OpenAPI import, so you translate the spec:
 
-- Each operation becomes a method with a [REST route](/docs/schema/rest-routes). The route keeps your verb and path, and sets the success code. Path parameters bind to request fields. `GET` and `DELETE` send the other fields as query parameters, and body verbs such as `POST` send them in the JSON body. A legacy call that mixes the two, such as `POST /users?notify=true`, is not reproduced. Keep an adapter for it, or change the server.
+- Each operation becomes a method with a [REST route](/docs/schema/rest-routes). The route keeps your verb and path, and sets the success code. Path parameters bind to request fields. `GET` and `DELETE` send the other fields as query parameters, and body verbs such as `POST` send them in the JSON body. A legacy call that mixes the two, such as `POST /users?notify=true`, is not reproduced. Keep an adapter for it, or change the server. Body verbs also repeat the path-bound fields in the JSON body. Test that the legacy server accepts them, or keep an adapter.
 - Each schema object becomes a [struct or enum](/docs/schema/structs-and-enums).
 - Each error becomes an [`error` line](/docs/schema/errors) with your own code, message and HTTP status.
 
@@ -91,7 +91,7 @@ Two things to check on that server:
 
   Return the full [webrpc error JSON](/docs/schema/errors#on-the-wire) from the server, or map legacy errors in an adapter. Check that your API's own numeric `code` values don't collide with the codes you declare, and test non-JSON gateway responses too.
 
-- **CORS.** The client sends a `Webrpc` header with every call. For browser calls from another origin, allow that header. If you can't change the server's CORS settings, generate the client with `-webrpcHeader=false`.
+- **CORS.** The client sends a `Webrpc` header with every call, and `Content-Type: application/json` with every body. For browser calls from another origin, the server must answer the `OPTIONS` preflight and allow the origin, `Content-Type` and the `Webrpc` header. Generating the client with `-webrpcHeader=false` helps only when the server already allows everything except `Webrpc`. A same-origin proxy avoids CORS entirely.
 
 ## Keep the public SDK separate
 
