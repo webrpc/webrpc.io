@@ -34,11 +34,10 @@ That limits your architecture, and it fits the AI era poorly. Teams and their co
 | Toolchain               | One binary                                                                                                                        | npm packages and the TypeScript compiler                                                                                                          |
 | License and cost        | MIT, free, no account, runs offline                                                                                               | MIT, free                                                                                                                                         |
 
-Three limits on the webrpc side:
+Two limits on the webrpc side:
 
 - **Caching.** webrpc uses `POST` by default and supports explicit `GET` [routes](/docs/schema/rest-routes). tRPC queries use `GET` by default, so they are [eligible for HTTP caching](https://trpc.io/docs/server/caching) once the server sets shared-cache headers. Batching is on by default in tRPC and puts several queries in one URL, which reduces CDN hits, so its docs send public queries through the non-batching link.
 - **Routes and OpenAPI.** A route replaces the method's default `POST` path. The `openapi` target rejects a schema with a route today, so one schema gives you REST routes or an OpenAPI spec, not both.
-- **Targets.** Streaming and routes are not in every generator. The JavaScript, Swift, Kotlin and Dart targets have neither today.
 
 ## Coming from tRPC
 

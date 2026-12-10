@@ -34,11 +34,10 @@ Connect RPC is a family of libraries started by Buf, and a [CNCF Sandbox project
 | Toolchain               | One binary                                                                                                                        | Buf CLI or `protoc`, plus plugins per language                                                                                |
 | License and cost        | MIT, free, no account, runs offline                                                                                               | Apache-2.0, free. The Buf Schema Registry is optional and has paid plans                                                      |
 
-Three limits on the webrpc side:
+Two limits on the webrpc side:
 
 - **Caching.** webrpc uses `POST` by default, so HTTP caches skip a call unless its method has an explicit `GET` [route](/docs/schema/rest-routes). Connect has [opt-in `GET`](https://connectrpc.com/docs/go/get-requests-and-caching) for methods marked as free of side effects.
 - **Routes and OpenAPI.** A route replaces the method's default `POST` path. The `openapi` target rejects a schema with a route today, so one schema gives you REST routes or an OpenAPI spec, not both.
-- **Targets.** Streaming and routes are not in every generator. The JavaScript, Swift, Kotlin and Dart targets have neither today.
 
 ## Coming from Connect RPC
 
