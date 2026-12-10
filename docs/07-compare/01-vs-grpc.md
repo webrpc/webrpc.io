@@ -29,7 +29,7 @@ Pick gRPC when every hop is service to service. It fits when you need bidirectio
 
 ## See also
 
-- [vs Connect RPC](/docs/compare/vs-connectrpc)
+- [vs Connect RPC](/docs/compare/connectrpc)
 - [vs Twirp](/docs/compare/vs-twirp)
 - [vs OpenAPI](/docs/compare/vs-openapi)
 - [vs hand-written](/docs/compare/vs-hand-written)

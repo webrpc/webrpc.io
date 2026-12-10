@@ -37,6 +37,6 @@ webrpc starts from a schema. One RIDL or JSON file goes through `webrpc-gen` and
 
 ## See also
 
-- [vs Connect RPC](/docs/compare/vs-connectrpc)
-- [vs Stainless](/docs/compare/vs-stainless)
+- [vs Connect RPC](/docs/compare/connectrpc)
+- [vs Stainless](/docs/compare/stainless)
 - [vs hand-written](/docs/compare/vs-hand-written)

@@ -37,5 +37,5 @@ webrpc keeps one protocol: plain JSON over HTTP. The schema is RIDL or JSON, and
 ## See also
 
 - [vs gRPC](/docs/compare/vs-grpc)
-- [vs tRPC](/docs/compare/vs-trpc)
-- [vs Stainless](/docs/compare/vs-stainless)
+- [vs tRPC](/docs/compare/trpc)
+- [vs Stainless](/docs/compare/stainless)

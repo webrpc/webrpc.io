@@ -28,5 +28,5 @@ The two start from different places. Stainless takes an OpenAPI spec for an API 
 ## See also
 
 - [vs OpenAPI](/docs/compare/vs-openapi)
-- [vs tRPC](/docs/compare/vs-trpc)
-- [vs Connect RPC](/docs/compare/vs-connectrpc)
+- [vs tRPC](/docs/compare/trpc)
+- [vs Connect RPC](/docs/compare/connectrpc)

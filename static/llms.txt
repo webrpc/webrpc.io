@@ -38,9 +38,9 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 
 How webrpc compares with tRPC, Connect RPC, Stainless and other ways to build an API.
 
-- [webrpc vs tRPC](https://webrpc.io/docs/compare/vs-trpc): webrpc generates typed servers and clients in many languages from one schema; tRPC infers types from a TypeScript router for a TypeScript-only stack.
-- [webrpc vs Connect RPC](https://webrpc.io/docs/compare/vs-connectrpc): webrpc uses a RIDL schema and plain JSON over HTTP; Connect RPC uses Protobuf and also speaks gRPC and gRPC-Web.
-- [webrpc vs Stainless](https://webrpc.io/docs/compare/vs-stainless): webrpc is an open-source toolchain that generates servers, clients and an OpenAPI spec; Stainless generates client SDKs from an OpenAPI spec as a hosted product.
+- [webrpc vs tRPC](https://webrpc.io/docs/compare/trpc): webrpc generates typed servers and clients in many languages from one schema; tRPC infers types from a TypeScript router for a TypeScript-only stack.
+- [webrpc vs Connect RPC](https://webrpc.io/docs/compare/connectrpc): webrpc uses a RIDL schema and plain JSON over HTTP; Connect RPC uses Protobuf and also speaks gRPC and gRPC-Web.
+- [webrpc vs Stainless](https://webrpc.io/docs/compare/stainless): webrpc is an open-source toolchain that generates servers, clients and an OpenAPI spec; Stainless generates client SDKs from an OpenAPI spec as a hosted product.
 - [webrpc vs gRPC](https://webrpc.io/docs/compare/vs-grpc): webrpc uses the gRPC workflow with plain JSON over HTTP. gRPC uses binary Protobuf over HTTP/2.
 - [webrpc vs Twirp](https://webrpc.io/docs/compare/vs-twirp): webrpc follows the same design as Twirp, with a RIDL schema and a single-binary toolchain.
 - [webrpc vs OpenAPI](https://webrpc.io/docs/compare/vs-openapi): webrpc and OpenAPI both speak JSON over HTTP. OpenAPI is native for REST routes. webrpc can also emit an OpenAPI spec.
