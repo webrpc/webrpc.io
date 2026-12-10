@@ -1,14 +1,24 @@
 ---
 title: Alternative to Stainless
 navTitle: vs Stainless
-description: Anthropic acquired Stainless, and its hosted SDK generator is winding down. webrpc is an open-source alternative if you own the server. It does not read OpenAPI.
+description: Anthropic acquired Stainless, and its hosted SDK generator is winding down. webrpc is an open-source toolchain you own, with typed servers and clients from one schema. It fits when you own the server, and it does not read OpenAPI.
 ---
 
 Anthropic announced on 2026-05-18 that it had [acquired Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless). On the same day, [Stainless said](https://www.stainless.com/blog/stainless-is-joining-anthropic/) it would wind down "all hosted Stainless products, including our SDK generator", and that "new signups, projects, and SDKs will not be available". Customers keep what they generated: "you own the SDKs you've generated to date, and have full rights to modify and extend them however you wish."
 
+webrpc is a better home for the next version of your API and its SDKs:
+
+- **An open-source toolchain you own.** `webrpc-gen` is MIT licensed, one binary, needs no account and runs offline. There is no hosted service that can be shut down.
+- **Servers and clients, not just SDKs.** Both come from one schema. Generating them from the same schema revision keeps client and handler signatures aligned. Deployed versions and any hand-written adapter still need testing.
+- **SDKs in nine languages.** Go, TypeScript, JavaScript, Python, Rust, Swift, Kotlin, Dart and C#. Five of them support REST routes today. See the limits below.
+- **Zero dependencies in the browser.** The web client is one generated file with no imports.
+- **Errors declared in the schema.** Errors are typed by what went wrong, not only by HTTP status.
+- **Your own templates.** A generator is a [Go template](/docs/write-your-own/template-basics), loaded from a folder or a pinned Git tag, so your SDKs can follow your house style.
+- **A pinned generator.** The built-in generators ship inside the binary, so one version gives the same output on every machine.
+
 webrpc fits if you own the server: describe the API in RIDL, keep your URLs with REST routes, and generate the server and the SDKs from it. It does not read OpenAPI.
 
-So webrpc is a different tool, not a drop-in replacement. Stainless read an OpenAPI spec and wrote client SDKs from it. The server did not have to exist yet, and Stainless did not generate it. webrpc starts from its own schema and writes both sides. If you can't change the server and need SDKs from an OpenAPI spec, pick a generator that reads OpenAPI.
+So moving to webrpc is a migration, not a drop-in swap. Stainless read an OpenAPI spec and wrote client SDKs from it. The server did not have to exist yet, and Stainless did not generate it. webrpc starts from its own schema and writes both sides. If you can't change the server and need SDKs from an OpenAPI spec, pick a generator that reads OpenAPI.
 
 |                         | webrpc                                                                                                                            | Stainless, before the wind-down                                              |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -116,9 +126,23 @@ The limits today:
 - The `openapi` target also rejects a schema with a route. You can't feed an OpenAPI docs tool from a routed schema yet.
 - There is no Java, Ruby or PHP target.
 
+## What Stainless provided
+
+Stainless did more than write client code. These are the things its SDKs and platform gave you:
+
+- **Retries.** Its SDKs retried failed calls twice by default, with exponential backoff.
+- **Pagination.** List methods came with auto-paginating iterators.
+- **Streaming.** The SDKs read server-sent events.
+- **A CLI, MCP servers and a Terraform provider**, generated from the same spec.
+- **A docs platform**, with an API reference that knew your SDKs.
+- **Java, Ruby and PHP SDKs**, next to TypeScript, Python, Go, Kotlin and C#.
+- **Hand edits that survived regeneration**, through a managed merge.
+
+webrpc has no built-in retries, pagination, CLI, MCP, Terraform or docs output, and no Java, Ruby or PHP target. Its streams are NDJSON, and a method with a REST route can't stream. The next section says what that means for you.
+
 ## What you build yourself
 
-Stainless SDKs retried failed calls, paged through lists and read server-sent events. webrpc clients are thin. You add:
+webrpc clients are thin. You add:
 
 - Retries with backoff. The TypeScript client takes any `fetch`, and the Python client takes a `Transport`, so a wrapper can retry.
 - Pagination helpers.
@@ -126,14 +150,6 @@ Stainless SDKs retried failed calls, paged through lists and read server-sent ev
 - Packaging and publishing. `webrpc-gen` writes one source file per target. The npm or PyPI package around it, and its release process, are yours.
 - Reference docs.
 - A CLI and an MCP server.
-
-## What you gain
-
-- No hosted service that can be switched off. `webrpc-gen` is MIT licensed, one binary, needs no account and runs offline.
-- A pinned generator. The built-in generators ship inside the binary, so one version gives the same output on every machine.
-- The server and the clients from one schema. Generating both from the same schema revision keeps client and handler signatures aligned. Deployed versions and any hand-written adapter still need testing.
-- Errors typed by what went wrong, not only by HTTP status.
-- Your own templates. A generator is a [Go template](/docs/write-your-own/template-basics), loaded from a folder or a pinned Git tag, so your SDKs can follow your house style.
 
 ## See also
 

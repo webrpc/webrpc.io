@@ -1,11 +1,19 @@
 ---
 title: vs Connect RPC
-description: webrpc and Connect RPC both generate typed servers and clients from a schema. Connect uses Protobuf, speaks gRPC and has every stream type. webrpc uses RIDL, JSON for every structured RPC payload and one binary.
+description: webrpc generates typed servers and clients from one readable schema, with one binary, plain JSON and errors declared in the schema. Connect RPC needs a Protobuf toolchain and a Protobuf runtime in the browser.
 ---
 
-Connect RPC is the closest tool to webrpc. Both start from a schema, both generate servers and clients in several languages, and a browser calls both without a proxy.
+webrpc and Connect RPC solve the same problem. Both generate typed servers and clients in several languages from one schema, and a browser calls both without a proxy. webrpc does it with less to install and plain JSON on the wire:
 
-Pick Connect when you want Protobuf, gRPC compatibility, or client and bidirectional streams. Pick webrpc when you want JSON for structured messages, multipart for file uploads and raw bytes for downloads, errors declared in the schema, your own URLs, and one binary in place of a Protobuf toolchain.
+- **One binary, not a Protobuf toolchain.** `webrpc-gen` is one binary with every built-in generator inside. Connect needs the Buf CLI or `protoc`, plus plugins per language: two for Go and one for TypeScript.
+- **Plain JSON for structured messages.** Connect can also send JSON, and `curl` works against it. With webrpc there is no Protobuf-style binary codec to choose and no Protobuf runtime in your bundle. File methods are the one exception: they use multipart uploads and raw downloads.
+- **No Protobuf JSON quirks.** Connect's JSON follows the [Protobuf JSON mapping](https://protobuf.dev/programming-guides/json/): 64-bit integers travel as strings, and a scalar field with implicit presence is left out at its default value, such as `0`, `""` or `false`. A field with explicit presence is kept when set. webrpc structs emit required fields at their zero value, unless you customize the output. A webrpc `int64` is a JSON number, so choose `bigint`, which travels as a string, when JavaScript must keep large integers.
+- **Errors declared in the schema.** You [declare each error](/docs/schema/errors) with your own code, message and HTTP status, and a method lists the ones it returns with `+ error`. The parser checks that list, but generated clients don't narrow errors by method yet. Connect has the [16 gRPC codes](https://connectrpc.com/docs/go/errors). Its error details are Protobuf messages that the client decodes at run time, and the schema does not say which errors a method returns.
+- **Your own URLs.** A webrpc method can opt into a route such as `+ GET /pets/{id}`. Connect paths are fixed as `/package.Service/Method`. [Vanguard](https://github.com/connectrpc/vanguard-go) adds REST paths for Go servers, and is in alpha.
+- **Zero dependencies in the browser.** The web client is one generated file with no imports. A Connect web client imports three npm packages: `@connectrpc/connect`, `@connectrpc/connect-web` and `@bufbuild/protobuf`.
+- **Streams you can read directly.** A webrpc output stream is NDJSON: one JSON message per line. On HTTP, Connect prefixes each stream message with a five-byte envelope, even for JSON. Its new WebSocket JSON mode uses text frames with a one-character marker, as [RFC 008](https://connectrpc.com/docs/governance/rfc/008-websocket-streaming/) describes.
+- **Less server CPU for JSON.** In [our benchmarks](/#benchmarks), in the 2026-12-09 run, webrpc made the most requests per second in the browser, and used about a third less server CPU per request than Connect with JSON.
+- **Many languages from one readable schema.** One RIDL file generates servers in Go, TypeScript, JavaScript, Python and Rust, and clients in those plus Swift, Kotlin, Dart and C#.
 
 Connect RPC is a family of libraries started by Buf, and a [CNCF Sandbox project](https://www.cncf.io/projects/connect-rpc/) since 2024. You write a Protobuf schema and generate code with Buf or `protoc` plugins. One Connect server speaks the Connect protocol, gRPC and gRPC-Web.
 
@@ -32,26 +40,16 @@ Three limits on the webrpc side:
 - **Routes and OpenAPI.** A route replaces the method's default `POST` path. The `openapi` target rejects a schema with a route today, so one schema gives you REST routes or an OpenAPI spec, not both.
 - **Targets.** Streaming and routes are not in every generator. The JavaScript, Swift, Kotlin and Dart targets have neither today.
 
-## Pick webrpc when
+## Coming from Connect RPC
 
-- You want JSON as the only encoding for structured RPC payloads. Connect can also send JSON, and `curl` works against it. With webrpc there is no Protobuf-style binary codec to choose and no Protobuf runtime in your bundle. File methods are the one exception: they use multipart uploads and raw downloads.
-- You want plain JSON values. Connect's JSON follows the [Protobuf JSON mapping](https://protobuf.dev/programming-guides/json/): 64-bit integers travel as strings, and a scalar field with implicit presence is left out at its default value, such as `0`, `""` or `false`. A field with explicit presence is kept when set. webrpc structs emit required fields at their zero value, unless you customize the output. A webrpc `int64` is a JSON number, so choose `bigint`, which travels as a string, when JavaScript must keep large integers.
-- You want errors in the schema. You [declare each error](/docs/schema/errors) with your own code, message and HTTP status, and a method lists the ones it returns with `+ error`. The parser checks that list, but generated clients don't narrow errors by method yet. Connect has the [16 gRPC codes](https://connectrpc.com/docs/go/errors). Its error details are Protobuf messages that the client decodes at run time, and the schema does not say which errors a method returns.
-- You want to choose the URLs. A webrpc method can opt into a route such as `+ GET /pets/{id}`. Connect paths are fixed as `/package.Service/Method`. [Vanguard](https://github.com/connectrpc/vanguard-go) adds REST paths for Go servers, and is in alpha.
-- You want **zero dependencies in the browser**: the web client is one generated file with no imports. A Connect web client imports three npm packages.
-- You want streams you can read directly. A webrpc output stream is NDJSON: one JSON message per line. On HTTP, Connect prefixes each stream message with a five-byte envelope, even for JSON. Its new WebSocket JSON mode uses text frames with a one-character marker, as [RFC 008](https://connectrpc.com/docs/governance/rfc/008-websocket-streaming/) describes.
-- You want one tool to install. `webrpc-gen` is one binary with every built-in generator inside. Connect needs the Buf CLI or `protoc`, plus plugins per language: two for Go and one for TypeScript.
-- You want less server CPU for JSON. In [our benchmarks](/#benchmarks), in the 2026-12-09 run, webrpc made the most requests per second in the browser, and used about a third less server CPU per request than Connect with JSON.
+These are the differences you will notice. Each one is a fact about how the two tools work.
 
-## Pick Connect RPC when
-
-- You already use Protobuf or gRPC, or gRPC clients and servers need to talk to yours. One Connect server speaks all three protocols.
-- You need client or bidirectional streaming. Connect has all four RPC kinds. In browsers, client and bidirectional streams [run over WebSocket](https://connectrpc.com/docs/web/streaming/) since connect-go v2.2.0 and connect-es v2.4.0, both from December 2026, and the server has to opt in. webrpc streams go from server to client only.
-- You want a check for breaking schema changes. Protobuf field numbers keep a rename safe in binary, and [`buf breaking`](https://buf.build/docs/breaking/) flags breaking changes in CI. webrpc has no such checker.
-- You want cacheable `GET` calls without leaving the RPC layer.
-- You want binary Protobuf on the wire.
-- You want value rules in the schema. Connect's own guides use Protovalidate. RIDL has types, but no rules such as min, max or format.
-- You want CNCF governance and a large user base. `@connectrpc/connect` had about 10 million weekly npm downloads in December 2026.
+- **gRPC compatibility.** A Connect server also speaks gRPC and gRPC-Web, so gRPC clients and servers can talk to it. webrpc speaks JSON over HTTP only.
+- **Streaming.** Connect has all four RPC kinds: unary, server streaming, client streaming and bidirectional. In browsers, client and bidirectional streams [run over WebSocket](https://connectrpc.com/docs/web/streaming/) since connect-go v2.2.0 and connect-es v2.4.0, both from December 2026, and the server has to opt in. webrpc streams go from server to client only.
+- **Schema checks.** Protobuf field numbers keep a rename safe in binary, and [`buf breaking`](https://buf.build/docs/breaking/) flags breaking changes in CI. webrpc has no breaking-change checker. You can add optional fields freely, and a rename needs `+ json` to keep the old key.
+- **GET.** A Connect method marked as free of side effects can [opt into `GET`](https://connectrpc.com/docs/go/get-requests-and-caching). webrpc uses `POST` by default, and a method can opt into an explicit `GET` [route](/docs/schema/rest-routes).
+- **Binary Protobuf.** Connect can send binary Protobuf as well as JSON. webrpc sends JSON.
+- **Validation.** Connect's own guides use Protovalidate for value rules in the schema. RIDL has types, but no rules such as min, max or format.
 
 ## See also
 

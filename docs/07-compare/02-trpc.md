@@ -1,21 +1,25 @@
 ---
 title: vs tRPC
-description: webrpc generates typed servers in five languages and clients in nine from one schema. tRPC shares types between a TypeScript server and a TypeScript client, with no schema and no codegen.
+description: webrpc gives a TypeScript server and client the same end-to-end types as tRPC, from one schema. The same schema also generates clients in eight more languages, with zero dependencies in the browser.
 ---
 
-Pick tRPC when the server and every client are TypeScript and build together. Pick webrpc when a client is in another language, another repo or another team.
+webrpc gives a TypeScript server and a TypeScript client the same end-to-end types that tRPC is known for. Both sides are generated from one schema, so a changed method shows up as a compile error in the server and in the client.
 
-tRPC has no schema file and no codegen step. The client infers procedure types from the exported TypeScript router type. Procedures can still have runtime validators.
+The same schema then does what a TypeScript router type can't:
 
-webrpc starts from a schema. One RIDL or JSON file goes through `webrpc-gen` and comes out as typed servers and typed clients. Both tools send JSON over HTTP.
+- **Clients in eight more languages.** Go, Python, Rust, Swift, Kotlin, Dart, C# and JavaScript clients come from the same file, with no change on the TypeScript side.
+- **Zero dependencies in the browser.** The web client is one generated file with no imports.
+- **Errors declared in the schema.** You [declare each error](/docs/schema/errors) once, with your own code, message and HTTP status, and every typed client gets a typed error for it. The JavaScript client throws the error JSON as is.
+- **A contract other teams and repos can consume.** The schema is a file you review. Each team regenerates from it, with no access to the server's code. Coding agents edit the schema and `webrpc-gen` writes the rest.
+- **Reproducible builds.** The built-in generators ship inside `webrpc-gen`, so one pinned version gives the same output on every machine.
 
-The tRPC docs draw the same line, in [Further reading](https://github.com/trpc/trpc/blob/main/www/v11/docs/further-reading.md):
+tRPC takes another route to typed calls. Its client imports the type of the server's router, so both ends have to be TypeScript and build together. The tRPC docs say who that fits, in [Further reading](https://github.com/trpc/trpc/blob/main/www/v11/docs/further-reading.md):
 
 > It's designed for monorepos, as you need to export/import the type definitions from/to your server.
 >
 > If you already work in a team where languages are mixed or have third-party consumers over whom you have no control, you should create a language-agnostic GraphQL-API.
 
-webrpc covers that second case with a schema and plain JSON over HTTP.
+webrpc is that language-agnostic API, with plain JSON over HTTP in place of GraphQL. You keep the typed TypeScript experience, and you don't have to rebuild the API when the first Go service or mobile app arrives.
 
 |                         | webrpc                                                                                                                            | tRPC                                                                                                                                              |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,23 +44,16 @@ Three limits on the webrpc side:
 - **Routes and OpenAPI.** A route replaces the method's default `POST` path. The `openapi` target rejects a schema with a route today, so one schema gives you REST routes or an OpenAPI spec, not both.
 - **Targets.** Streaming and routes are not in every generator. The JavaScript, Swift, Kotlin and Dart targets have neither today.
 
-## Pick webrpc when
+## Coming from tRPC
 
-- Not every side is TypeScript. A Go or Rust server, a web app, and Swift or Kotlin mobile apps all call the same API. tRPC's client and server are TypeScript. Other languages reach a tRPC server through its alpha OpenAPI output or hand-written HTTP calls.
-- Clients live in other repos or belong to other teams. Each one regenerates from the schema, with no access to the server's code.
-- The contract should be a file you review. Coding agents edit the schema and `webrpc-gen` writes the rest.
-- Errors should mean the same thing in every language. You [declare each error](/docs/schema/errors) once, with your own code, message and HTTP status, and every typed client gets a typed error for it. The JavaScript client throws the error JSON as is. tRPC has 21 fixed codes, and its typed error shapes exist only in TypeScript.
-- You want **zero dependencies in the browser**: the web client is one generated file with no imports.
-- You want reproducible builds. The built-in generators ship inside `webrpc-gen`, so one pinned version gives the same output on every machine.
+These are the differences you will notice. Each one is a fact about how the two tools work.
 
-## Pick tRPC when
-
-- The server and every client are TypeScript, ideally in one monorepo.
-- You want no separate IDL and no client code-generation step. Change a procedure and the client's types follow.
-- You want built-in React and TanStack Query hooks. The webrpc TypeScript client generates typed `queryKey` helpers for TanStack Query and SWR, but not hooks.
-- You want input validation with value rules, from [Zod or another validator](https://trpc.io/docs/server/validators). RIDL has types, but no rules such as min, max or format.
-- You want queries that use `GET` by default and are eligible for HTTP caching.
-- You want [subscriptions](https://trpc.io/docs/server/subscriptions) with reconnect built in. SSE and WebSocket subscriptions reconnect automatically. With tracked event IDs, either transport lets the handler replay missed events from `lastEventId`.
+- **A schema file.** tRPC infers types from the router. webrpc reads a RIDL or JSON schema, and you run `webrpc-gen` when it changes.
+- **Queries.** tRPC queries use `GET` by default. webrpc uses `POST` by default, and a method can opt into an explicit `GET` [route](/docs/schema/rest-routes).
+- **Streaming.** tRPC has [subscriptions](https://trpc.io/docs/server/subscriptions) over SSE or WebSockets. They reconnect automatically, and with tracked event IDs the handler can replay missed events from `lastEventId`. A webrpc [stream](/docs/schema/streaming) goes from server to client as NDJSON over one HTTP response. The TypeScript client passes a `reconnect` function to your error handler, and it does not replay missed messages.
+- **React.** tRPC has TanStack Query hooks in `@trpc/tanstack-react-query`. The webrpc TypeScript client generates typed `queryKey` helpers for TanStack Query and SWR, and you write the hook call.
+- **Validation.** tRPC procedures take [Zod or another validator](https://trpc.io/docs/server/validators), with value rules. webrpc checks types: the generated TypeScript server checks the types of incoming JSON. Rules such as min, max or format go in your handler.
+- **Errors.** tRPC has 21 fixed error codes, with typed error shapes for TypeScript clients. In webrpc you declare your own errors in the schema.
 
 ## See also
 
