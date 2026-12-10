@@ -11,7 +11,7 @@ OpenAPI describes an HTTP API in YAML or JSON: its paths, parameters and media t
 | On the wire             | JSON over HTTP                                             | Whatever media types the described API uses |
 | Browser calls           | Direct, with `fetch`                                       | Direct                                      |
 | Web client dependencies | None, one generated file                                   | Varies by generator                         |
-| Streaming               | Server to client, over plain HTTP                          | Limited                                     |
+| Streaming               | SSE-style, server to client over plain HTTP                | Limited                                     |
 | Typed errors            | Declared in the schema; methods list theirs with `+ error` | Per response schema                         |
 | REST routes             | Opt in per method, but not in the `openapi` output yet     | Native                                      |
 | Custom codegen          | Go templates, local or Git                                 | Generator templates, varies by generator    |
@@ -31,7 +31,7 @@ The target rejects a schema that has a [REST route](/docs/schema/rest-routes). S
 
 - **Zero dependencies in the browser**: the web client is one generated file, with no HTTP client library to install
 - Errors declared per method
-- Server to client streaming over plain HTTP
+- SSE-style server-to-client streaming over plain HTTP
 
 ## See also
 

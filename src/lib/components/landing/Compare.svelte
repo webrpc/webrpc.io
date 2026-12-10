@@ -12,8 +12,11 @@
 		<p class="m-0 text-body">
 			webrpc is web native. Everything you like about gRPC, minus the binary protocol: schema first,
 			generated servers and clients, streaming, typed errors. webrpc keeps that workflow and speaks
-			plain JSON over HTTP, so a browser calls it with <code class="inline-code">fetch</code>, with
-			no grpc-web proxy and no gateway in between.
+			JSON that matches your schema, over HTTP, so a browser calls it with <code
+				class="inline-code"
+			>
+				fetch
+			</code>, with no grpc-web proxy and no gateway in between.
 			<strong class="font-semibold text-fg">Zero dependencies in the browser:</strong> the generated web
 			client is one file, so drop it into your app and call it. Reach for gRPC when every hop is service
 			to service and you need bidirectional streams or binary throughput.
