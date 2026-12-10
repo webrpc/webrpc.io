@@ -37,8 +37,8 @@
 		</h2>
 		<p class="m-0 text-body">
 			Add <code class="inline-code">stream</code> to a method and the server pushes typed messages with
-			SSE-style streaming over plain HTTP: one long-lived response, JSON messages and keep-alive pings.
-			It passes through the load balancers and CDNs you already have.
+			SSE-style streaming over plain HTTP: one long-lived response, JSON messages and optional keep-alive
+			pings. It passes through the load balancers and CDNs you already have.
 		</p>
 		<CodePanel html={samples['streaming.schema']} />
 	</div>
