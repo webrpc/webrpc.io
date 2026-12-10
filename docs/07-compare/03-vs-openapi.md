@@ -1,24 +1,26 @@
 ---
 title: vs OpenAPI
-description: webrpc and OpenAPI both speak JSON over HTTP. OpenAPI is native for REST routes. webrpc can also emit an OpenAPI spec.
+description: webrpc generates JSON-over-HTTP APIs and can emit an OpenAPI spec for its RPC paths. OpenAPI describes HTTP APIs and their media types, and is native for REST routes.
 ---
 
-OpenAPI describes a REST API in YAML or JSON. webrpc describes an RPC API in RIDL or JSON. Both produce JSON over HTTP, and browsers call both directly.
+OpenAPI describes an HTTP API in YAML or JSON: its paths, parameters and media types. It is a description format, not a wire format. webrpc describes an RPC API in RIDL or JSON and generates JSON over HTTP. Browsers call both kinds of API directly.
 
-|                         | webrpc                             | OpenAPI                                  |
-| ----------------------- | ---------------------------------- | ---------------------------------------- |
-| Schema                  | RIDL or JSON                       | YAML or JSON                             |
-| On the wire             | JSON over HTTP                     | JSON over HTTP                           |
-| Browser calls           | Direct, with `fetch`               | Direct                                   |
-| Web client dependencies | None, one generated file           | Varies by generator                      |
-| Streaming               | Server to client, over plain HTTP  | Limited                                  |
-| Typed errors            | Declared per schema and per method | Per response schema                      |
-| REST routes             | Opt in per method                  | Native                                   |
-| Custom codegen          | Go templates, local or Git         | Generator templates, varies by generator |
+|                         | webrpc                                                 | OpenAPI                                     |
+| ----------------------- | ------------------------------------------------------ | ------------------------------------------- |
+| Schema                  | RIDL or JSON                                           | YAML or JSON                                |
+| On the wire             | JSON over HTTP                                         | Whatever media types the described API uses |
+| Browser calls           | Direct, with `fetch`                                   | Direct                                      |
+| Web client dependencies | None, one generated file                               | Varies by generator                         |
+| Streaming               | Server to client, over plain HTTP                      | Limited                                     |
+| Typed errors            | Declared per schema and per method                     | Per response schema                         |
+| REST routes             | Opt in per method, but not in the `openapi` output yet | Native                                      |
+| Custom codegen          | Go templates, local or Git                             | Generator templates, varies by generator    |
 
 ## OpenAPI output
 
-webrpc has an `openapi` target. It writes an OpenAPI spec from your schema.
+webrpc has an [`openapi` target](/docs/generators/openapi). It writes an OpenAPI 3.0.0 spec for the default RPC paths, `POST {basepath}{Service}/{Method}`.
+
+The target rejects a schema that has a [REST route](/docs/schema/rest-routes). So one schema can't provide both REST routes and an OpenAPI spec today.
 
 ## Pick OpenAPI for
 

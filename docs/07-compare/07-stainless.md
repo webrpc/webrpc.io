@@ -7,25 +7,25 @@ Anthropic announced on 2026-05-18 that it had [acquired Stainless](https://www.a
 
 webrpc fits if you own the server: describe the API in RIDL, keep your URLs with REST routes, and generate the server and the SDKs from it. It does not read OpenAPI.
 
-So webrpc is a different tool, not a drop-in replacement. Stainless read the OpenAPI spec of an API that already existed and wrote client SDKs for it. It did not generate the server. webrpc starts from its own schema and writes both sides. If you can't change the server and need SDKs from an OpenAPI spec, pick a generator that reads OpenAPI.
+So webrpc is a different tool, not a drop-in replacement. Stainless read an OpenAPI spec and wrote client SDKs from it. The server did not have to exist yet, and Stainless did not generate it. webrpc starts from its own schema and writes both sides. If you can't change the server and need SDKs from an OpenAPI spec, pick a generator that reads OpenAPI.
 
-|                         | webrpc                                                                                                  | Stainless, before the wind-down                                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Languages               | Servers: Go, TypeScript, JavaScript, Python, Rust. Clients: those plus Swift, Kotlin, Dart, C#          | Client SDKs only: TypeScript, Python, Go, Java, Kotlin, Ruby, C#, PHP |
-| Schema                  | RIDL or JSON                                                                                            | An OpenAPI spec plus a `stainless.yml` config                         |
-| On the wire             | JSON over HTTP, every RPC call a `POST`                                                                 | Whatever the API in the spec speaks                                   |
-| Browser calls           | Direct, with `fetch`                                                                                    | Direct, the TypeScript SDK used `fetch`                               |
-| Web client dependencies | None, one generated file                                                                                | None by default, shipped as an npm package                            |
-| Streaming               | Server to client, as NDJSON over one HTTP response. Go, TypeScript, Python, Rust; C# client             | Server-sent events in the SDKs                                        |
-| Typed errors            | Declared in the schema with code, message and HTTP status; methods list theirs with `+ error`           | One error class per HTTP status                                       |
-| Validation              | Types from the schema. No value rules such as min, max or format                                        | Typed models from the spec, such as Pydantic in Python                |
-| Schema changes          | Add optional fields freely. Renames break unless `+ json` keeps the old key. No breaking-change checker | Preview builds and breaking-change detection on spec changes          |
-| REST routes             | Opt in per method, such as `+ GET /pets/{id}`. Go, TypeScript, Python, Rust; C# client                  | Native. It followed the routes in your spec                           |
-| OpenAPI                 | [`openapi` target](/docs/generators/openapi): OpenAPI 3.0.0 for the RPC paths                           | It was the input                                                      |
-| Other outputs           | None built in                                                                                           | CLI, MCP server, Terraform provider, docs site                        |
-| Custom codegen          | Go templates, local or Git                                                                              | A config file, plus hand edits kept by a managed merge                |
-| Toolchain               | One binary                                                                                              | A hosted service that needed an account                               |
-| License and cost        | MIT, free, no account, runs offline                                                                     | Proprietary and hosted. You owned the generated SDKs                  |
+|                         | webrpc                                                                                                                            | Stainless, before the wind-down                                              |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Languages               | Servers: Go, TypeScript, JavaScript, Python, Rust. Clients: those plus Swift, Kotlin, Dart, C#                                    | Client SDKs only: TypeScript, Python, Go, Java, Kotlin, Ruby, C#, PHP        |
+| Schema                  | RIDL or JSON                                                                                                                      | An OpenAPI spec plus a `stainless.yml` config                                |
+| On the wire             | JSON over HTTP, `POST` by default                                                                                                 | Whatever the API in the spec speaks                                          |
+| Browser calls           | Direct, with `fetch`                                                                                                              | Direct, the TypeScript SDK used `fetch`                                      |
+| Web client dependencies | None, one generated file                                                                                                          | None by default, shipped as an npm package                                   |
+| Streaming               | Server to client, as NDJSON over one HTTP response. Go, TypeScript, Python, Rust; C# client                                       | Server-sent events in the SDKs                                               |
+| Typed errors            | Declared in the schema with code, message and HTTP status. Methods list theirs with `+ error`; clients don't narrow by method yet | Classes for common 4xx statuses, one shared 5xx class and a generic fallback |
+| Validation              | Types from the schema. No value rules such as min, max or format                                                                  | Typed models from the spec, such as Pydantic in Python                       |
+| Schema changes          | Add optional fields freely. Renames break unless `+ json` keeps the old key. No breaking-change checker                           | Preview builds and breaking-change detection on spec changes                 |
+| REST routes             | Opt in per method, such as `+ GET /pets/{id}`. Go, TypeScript, Python, Rust; C# client                                            | Native. It followed the routes in your spec                                  |
+| OpenAPI                 | [`openapi` target](/docs/generators/openapi): OpenAPI 3.0.0 for the RPC paths                                                     | It was the input                                                             |
+| Other outputs           | None built in                                                                                                                     | CLI, MCP server, Terraform provider, docs site                               |
+| Custom codegen          | Go templates, local or Git                                                                                                        | A config file, plus hand edits kept by a managed merge                       |
+| Toolchain               | One binary                                                                                                                        | A hosted service that needed an account                                      |
+| License and cost        | MIT, free, no account, runs offline                                                                                               | Proprietary and hosted. You owned the generated SDKs                         |
 
 ## Who needs to act
 
@@ -36,7 +36,7 @@ So webrpc is a different tool, not a drop-in replacement. Stainless read the Ope
 
 webrpc reads RIDL or its own JSON schema. It has no OpenAPI import, so you translate the spec:
 
-- Each operation becomes a method with a [REST route](/docs/schema/rest-routes). The route keeps your verb and path, binds path and query parameters to request fields, and sets the success code.
+- Each operation becomes a method with a [REST route](/docs/schema/rest-routes). The route keeps your verb and path, and sets the success code. Path parameters bind to request fields. `GET` and `DELETE` send the other fields as query parameters, and body verbs such as `POST` send them in the JSON body. A legacy call that mixes the two, such as `POST /users?notify=true`, is not reproduced. Keep an adapter for it, or change the server.
 - Each schema object becomes a [struct or enum](/docs/schema/structs-and-enums).
 - Each error becomes an [`error` line](/docs/schema/errors) with your own code, message and HTTP status.
 
@@ -83,8 +83,15 @@ The client reads the response body as a bare `User`, such as `{"id": 42, "name":
 
 Two things to check on that server:
 
-- **Errors.** The client turns an error into its typed class only when the body is the [webrpc error JSON](/docs/schema/errors#on-the-wire), with `error`, `code`, `msg` and `status`. Any other error body arrives as a generic `WebrpcEndpoint` error. Return the webrpc shape from the server, or map your errors in an adapter.
-- **CORS.** The client sends a `Webrpc` header with every call. For browser calls from another origin, allow that header.
+- **Errors.** The TypeScript client picks the error class by the numeric `code` in a JSON error body:
+  - A code that matches a declared error gives that error's class. The client does not check the rest of the body.
+  - An unknown numeric code gives the base `WebrpcError`.
+  - JSON with no numeric code, or with code `0`, gives `WebrpcEndpointError`.
+  - A body that is not JSON, such as an HTML 502 from a gateway, gives `WebrpcBadResponseError`.
+
+  Return the full [webrpc error JSON](/docs/schema/errors#on-the-wire) from the server, or map legacy errors in an adapter. Check that your API's own numeric `code` values don't collide with the codes you declare, and test non-JSON gateway responses too.
+
+- **CORS.** The client sends a `Webrpc` header with every call. For browser calls from another origin, allow that header. If you can't change the server's CORS settings, generate the client with `-webrpcHeader=false`.
 
 ## Keep the public SDK separate
 
@@ -95,7 +102,7 @@ Your users call the SDK you published. They don't call webrpc. Keep that surface
 
 ## Cut over when
 
-- Every endpoint your SDK covers has a RIDL method with the same verb and path.
+- Every endpoint your SDK covers has a RIDL method with the same verb and path, and its parameters travel where the old API expects them: in the path, the query string or the JSON body.
 - The old SDK's fixtures pass against the new client.
 - Your server returns webrpc error JSON, or your adapter maps each error.
 - You have replaced what the Stainless SDK did for you. See the list below.
@@ -113,7 +120,7 @@ Stainless SDKs retried failed calls, paged through lists and read server-sent ev
 
 - Retries with backoff. The TypeScript client takes any `fetch`, and the Python client takes a `Transport`, so a wrapper can retry.
 - Pagination helpers.
-- Idempotency keys.
+- Idempotency keys. Retry a write only when the service implements idempotency, and send the same key on every attempt.
 - Packaging and publishing. `webrpc-gen` writes one source file per target. The npm or PyPI package around it, and its release process, are yours.
 - Reference docs.
 - A CLI and an MCP server.
@@ -122,7 +129,7 @@ Stainless SDKs retried failed calls, paged through lists and read server-sent ev
 
 - No hosted service that can be switched off. `webrpc-gen` is MIT licensed, one binary, needs no account and runs offline.
 - A pinned generator. The built-in generators ship inside the binary, so one version gives the same output on every machine.
-- The server and the clients from one schema, so they never disagree.
+- The server and the clients from one schema. Generating both from the same schema revision keeps client and handler signatures aligned. Deployed versions and any hand-written adapter still need testing.
 - Errors typed by what went wrong, not only by HTTP status.
 - Your own templates. A generator is a [Go template](/docs/write-your-own/template-basics), loaded from a folder or a pinned Git tag, so your SDKs can follow your house style.
 
