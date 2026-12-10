@@ -34,4 +34,5 @@ webrpc has an `openapi` target. It writes an OpenAPI spec from your schema.
 ## See also
 
 - [vs gRPC](/docs/compare/vs-grpc)
+- [vs Stainless](/docs/compare/vs-stainless)
 - [vs hand-written](/docs/compare/vs-hand-written)

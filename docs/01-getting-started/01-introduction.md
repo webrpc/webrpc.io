@@ -54,3 +54,4 @@ Running `webrpc-gen` on this file gives you typed `User` and `Example` code in y
 - [Follow the quick start](/docs/getting-started/quick-start) to generate a server and a client.
 - [Browse the examples](/docs/getting-started/examples).
 - [Pick a generator](/docs/generators/go) for your language.
+- Compare webrpc with [tRPC](/docs/compare/vs-trpc), [Connect RPC](/docs/compare/vs-connectrpc) and [Stainless](/docs/compare/vs-stainless).
