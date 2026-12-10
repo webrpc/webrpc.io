@@ -1,25 +1,21 @@
 ---
 title: vs tRPC
-description: webrpc gives a TypeScript server and client the same end-to-end types as tRPC, from one schema. The same schema also generates clients in eight more languages, with zero dependencies in the browser.
+description: webrpc gives a TypeScript server and client the same end-to-end types as tRPC, from one schema. The same schema also generates clients for many languages and platforms, with zero dependencies in the browser.
 ---
 
-webrpc gives a TypeScript server and a TypeScript client the same end-to-end types that tRPC is known for. Both sides are generated from one schema, so a changed method shows up as a compile error in the server and in the client.
+webrpc gives a TypeScript server and a TypeScript client the same end-to-end types that tRPC is known for, with **zero dependencies** in the browser. Both sides are generated from one schema, so a changed method shows up as a compile error in the server and in the client.
 
 The same schema then does what a TypeScript router type can't:
 
-- **Clients in eight more languages.** Go, Python, Rust, Swift, Kotlin, Dart, C# and JavaScript clients come from the same file, with no change on the TypeScript side.
-- **Zero dependencies in the browser.** The web client is one generated file with no imports.
+- **Zero dependencies.** The generated TypeScript or JavaScript client is the whole client: one file with no imports. There is no runtime package to install and nothing extra in your bundle. A tRPC web client needs `@trpc/client`, with `@trpc/server` as a peer dependency, plus the server's router type. Outside the browser, Go and Python use only the standard library, Swift uses only Foundation, and C# needs no package on .NET 6 or later. Rust, Kotlin and Dart use a few common libraries, such as serde, kotlinx.serialization and `http`.
+- **Many languages and platforms.** webrpc generates clients for many languages and platforms, from web and desktop to mobile and server, all from a single schema. Nothing changes on the TypeScript side.
 - **Errors declared in the schema.** You [declare each error](/docs/schema/errors) once, with your own code, message and HTTP status, and every typed client gets a typed error for it. The JavaScript client throws the error JSON as is.
 - **A contract other teams and repos can consume.** The schema is a file you review. Each team regenerates from it, with no access to the server's code. Coding agents edit the schema and `webrpc-gen` writes the rest.
 - **Reproducible builds.** The built-in generators ship inside `webrpc-gen`, so one pinned version gives the same output on every machine.
 
-tRPC takes another route to typed calls. Its client imports the type of the server's router, so both ends have to be TypeScript and build together. The tRPC docs say who that fits, in [Further reading](https://github.com/trpc/trpc/blob/main/www/v11/docs/further-reading.md):
+tRPC is built for one case: a TypeScript server with TypeScript clients. Its server runs only in TypeScript, and its typed client needs the TypeScript type of the server's router. A client in any other language gets no generated code from tRPC. You write its calls by hand against the [HTTP RPC specification](https://trpc.io/docs/rpc), or you export an [OpenAPI spec](https://trpc.io/docs/openapi), a feature still in alpha, and run another generator on it.
 
-> It's designed for monorepos, as you need to export/import the type definitions from/to your server.
->
-> If you already work in a team where languages are mixed or have third-party consumers over whom you have no control, you should create a language-agnostic GraphQL-API.
-
-webrpc is that language-agnostic API, with plain JSON over HTTP in place of GraphQL. You keep the typed TypeScript experience, and you don't have to rebuild the API when the first Go service or mobile app arrives.
+That limits your architecture, and it fits the AI era poorly. Teams and their coding agents now build clients and apps in many languages. webrpc gives each of them a typed client from the same schema. You keep the typed TypeScript experience, and you don't have to rebuild the API when the first Go service or mobile app arrives.
 
 |                         | webrpc                                                                                                                            | tRPC                                                                                                                                              |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +46,7 @@ These are the differences you will notice. Each one is a fact about how the two 
 
 - **A schema file.** tRPC infers types from the router. webrpc reads a RIDL or JSON schema, and you run `webrpc-gen` when it changes.
 - **Queries.** tRPC queries use `GET` by default. webrpc uses `POST` by default, and a method can opt into an explicit `GET` [route](/docs/schema/rest-routes).
-- **Streaming.** tRPC has [subscriptions](https://trpc.io/docs/server/subscriptions) over SSE or WebSockets. They reconnect automatically, and with tracked event IDs the handler can replay missed events from `lastEventId`. A webrpc [stream](/docs/schema/streaming) goes from server to client as NDJSON over one HTTP response. The TypeScript client passes a `reconnect` function to your error handler, and it does not replay missed messages.
+- **Streaming.** tRPC has [subscriptions](https://trpc.io/docs/server/subscriptions) over SSE or WebSockets. They reconnect automatically, and with tracked event IDs the handler can replay missed events from `lastEventId`. A webrpc [stream](/docs/schema/streaming) goes from server to client as NDJSON over one HTTP response.
 - **React.** tRPC has TanStack Query hooks in `@trpc/tanstack-react-query`. The webrpc TypeScript client generates typed `queryKey` helpers for TanStack Query and SWR, and you write the hook call.
 - **Validation.** tRPC procedures take [Zod or another validator](https://trpc.io/docs/server/validators), with value rules. webrpc checks types: the generated TypeScript server checks the types of incoming JSON. Rules such as min, max or format go in your handler.
 - **Errors.** tRPC has 21 fixed error codes, with typed error shapes for TypeScript clients. In webrpc you declare your own errors in the schema.
@@ -63,4 +59,4 @@ These are the differences you will notice. Each one is a fact about how the two 
 
 ## Verified against
 
-Checked 2026-12 against [webrpc v0.58.1](https://github.com/webrpc/webrpc/releases/tag/v0.58.1) and tRPC v11.36.9. The tRPC sources are its own docs: [Further reading](https://github.com/trpc/trpc/blob/main/www/v11/docs/further-reading.md), [FAQ](https://trpc.io/docs/faq), [HTTP RPC specification](https://trpc.io/docs/rpc), [Caching](https://trpc.io/docs/server/caching), [Subscriptions](https://trpc.io/docs/server/subscriptions), [Error handling](https://trpc.io/docs/server/error-handling), [Error formatting](https://trpc.io/docs/server/error-formatting), [Validators](https://trpc.io/docs/server/validators) and [OpenAPI (alpha)](https://trpc.io/docs/openapi). REST routes come from the third-party [trpc-to-openapi](https://github.com/mcampa/trpc-to-openapi).
+Checked 2026-12 against [webrpc v0.58.1](https://github.com/webrpc/webrpc/releases/tag/v0.58.1) and tRPC v11.36.9. The tRPC sources are its own docs: [FAQ](https://trpc.io/docs/faq), [HTTP RPC specification](https://trpc.io/docs/rpc), [Caching](https://trpc.io/docs/server/caching), [Subscriptions](https://trpc.io/docs/server/subscriptions), [Error handling](https://trpc.io/docs/server/error-handling), [Error formatting](https://trpc.io/docs/server/error-formatting), [Validators](https://trpc.io/docs/server/validators) and [OpenAPI (alpha)](https://trpc.io/docs/openapi). REST routes come from the third-party [trpc-to-openapi](https://github.com/mcampa/trpc-to-openapi).

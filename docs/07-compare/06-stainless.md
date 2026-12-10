@@ -6,12 +6,12 @@ description: Anthropic acquired Stainless, and its hosted SDK generator is windi
 
 Anthropic announced on 2026-05-18 that it had [acquired Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless). On the same day, [Stainless said](https://www.stainless.com/blog/stainless-is-joining-anthropic/) it would wind down "all hosted Stainless products, including our SDK generator", and that "new signups, projects, and SDKs will not be available". Customers keep what they generated: "you own the SDKs you've generated to date, and have full rights to modify and extend them however you wish."
 
-webrpc is a better home for the next version of your API and its SDKs:
+webrpc is a better home for the next version of your API and its SDKs, with **zero dependencies** in the browser:
 
 - **An open-source toolchain you own.** `webrpc-gen` is MIT licensed, one binary, needs no account and runs offline. There is no hosted service that can be shut down.
 - **Servers and clients, not just SDKs.** Both come from one schema. Generating them from the same schema revision keeps client and handler signatures aligned. Deployed versions and any hand-written adapter still need testing.
-- **SDKs in nine languages.** Go, TypeScript, JavaScript, Python, Rust, Swift, Kotlin, Dart and C#. Five of them support REST routes today. See the limits below.
-- **Zero dependencies in the browser.** The web client is one generated file with no imports.
+- **Many languages and platforms.** webrpc generates SDKs for many languages and platforms, from web and desktop to mobile and server, all from a single schema. Not every target supports REST routes yet; see the limits below.
+- **Zero dependencies.** The generated TypeScript or JavaScript client is the complete client: one file with no imports, and no runtime package to install. Outside the browser, Go and Python use only the standard library, Swift uses only Foundation, and C# needs no package on .NET 6 or later. Rust, Kotlin and Dart use a few common libraries, such as serde, kotlinx.serialization and `http`.
 - **Errors declared in the schema.** Errors are typed by what went wrong, not only by HTTP status.
 - **Your own templates.** A generator is a [Go template](/docs/write-your-own/template-basics), loaded from a folder or a pinned Git tag, so your SDKs can follow your house style.
 - **A pinned generator.** The built-in generators ship inside the binary, so one version gives the same output on every machine.
