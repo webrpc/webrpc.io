@@ -83,11 +83,12 @@ The client reads the response body as a bare `User`, such as `{"id": 42, "name":
 
 Two things to check on that server:
 
-- **Errors.** The TypeScript client picks the error class by the numeric `code` in a JSON error body:
+- **Errors.** For a non-2xx response with a JSON object body, the TypeScript client picks the error class by its numeric `code`:
   - A code that matches a declared error gives that error's class. The client does not check the rest of the body.
   - An unknown numeric code gives the base `WebrpcError`.
   - A JSON object with no numeric code, or with code `0`, gives `WebrpcEndpointError`.
-  - A body that is not JSON, such as an HTML 502 from a gateway, gives `WebrpcBadResponseError`.
+
+  A body that is not JSON, such as an HTML 502 from a gateway, gives `WebrpcBadResponseError`. An error object sent with HTTP 200 is decoded as a success.
 
   Return the full [webrpc error JSON](/docs/schema/errors#on-the-wire) from the server, or map legacy errors in an adapter. Check that your API's own numeric `code` values don't collide with the codes you declare, and test non-JSON gateway responses too.
 
