@@ -1,32 +1,137 @@
 ---
-title: vs Stainless
-description: Stainless generates client SDKs from an OpenAPI spec as a hosted product. webrpc is an open-source toolchain that generates servers, clients and an OpenAPI spec from one schema.
+title: Alternative to Stainless
+description: Anthropic acquired Stainless, and its hosted SDK generator is winding down. webrpc is an open-source alternative if you own the server. It does not read OpenAPI.
 ---
 
-Stainless generates client SDKs from an OpenAPI spec, as a hosted product. webrpc starts from a RIDL or JSON schema and generates the server, the clients and the OpenAPI spec. It is open source, in production since 2019, and runs on your machine and in CI.
+Anthropic announced on 2026-05-18 that it had [acquired Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless). On the same day, [Stainless said](https://www.stainless.com/blog/stainless-is-joining-anthropic/) it would wind down "all hosted Stainless products, including our SDK generator", and that "new signups, projects, and SDKs will not be available". Customers keep what they generated: "you own the SDKs you've generated to date, and have full rights to modify and extend them however you wish."
 
-The two start from different places. Stainless takes an OpenAPI spec for an API that already exists and produces SDKs for its users. It does not generate the server.
+webrpc fits if you own the server: describe the API in RIDL, keep your URLs with REST routes, and generate the server and the SDKs from it. It does not read OpenAPI.
 
-|             | webrpc                                     | Stainless                           |
-| ----------- | ------------------------------------------ | ----------------------------------- |
-| Runs        | Locally and in CI, one binary              | Hosted product                      |
-| Input       | RIDL or JSON schema                        | OpenAPI spec                        |
-| Generates   | Typed servers, typed clients, OpenAPI spec | Client SDKs                         |
-| On the wire | JSON over HTTP                             | Whatever the API in the spec speaks |
+So webrpc is a different tool, not a drop-in replacement. Stainless read the OpenAPI spec of an API that already existed and wrote client SDKs for it. It did not generate the server. webrpc starts from its own schema and writes both sides. If you can't change the server and need SDKs from an OpenAPI spec, pick a generator that reads OpenAPI.
 
-## Pick webrpc when
+|                         | webrpc                                                                                                  | Stainless, before the wind-down                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Languages               | Servers: Go, TypeScript, JavaScript, Python, Rust. Clients: those plus Swift, Kotlin, Dart, C#          | Client SDKs only: TypeScript, Python, Go, Java, Kotlin, Ruby, C#, PHP |
+| Schema                  | RIDL or JSON                                                                                            | An OpenAPI spec plus a `stainless.yml` config                         |
+| On the wire             | JSON over HTTP, every RPC call a `POST`                                                                 | Whatever the API in the spec speaks                                   |
+| Browser calls           | Direct, with `fetch`                                                                                    | Direct, the TypeScript SDK used `fetch`                               |
+| Web client dependencies | None, one generated file                                                                                | None by default, shipped as an npm package                            |
+| Streaming               | Server to client, as NDJSON over one HTTP response. Go, TypeScript, Python, Rust; C# client             | Server-sent events in the SDKs                                        |
+| Typed errors            | Declared in the schema with code, message and HTTP status; methods list theirs with `+ error`           | One error class per HTTP status                                       |
+| Validation              | Types from the schema. No value rules such as min, max or format                                        | Typed models from the spec, such as Pydantic in Python                |
+| Schema changes          | Add optional fields freely. Renames break unless `+ json` keeps the old key. No breaking-change checker | Preview builds and breaking-change detection on spec changes          |
+| REST routes             | Opt in per method, such as `+ GET /pets/{id}`. Go, TypeScript, Python, Rust; C# client                  | Native. It followed the routes in your spec                           |
+| OpenAPI                 | [`openapi` target](/docs/generators/openapi): OpenAPI 3.0.0 for the RPC paths                           | It was the input                                                      |
+| Other outputs           | None built in                                                                                           | CLI, MCP server, Terraform provider, docs site                        |
+| Custom codegen          | Go templates, local or Git                                                                              | A config file, plus hand edits kept by a managed merge                |
+| Toolchain               | One binary                                                                                              | A hosted service that needed an account                               |
+| License and cost        | MIT, free, no account, runs offline                                                                     | Proprietary and hosted. You owned the generated SDKs                  |
 
-- You are designing the API and want the server and every client from one schema, so they never disagree.
-- You want a codegen step you own: one binary, no account, and [a pinned generator version](/docs/write-your-own/local-and-git-targets) for identical output.
-- You need an OpenAPI spec for other tools. The [`openapi` target](/docs/generators/openapi) writes it from the same schema.
+## Who needs to act
 
-## Pick Stainless when
+- **You call an API through an SDK that Stainless generated.** You don't need to do anything. The released package keeps working, and its publisher owns the code.
+- **You published SDKs with Stainless.** Your released SDKs keep working too. You need a new way to build the next version. With webrpc you move one endpoint at a time, and the old SDK keeps serving the rest.
 
-- The API already exists as REST routes described in OpenAPI, and you only need SDKs for its users.
-- You want SDK generation as a hosted product rather than a tool you run.
+## What you move
+
+webrpc reads RIDL or its own JSON schema. It has no OpenAPI import, so you translate the spec:
+
+- Each operation becomes a method with a [REST route](/docs/schema/rest-routes). The route keeps your verb and path, binds path and query parameters to request fields, and sets the success code.
+- Each schema object becomes a [struct or enum](/docs/schema/structs-and-enums).
+- Each error becomes an [`error` line](/docs/schema/errors) with your own code, message and HTTP status.
+
+You can do this by hand, or hand it to a coding agent. `webrpc-gen -skill` prints a guide to RIDL that the [agent can follow](/docs/getting-started/agent-skill).
+
+## One working call
+
+This schema describes one endpoint of an API that already exists:
+
+```ridl title="users.ridl"
+webrpc = v1
+
+name = users
+version = v1.0.0
+basepath = /v1
+
+struct Lookup
+  - id: uint64
+
+struct User
+  - id: uint64
+  - name: string
+
+service Users
+  - GetUser(Lookup) => (User)
+    + GET /users/{id}
+```
+
+Generate the TypeScript client and call the server you already run:
+
+```sh title="terminal"
+webrpc-gen -schema=users.ridl -target=typescript -client -out=./users.gen.ts
+```
+
+```ts title="client.ts"
+import { Users } from './users.gen';
+
+const api = new Users('https://api.example.com', fetch);
+const user = await api.getUser({ id: 42 });
+// GET https://api.example.com/v1/users/42
+```
+
+The client reads the response body as a bare `User`, such as `{"id": 42, "name": "Ada"}`. A hand-written server that answers this way needs no change for this call.
+
+Two things to check on that server:
+
+- **Errors.** The client turns an error into its typed class only when the body is the [webrpc error JSON](/docs/schema/errors#on-the-wire), with `error`, `code`, `msg` and `status`. Any other error body arrives as a generic `WebrpcEndpoint` error. Return the webrpc shape from the server, or map your errors in an adapter.
+- **CORS.** The client sends a `Webrpc` header with every call. For browser calls from another origin, allow that header.
+
+## Keep the public SDK separate
+
+Your users call the SDK you published. They don't call webrpc. Keep that surface stable while you swap what is underneath.
+
+- Put the generated client behind a facade. Your package keeps its class and method names, and calls the webrpc client inside. Or ship the webrpc client as a new major version.
+- Run the old SDK's test fixtures against the new one before each release. The same calls should send the same requests and return the same results.
+
+## Cut over when
+
+- Every endpoint your SDK covers has a RIDL method with the same verb and path.
+- The old SDK's fixtures pass against the new client.
+- Your server returns webrpc error JSON, or your adapter maps each error.
+- You have replaced what the Stainless SDK did for you. See the list below.
+
+The limits today:
+
+- A method with a route can't stream and can't use the `file` type.
+- Routes work in the Go, TypeScript, Python and Rust targets, and in the C# client. The JavaScript, Kotlin, Swift and Dart targets reject a schema with a route.
+- The `openapi` target also rejects a schema with a route. You can't feed an OpenAPI docs tool from a routed schema yet.
+- There is no Java, Ruby or PHP target.
+
+## What you build yourself
+
+Stainless SDKs retried failed calls, paged through lists and read server-sent events. webrpc clients are thin. You add:
+
+- Retries with backoff. The TypeScript client takes any `fetch`, and the Python client takes a `Transport`, so a wrapper can retry.
+- Pagination helpers.
+- Idempotency keys.
+- Packaging and publishing. `webrpc-gen` writes one source file per target. The npm or PyPI package around it, and its release process, are yours.
+- Reference docs.
+- A CLI and an MCP server.
+
+## What you gain
+
+- No hosted service that can be switched off. `webrpc-gen` is MIT licensed, one binary, needs no account and runs offline.
+- A pinned generator. The built-in generators ship inside the binary, so one version gives the same output on every machine.
+- The server and the clients from one schema, so they never disagree.
+- Errors typed by what went wrong, not only by HTTP status.
+- Your own templates. A generator is a [Go template](/docs/write-your-own/template-basics), loaded from a folder or a pinned Git tag, so your SDKs can follow your house style.
 
 ## See also
 
 - [vs OpenAPI](/docs/compare/vs-openapi)
 - [vs tRPC](/docs/compare/trpc)
 - [vs Connect RPC](/docs/compare/connectrpc)
+
+## Verified against
+
+Checked 2026-12 against [webrpc v0.58.1](https://github.com/webrpc/webrpc/releases/tag/v0.58.1). The Stainless sources are its own posts and the SDKs it generated: [Stainless is joining Anthropic](https://www.stainless.com/blog/stainless-is-joining-anthropic/), [Anthropic acquires Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless), the [launch post](https://www.stainless.com/blog/announcing-the-stainless-sdk-generator/), the [2025 recap](https://www.stainless.com/blog/stainless-in-2025-building-the-api-platform-we-always-wanted/), [Build vs buy](https://www.stainless.com/blog/build-vs-buy-sdks/), the [preview builds post](https://www.stainless.com/blog/ship-api-changes-without-breaking-sdks-preview-builds-show-you-exactly-what-will-happen/), the [custom code changelog](https://www.stainless.com/changelog/semantic-custom-code-conflict-resolution/), the [CLI](https://www.stainless.com/blog/stainless-cli-generator-your-api-now-with---help/), [MCP](https://www.stainless.com/blog/generate-mcp-servers-from-openapi-specs/), [Terraform](https://www.stainless.com/changelog/terraform-provider-general-availability/) and [docs](https://www.stainless.com/blog/stainless-docs-public-beta/) announcements, and the READMEs of [cloudflare-typescript](https://github.com/cloudflare/cloudflare-typescript), [openai-python](https://github.com/openai/openai-python) and the archived [upload-openapi-spec-action](https://github.com/stainless-api/upload-openapi-spec-action).
