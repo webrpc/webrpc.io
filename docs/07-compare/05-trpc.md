@@ -56,7 +56,7 @@ Three limits on the webrpc side:
 - You want built-in React and TanStack Query hooks. The webrpc TypeScript client generates typed `queryKey` helpers for TanStack Query and SWR, but not hooks.
 - You want input validation with value rules, from [Zod or another validator](https://trpc.io/docs/server/validators). RIDL has types, but no rules such as min, max or format.
 - You want queries that use `GET` by default and are eligible for HTTP caching.
-- You want [subscriptions](https://trpc.io/docs/server/subscriptions) over SSE or WebSockets that reconnect on their own. With SSE, a handler that yields tracked IDs can replay missed events from `lastEventId`. A WebSocket reconnect does not replay.
+- You want [subscriptions](https://trpc.io/docs/server/subscriptions) with reconnect built in. SSE and WebSocket subscriptions reconnect automatically. With tracked event IDs, either transport lets the handler replay missed events from `lastEventId`.
 
 ## See also
 

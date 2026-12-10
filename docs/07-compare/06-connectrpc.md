@@ -1,11 +1,11 @@
 ---
 title: vs Connect RPC
-description: webrpc and Connect RPC both generate typed servers and clients from a schema. Connect uses Protobuf, speaks gRPC and has every stream type. webrpc uses RIDL, JSON for every RPC payload and one binary.
+description: webrpc and Connect RPC both generate typed servers and clients from a schema. Connect uses Protobuf, speaks gRPC and has every stream type. webrpc uses RIDL, JSON for every structured RPC payload and one binary.
 ---
 
 Connect RPC is the closest tool to webrpc. Both start from a schema, both generate servers and clients in several languages, and a browser calls both without a proxy.
 
-Pick Connect when you want Protobuf, gRPC compatibility, or client and bidirectional streams. Pick webrpc when you want JSON as the only encoding for RPC payloads, errors declared in the schema, your own URLs, and one binary in place of a Protobuf toolchain.
+Pick Connect when you want Protobuf, gRPC compatibility, or client and bidirectional streams. Pick webrpc when you want JSON for structured messages, multipart for file uploads and raw bytes for downloads, errors declared in the schema, your own URLs, and one binary in place of a Protobuf toolchain.
 
 Connect RPC is a family of libraries started by Buf, and a [CNCF Sandbox project](https://www.cncf.io/projects/connect-rpc/) since 2024. You write a Protobuf schema and generate code with Buf or `protoc` plugins. One Connect server speaks the Connect protocol, gRPC and gRPC-Web.
 
