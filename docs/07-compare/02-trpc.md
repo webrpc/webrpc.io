@@ -61,7 +61,7 @@ Three limits on the webrpc side:
 ## See also
 
 - [vs Connect RPC](/docs/compare/connectrpc)
-- [Alternative to Stainless](/docs/compare/stainless)
+- [vs Stainless](/docs/compare/stainless)
 - [vs hand-written](/docs/compare/vs-hand-written)
 
 ## Verified against

@@ -35,7 +35,7 @@ The main differences are the schema, the streaming support, and the toolchain.
 ## See also
 
 - [vs gRPC](/docs/compare/vs-grpc)
+- [vs tRPC](/docs/compare/trpc)
 - [vs Connect RPC](/docs/compare/connectrpc)
 - [vs OpenAPI](/docs/compare/vs-openapi)
-- [vs tRPC](/docs/compare/trpc)
-- [Alternative to Stainless](/docs/compare/stainless)
+- [vs Stainless](/docs/compare/stainless)

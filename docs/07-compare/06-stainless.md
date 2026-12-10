@@ -1,5 +1,6 @@
 ---
 title: Alternative to Stainless
+navTitle: vs Stainless
 description: Anthropic acquired Stainless, and its hosted SDK generator is winding down. webrpc is an open-source alternative if you own the server. It does not read OpenAPI.
 ---
 
@@ -136,9 +137,9 @@ Stainless SDKs retried failed calls, paged through lists and read server-sent ev
 
 ## See also
 
-- [vs OpenAPI](/docs/compare/vs-openapi)
 - [vs tRPC](/docs/compare/trpc)
 - [vs Connect RPC](/docs/compare/connectrpc)
+- [vs OpenAPI](/docs/compare/vs-openapi)
 
 ## Verified against
 

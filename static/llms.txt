@@ -38,12 +38,12 @@ webrpc is not a hosted API platform, an API gateway or a binary protocol like gR
 
 How webrpc compares with tRPC, Connect RPC, Stainless and other ways to build an API.
 
+- [webrpc vs gRPC](https://webrpc.io/docs/compare/vs-grpc): webrpc uses the gRPC workflow with plain JSON over HTTP. gRPC uses binary Protobuf over HTTP/2.
 - [webrpc vs tRPC](https://webrpc.io/docs/compare/trpc): webrpc generates typed servers in five languages and clients in nine from one schema. tRPC shares types between a TypeScript server and TypeScript clients with no schema or codegen, uses GET for queries by default, and has subscriptions that reconnect automatically and React hooks that webrpc lacks.
 - [webrpc vs Connect RPC](https://webrpc.io/docs/compare/connectrpc): Both generate servers and clients in several languages from a schema. Connect RPC uses Protobuf, speaks gRPC and gRPC-Web, and has client and bidirectional streams, opt-in GET and `buf breaking`. webrpc uses RIDL, JSON for every structured RPC payload, errors declared in the schema, opt-in REST routes and one binary; it streams server to client only.
-- [webrpc as an alternative to Stainless](https://webrpc.io/docs/compare/stainless): Anthropic acquired Stainless in May 2026, and its hosted SDK generator is winding down. webrpc is an open-source alternative if you own the server: it generates the server and the clients from a RIDL schema. It does not read OpenAPI, and has no built-in retries or pagination.
-- [webrpc vs gRPC](https://webrpc.io/docs/compare/vs-grpc): webrpc uses the gRPC workflow with plain JSON over HTTP. gRPC uses binary Protobuf over HTTP/2.
-- [webrpc vs Twirp](https://webrpc.io/docs/compare/vs-twirp): webrpc follows the same design as Twirp, with a RIDL schema and a single-binary toolchain.
 - [webrpc vs OpenAPI](https://webrpc.io/docs/compare/vs-openapi): webrpc generates JSON-over-HTTP APIs and can emit an OpenAPI 3.0.0 spec for its default RPC paths, but not yet for a schema with REST routes. OpenAPI describes HTTP APIs and their media types, and is native for REST routes.
+- [webrpc vs Twirp](https://webrpc.io/docs/compare/vs-twirp): webrpc follows the same design as Twirp, with a RIDL schema and a single-binary toolchain.
+- [webrpc as an alternative to Stainless](https://webrpc.io/docs/compare/stainless): Anthropic acquired Stainless in May 2026, and its hosted SDK generator is winding down. webrpc is an open-source alternative if you own the server: it generates the server and the clients from a RIDL schema. It does not read OpenAPI, and has no built-in retries or pagination.
 - [webrpc vs hand-written](https://webrpc.io/docs/compare/vs-hand-written): A schema and generated code compared with servers and clients you write by hand.
 
 ## Docs: Getting started

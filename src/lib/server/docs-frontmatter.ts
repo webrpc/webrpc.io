@@ -1,7 +1,7 @@
 import { parse } from 'yaml';
 import type { DocFrontmatter } from '#lib/docs/types.ts';
 
-const FIELDS = new Set(['title', 'description']);
+const FIELDS = new Set(['title', 'description', 'navTitle']);
 
 export function parseDocFrontmatter(source: string, file: string): DocFrontmatter {
 	let data: unknown;
@@ -27,7 +27,11 @@ export function parseDocFrontmatter(source: string, file: string): DocFrontmatte
 	) {
 		throw new Error(`${file}: frontmatter field "description" must be a non-empty string`);
 	}
+	if (f.navTitle !== undefined && (typeof f.navTitle !== 'string' || f.navTitle.trim() === '')) {
+		throw new Error(`${file}: frontmatter field "navTitle" must be a non-empty string`);
+	}
 	const out: DocFrontmatter = { title: f.title };
 	if (f.description !== undefined) out.description = f.description;
+	if (f.navTitle !== undefined) out.navTitle = f.navTitle;
 	return out;
 }

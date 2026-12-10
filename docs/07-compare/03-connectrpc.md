@@ -57,7 +57,7 @@ Three limits on the webrpc side:
 
 - [vs gRPC](/docs/compare/vs-grpc)
 - [vs tRPC](/docs/compare/trpc)
-- [Alternative to Stainless](/docs/compare/stainless)
+- [vs Stainless](/docs/compare/stainless)
 
 ## Verified against
 

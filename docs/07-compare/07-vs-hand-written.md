@@ -32,5 +32,5 @@ With webrpc, you change the schema and run one command. Each team gets the updat
 ## See also
 
 - [vs gRPC](/docs/compare/vs-grpc)
-- [vs OpenAPI](/docs/compare/vs-openapi)
 - [vs tRPC](/docs/compare/trpc)
+- [vs OpenAPI](/docs/compare/vs-openapi)

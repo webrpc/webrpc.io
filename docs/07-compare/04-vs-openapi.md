@@ -36,5 +36,5 @@ The target rejects a schema that has a [REST route](/docs/schema/rest-routes). S
 ## See also
 
 - [vs gRPC](/docs/compare/vs-grpc)
-- [Alternative to Stainless](/docs/compare/stainless)
+- [vs Stainless](/docs/compare/stainless)
 - [vs hand-written](/docs/compare/vs-hand-written)

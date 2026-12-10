@@ -53,6 +53,28 @@ describe('loadDocs', () => {
 		expect(byRoute.get('a/missing')).toBeUndefined();
 	});
 
+	it('uses navTitle for the nav item and keeps title on the page', async () => {
+		const { groups, byRoute } = await loadDocs({
+			[K('01-compare', '01-stainless.md')]: doc(
+				'Alternative to Stainless',
+				'navTitle: vs Stainless\n'
+			),
+			[K('01-compare', '02-grpc.md')]: doc('vs gRPC')
+		});
+		expect(groups[0].pages).toEqual([
+			{ title: 'vs Stainless', route: 'compare/stainless' },
+			{ title: 'vs gRPC', route: 'compare/grpc' }
+		]);
+		expect(byRoute.get('compare/stainless')?.title).toBe('Alternative to Stainless');
+		expect(byRoute.get('compare/grpc')?.title).toBe('vs gRPC');
+	});
+
+	it('fails on an empty navTitle', async () => {
+		await expect(loadDocs({ [K('01-a', '01-b.md')]: doc('B', 'navTitle: ""\n') })).rejects.toThrow(
+			/01-a\/01-b\.md: frontmatter field "navTitle" must be a non-empty string/
+		);
+	});
+
 	it('fails when a page has no title', async () => {
 		await expect(
 			loadDocs({ [K('01-a', '01-b.md')]: '---\ndescription: x\n---\n\nBody.\n' })
@@ -124,6 +146,14 @@ describe('neighbours', () => {
 			prev: { title: 'Two', route: 'b/two' },
 			next: null
 		});
+	});
+
+	it('labels a neighbour with its navTitle', async () => {
+		const { pages } = await loadDocs({
+			[K('01-a', '01-one.md')]: doc('One'),
+			[K('01-a', '02-two.md')]: doc('Two, the long title', 'navTitle: Two\n')
+		});
+		expect(neighbours(pages, 'a/one').next).toEqual({ title: 'Two', route: 'a/two' });
 	});
 
 	it('returns no neighbours for an unknown route', async () => {
