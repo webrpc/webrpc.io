@@ -23,7 +23,7 @@ With webrpc, you change the schema and run one command. Each team gets the updat
 
 - Several clients in several languages call the same server
 - You want the types to match across the server and every client
-- You want a typed web client with **zero dependencies in the browser**, generated as one file
+- You want a typed web client in one file, or a TypeScript or JavaScript request handler, with **zero runtime dependencies**
 
 ## Pick by hand when
 

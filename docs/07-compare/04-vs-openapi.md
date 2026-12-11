@@ -29,7 +29,7 @@ The target rejects a schema that has a [REST route](/docs/schema/rest-routes). S
 
 ## Pick webrpc for
 
-- **Zero dependencies in the browser**: the web client is one generated file, with no HTTP client library to install
+- **Zero runtime dependencies**: the generated TypeScript and JavaScript clients use the platform’s `fetch` and their server handlers use `Request` and `Response`
 - Errors declared per method
 - SSE-style server-to-client streaming over plain HTTP
 
