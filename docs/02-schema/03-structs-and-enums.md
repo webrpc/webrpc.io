@@ -46,11 +46,11 @@ To rename a wire field and keep Go’s `omitempty` option, declare both:
 ```ridl
 struct Account
   - createdAt?: timestamp
-    + json = created_at
     + go.tag.json = created_at,omitempty
+    + json = created_at
 ```
 
-The key before the first comma in `go.tag.json` must exactly match the wire name: the `+ json` value, or the field name when there is no rename. Go receives the tag options after the comma as written. An empty key such as `,omitempty` is a schema error. To preserve an existing Go wire key such as `CreatedAt`, use `+ json = CreatedAt` with `+ go.tag.json = CreatedAt,omitempty` and regenerate peers that used the old spelling. The same key rule applies to tags on method arguments in a JSON schema.
+The key before the first comma in `go.tag.json` must exactly match the wire name: the `+ json` value, or the field name when there is no rename. In either order, these lines generate the Go tag `json:"created_at,omitempty"`. The wire key comes from `json` and the options after the comma come from `go.tag.json`. An empty key such as `,omitempty` is a schema error. To preserve an existing Go wire key such as `CreatedAt`, use `+ json = CreatedAt` with `+ go.tag.json = CreatedAt,omitempty` and regenerate peers that used the old spelling. The same key rule applies to tags on method arguments in a JSON schema.
 
 A bare `+ go.tag.json = -` omits a struct field from Go’s JSON. Use `+ json = -` to omit it across targets. Either omission keeps the field out of REST path and query parameters and multipart file parts. The parser rejects `-,omitempty` because Go treats its key as a literal dash.
 

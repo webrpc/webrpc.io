@@ -55,6 +55,8 @@ Content-Type: application/json
 
 When the TypeScript, JavaScript, C#, Kotlin or Swift client includes response text in a decoding error’s `cause`, text of up to 200 Unicode code points appears in full. For longer text, the client includes the first 200 code points followed by `… (N chars)`, where `N` is the original total. For example, a malformed 1,834-character response gets the suffix `… (1834 chars)`. The rule also applies to bad stream lines or bigint values where the client quotes them.
 
+Go, Rust, Python and Kotlin apply the same 200-code-point rule to the decoder’s own diagnostic when it appears in a generated error cause. For example, a decoder can quote a long invalid timestamp or enum value. The total in the suffix then counts the decoder message. Go preserves the underlying decoder error for `errors.Is` and `errors.As`. Its server also shortens decoder messages in bad requests and offending values in REST path and query errors. In Python, when the diagnostic is shortened, the original exception remains available through `__context__` and is suppressed in the normal traceback.
+
 Server-supplied error causes pass through in full. In TypeScript and JavaScript, a JSON parser’s own diagnostic can also quote input separately from the excerpt. Treat causes as potentially sensitive when sending them to logs or telemetry.
 
 ## Go
