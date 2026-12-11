@@ -41,8 +41,18 @@ struct User
 - `+ go.field.name = Name` sets the Go field name.
 - `+ go.tag.<name> = value` adds a Go struct tag, such as `db`.
 
-> [!TIP]
-> Use `+ go.tag.json` only for Go tag options, such as `created_at,omitempty`. `go.tag.json = -` keeps the field in the TypeScript interface, where it is always `undefined` at runtime. Use `+ json = -` to remove it everywhere.
+To rename a wire field and keep Go’s `omitempty` option, declare both:
+
+```ridl
+struct Account
+  - createdAt?: timestamp
+    + json = created_at
+    + go.tag.json = created_at,omitempty
+```
+
+The key before the first comma in `go.tag.json` must exactly match the wire name: the `+ json` value, or the field name when there is no rename. Go receives the tag options after the comma as written. An empty key such as `,omitempty` is a schema error. To preserve an existing Go wire key such as `CreatedAt`, use `+ json = CreatedAt` with `+ go.tag.json = CreatedAt,omitempty` and regenerate peers that used the old spelling. The same key rule applies to tags on method arguments in a JSON schema.
+
+A bare `+ go.tag.json = -` omits a struct field from Go’s JSON. Use `+ json = -` to omit it across targets. Either omission keeps the field out of REST path and query parameters and multipart file parts. The parser rejects `-,omitempty` because Go treats its key as a literal dash.
 
 Field names must stay unique within each struct after JSON naming metadata is applied. The check ignores case and skips omitted fields. For example, renaming `externalId` to `id` when the struct already has an `id` produces a schema error. Give the two fields distinct wire names before regenerating.
 

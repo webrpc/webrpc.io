@@ -51,6 +51,12 @@ Content-Type: application/json
 }
 ```
 
+## Response excerpts in client errors
+
+When the TypeScript, JavaScript, C#, Kotlin or Swift client includes response text in a decoding error’s `cause`, text of up to 200 Unicode code points appears in full. For longer text, the client includes the first 200 code points followed by `… (N chars)`, where `N` is the original total. For example, a malformed 1,834-character response gets the suffix `… (1834 chars)`. The rule also applies to bad stream lines or bigint values where the client quotes them.
+
+Server-supplied error causes pass through in full. In TypeScript and JavaScript, a JSON parser’s own diagnostic can also quote input separately from the excerpt. Treat causes as potentially sensitive when sending them to logs or telemetry.
+
 ## Go
 
 Return the generated value. Attach the underlying cause with `WithCause` instead of wrapping with `fmt.Errorf`.

@@ -25,9 +25,15 @@ Use `-server` to generate the service interface and the request handler:
 webrpc-gen -schema=service.ridl -target=typescript -server -out=./server/server.gen.ts
 ```
 
+Generated TypeScript compiles with `noUnusedLocals` enabled. The generator emits the RPC URL and JSON POST helpers only when a method uses them, so a REST-only client can use the same compiler settings as your app.
+
 ## Requests and responses
 
 For an ordinary RPC method the client sends a JSON object with named arguments and reads an object with named results. A succinct method takes its input and returns its output directly. For example, a succinct string result is a JSON string. A non-object result for a method with named outputs, or a malformed declared bigint, raises `WebrpcBadResponseError`.
+
+The server passes handlers only declared arguments and struct fields, including in REST bodies. The client decodes every JSON result and stream message against the method’s outputs, even in schemas without `bigint`. Undeclared struct keys are dropped at every depth, including inside lists and map values. Map keys and `any` contents are preserved. A null optional response field stays `null`, and a method with no outputs resolves to `{}`.
+
+When calling `JsonDecode(data, type)` directly, use its return value. A decoded struct is a new object. Lists and maps are copied when one of their elements changes, so the input can be frozen.
 
 A schema `bigint` travels as a decimal string and arrives as native `bigint`, even inside maps, nested lists, aliases, recursive structs and stream messages. For example, `"9007199254740993"` decodes exactly. A JSON number or `null` in a required bigint slot is an error. In an `any` field, a native bigint is sent as a decimal string and a received string stays a string. TanStack Query keys use the same decimal strings.
 

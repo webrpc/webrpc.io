@@ -34,7 +34,7 @@ curl -i -X POST https://api.example.com/v1/pets \
 
 ## Path parameters
 
-A `{name}` in the path binds to a request field with the same name. The field must be required and a scalar.
+For a request struct, `{name}` binds by the field’s wire name, including a rename such as `+ json = pet_id`. The field must be required and a scalar.
 
 Scalars are booleans, numbers, strings, timestamps, enums and, in v0.58.0 and later, `bigint`. A `bigint` route field must be `bigint` itself (aliases of `bigint` are rejected) and is written in decimal, as an optional `-` and digits, such as `-42`. Any other form, such as `0x1f` or `+5`, gets a 400.
 
@@ -50,7 +50,11 @@ Where the other fields go depends on the verb.
 - `GET` and `DELETE` read the other fields from the query string.
 - `POST`, `PUT`, `PATCH` and `QUERY` read them from the JSON body.
 
-On a `GET` or `DELETE`, a field must be a scalar or a list of scalars. The TypeScript and JavaScript servers bind the first value of a repeated scalar query key and every value for a list. They round `float32` parameters to single precision. A GET route also answers HEAD, with an empty body even on error. A matching path with an unsupported verb gets HTTP 405 and an `Allow` header.
+The TypeScript and JavaScript clients send only the declared query parameters, in schema field order. For example, if `limit` precedes `offset` in the schema, a request object with `offset` first still produces `?limit=10&offset=20`.
+
+A struct field hidden with `+ json = -` or `+ go.tag.json = -` never binds from the path or query. A path placeholder naming it is a schema error. On a GET or DELETE route, make a field hidden only in Go optional, or use `+ json = -` to hide it everywhere. A named **method argument** marked `json = -` in a JSON schema follows a different rule: it can bind by name from the path or query and is omitted from the body.
+
+On a `GET` or `DELETE`, a query parameter must be a scalar or a list of scalars. The TypeScript and JavaScript servers bind the first value of a repeated scalar query key and every value for a list. They round `float32` parameters to single precision. A GET route also answers HEAD, with an empty body even on error. A matching path with an unsupported verb gets HTTP 405 and an `Allow` header.
 
 ## Success codes
 

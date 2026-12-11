@@ -31,6 +31,8 @@ try {
 
 Structs are plain objects with JSDoc types. Declared `bigint` fields travel as decimal strings in JSON and arrive as JavaScript `bigint` values, including inside lists and maps. A JSON number or `null` in a required bigint result raises `WebrpcBadResponseError`. Requests send the `Webrpc` header with generator and schema versions by default. For cross-origin requests, allow that header in your server's CORS configuration, or generate the client with `-webrpcHeader=false`.
 
+The client decodes every JSON result and stream message against the method’s outputs, even without a declared `bigint`. A result struct contains only declared fields, including inside lists and maps. Map keys and values typed as `any` retain their application data. An optional response field sent as `null` stays `null`; a method with no outputs resolves to `{}`.
+
 ### Type-check JavaScript
 
 The generated JSDoc describes method arguments, results and TanStack Query helpers. To check both generated files locally with TypeScript, run:
@@ -80,7 +82,7 @@ Bun.serve({
 
 On Node.js, attach a request body only when the incoming HTTP message has one, and pipe the response body so files and stream messages reach the client as they arrive. [Runnable Node.js adapter](https://github.com/webrpc/webrpc/blob/master/_examples/node-js/server.mjs)
 
-The server decodes inputs from their schema types, including maps, lists, aliases and nested structs. Invalid input gets HTTP 400 before your handler runs. JSON requests with a body require `Content-Type: application/json`. The default size limits are 100 KiB for JSON and 32 MiB for multipart. Pass `{ maxBodySize, maxUploadSize }` as the fourth argument to change them in bytes. A download can return `withStatus(status, result)`; a 204 or 205 has no body.
+The server decodes inputs from their schema types, including maps, lists, aliases and nested structs. Only declared arguments and struct fields reach your handler, including for REST bodies. To accept arbitrary keys, declare a map or an `any` field. Invalid input gets HTTP 400 before your handler runs. JSON requests with a body require `Content-Type: application/json`. The default size limits are 100 KiB for JSON and 32 MiB for multipart. Pass `{ maxBodySize, maxUploadSize }` as the fourth argument to change them in bytes. A download can return `withStatus(status, result)`; a 204 or 205 has no body.
 
 ## REST routes and output streams
 
