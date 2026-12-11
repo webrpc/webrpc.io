@@ -14,7 +14,7 @@ service PetStore
 
 The server sends many `PetEvent` values. The client gets them one at a time.
 
-The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and C#, Rust and Python exit with an error.
+The parser accepts `stream` before the method name. No target implements streaming input yet. Go and TypeScript ignore it, and JavaScript, C#, Rust and Python reject it.
 
 ```ridl
 service Example
@@ -23,7 +23,7 @@ service Example
 
 ## Wire format
 
-webrpc streaming is SSE-style: server to client, over one long-lived plain HTTP response. The response has `Content-Type: application/x-ndjson`. The server writes one JSON message per line. Keep-alive pings are configurable: the Go, TypeScript and Python servers send one every 10 seconds by default, and the Rust server sends none unless you set it. It is not `text/event-stream`, so `EventSource` does not read it. Use a generated client. No new protocol is needed, so load balancers and proxies that handle HTTP keep working.
+webrpc streaming is SSE-style: server to client, over one long-lived plain HTTP response. The response has `Content-Type: application/x-ndjson`. The server writes one JSON message per line. Keep-alive pings are configurable: the Go, TypeScript, JavaScript and Python servers send one every 10 seconds by default, and the Rust server sends none unless you set it. It is not `text/event-stream`, so `EventSource` does not read it. Use a generated client. No new protocol is needed, so load balancers and proxies that handle HTTP keep working.
 
 ## Server in Go
 
@@ -61,6 +61,8 @@ const petStore: PetStoreServer<Ctx> = {
 
 The server sends a keep-alive ping every 10 seconds by default. Pass `{ streamKeepAliveInterval }` as the fourth argument to `servePetStoreRpc` to change the period in milliseconds, or a negative value to turn it off. Generated TypeScript clients assume pings at least every ~10 seconds (11 s idle timeout), so only raise or disable it when your clients do not enforce that limit. See [Streaming](/docs/generators/typescript#streaming) on the TypeScript page.
 
+JavaScript servers use the same writer and keep-alive settings. The JavaScript and TypeScript clients both expose `onMessage`, `onError`, `abort()` and a `closed` promise. Their idle timeout is 11 seconds. [JavaScript server and client](/docs/generators/javascript#rest-routes-and-output-streams)
+
 ## Client in TypeScript
 
 Pass `onMessage` to receive each message. Pass `onError` to handle a failed stream.
@@ -93,6 +95,8 @@ for {
 }
 ```
 
+At a clean end, the Go client returns `ErrWebrpcStreamFinished`. If the connection ends partway through a line, it returns `ErrWebrpcStreamLost` so the caller can distinguish interruption from completion.
+
 ## Server and client in Rust
 
 The Rust server gives the method a writer to `send` each message. The Rust client returns a reader that you call `next()` on, which is also a `futures_core::Stream`. The Rust server sends keep-alive lines only when `ServerOptions` has a `KeepAlive`. See [Streams](/docs/generators/rust#streams) on the Rust page.
@@ -121,7 +125,7 @@ The sync call raises an HTTP error, such as a `4xx` before the stream starts, at
 
 ## Errors in a stream
 
-If the method returns an error, the server sends it as the last frame of the stream. Then it closes the stream. Declare the errors the method can throw, as in [Errors](/docs/schema/errors).
+If the method returns an error, the server sends a final JSON object with one top-level key, `webrpcError`, whose value is the error envelope. The C# client recognizes that frame even when ordinary messages also contain a nested field named `webrpcError`. Then it closes the stream. Declare the errors the method can throw, as in [Errors](/docs/schema/errors).
 
 ## Limits
 

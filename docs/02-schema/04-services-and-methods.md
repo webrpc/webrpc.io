@@ -27,6 +27,10 @@ service ExampleV2
   - Ping()
 ```
 
+### Method names in web clients
+
+The TypeScript and JavaScript clients reserve `Fetch`, `Url`, `Hostname`, `Path` and `Constructor` because their generated method names would collide with client members. A collision fails client generation. For example, renaming `Files.Fetch` to `Files.FetchFile` changes the default RPC URL from `/rpc/Files/Fetch` to `/rpc/Files/FetchFile` with `basepath = /rpc` and literal path casing. Update callers and servers together. For a unary method that supports [REST routes](/docs/schema/rest-routes#several-routes), you can explicitly declare both POST paths to keep the old URL working.
+
 ## Succinct signatures
 
 Write every method with one request struct and one response struct. This is the recommended form.

@@ -66,6 +66,8 @@ if err := s.db.Save(ctx, pet); err != nil {
 
 ## TypeScript
 
+The JavaScript client uses the same error classes. Catch a declared error by its class and use `message`, `code` and `status` to inspect it.
+
 ```ts title="client.ts"
 try {
 	await api.adoptPet({ id });
@@ -74,6 +76,8 @@ try {
 	else throw err;
 }
 ```
+
+For a failed HTTP response, the numeric error code selects the generated class. An unfamiliar numeric code gives the base `WebrpcError`; an error object without a numeric code gives `WebrpcEndpointError`. A numeric `status` in the body takes precedence; otherwise `err.status` is the HTTP status. A proxy that answers with HTML gives `WebrpcBadResponseError`, while a failed fetch gives `WebrpcRequestFailedError`. A caller aborting a unary request receives the abort reason. Stream callbacks have their own [error handling](/docs/generators/typescript#streaming).
 
 ## Rust
 

@@ -21,7 +21,7 @@ The wire format differs. webrpc sends JSON over HTTP. gRPC sends Protobuf over H
 
 ## Pick webrpc for the web
 
-A browser calls a webrpc server with `fetch`. You do not need a grpc-web proxy or a gateway. The generated web client has **zero dependencies in the browser**. It is one file, with no grpc-web or Protobuf runtime in your bundle.
+A browser calls a webrpc server with `fetch`. You do not need a grpc-web proxy or a gateway. The generated web client has **zero dependencies in the browser**. It is one file, with no grpc-web or Protobuf runtime in your bundle. The generated TypeScript and JavaScript servers also run without a runtime package.
 
 ## Pick gRPC for service to service
 

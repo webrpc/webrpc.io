@@ -37,6 +37,8 @@ await api.uploadPhoto({ petId, photo: input.files[0] });
 
 The Go server reads the parts in the order they arrive. Read each file body in the order the files appear in the method arguments. Reading one file skips past the files before it, and those files then return an error.
 
+Each file field needs its own multipart part name. The JavaScript and TypeScript servers accept at most one metadata part named `json`, and it must be text. Reserve that name when choosing file part names. Send repeated file parts only for a list field. These servers cap multipart bodies at 32 MiB by default. Set `maxUploadSize` in the options passed to `serve<Service>Rpc`.
+
 The Go server caps upload bodies at 32 MiB by default. Set `MaxUploadSize` on the server to change the cap.
 
 The Rust server caps the whole request body at 32 MiB by default. Set `max_body_size` in `ServerOptions` to change the cap. See [Files](/docs/generators/rust#files) on the Rust page.

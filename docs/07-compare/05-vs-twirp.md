@@ -22,7 +22,7 @@ The main differences are the schema, the streaming support, and the toolchain.
 ## Pick webrpc for
 
 - A RIDL schema, or JSON, instead of Protobuf
-- **Zero dependencies in the browser**: the web client is one generated file, with no Protobuf runtime in your bundle
+- **Zero runtime dependencies**: the generated TypeScript and JavaScript clients and servers use web APIs without a Protobuf runtime
 - SSE-style server-to-client streaming over plain HTTP
 - Errors that you declare in your own schema
 - Templates you can write and load from a folder or Git repo
