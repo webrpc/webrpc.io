@@ -29,7 +29,17 @@ try {
 }
 ```
 
-Structs are plain objects with JSDoc types. Declared `bigint` fields travel as decimal strings in JSON and arrive as JavaScript `bigint` values, including inside lists and maps. Requests send the `Webrpc` header with generator and schema versions by default. For cross-origin requests, allow that header in your server's CORS configuration, or generate the client with `-webrpcHeader=false`.
+Structs are plain objects with JSDoc types. Declared `bigint` fields travel as decimal strings in JSON and arrive as JavaScript `bigint` values, including inside lists and maps. A JSON number or `null` in a required bigint result raises `WebrpcBadResponseError`. Requests send the `Webrpc` header with generator and schema versions by default. For cross-origin requests, allow that header in your server's CORS configuration, or generate the client with `-webrpcHeader=false`.
+
+### Type-check JavaScript
+
+The generated JSDoc describes method arguments, results and TanStack Query helpers. To check both generated files locally with TypeScript, run:
+
+```sh title="terminal"
+tsc --allowJs --checkJs --noEmit --target ES2022 --module NodeNext client.gen.mjs server.gen.mjs
+```
+
+The supported `checkJs` configuration uses TypeScript’s default non-strict mode. Keep struct and alias names distinct from generated classes when using `checkJs`; for example, a typedef and a service class with the same name produce a duplicate identifier.
 
 ## TanStack Query
 
@@ -68,7 +78,15 @@ Bun.serve({
 });
 ```
 
-On Node.js, adapt the incoming HTTP message to a `Request` and write the returned `Response`. The JavaScript target supports unary RPC and file transfers. Use the TypeScript target for explicit REST routes or output streaming. [Runnable Node.js adapter](https://github.com/webrpc/webrpc/blob/master/_examples/node-js/server.mjs)
+On Node.js, attach a request body only when the incoming HTTP message has one, and pipe the response body so files and stream messages reach the client as they arrive. [Runnable Node.js adapter](https://github.com/webrpc/webrpc/blob/master/_examples/node-js/server.mjs)
+
+The server decodes inputs from their schema types, including maps, lists, aliases and nested structs. Invalid input gets HTTP 400 before your handler runs. JSON requests with a body require `Content-Type: application/json`. The default size limits are 100 KiB for JSON and 32 MiB for multipart. Pass `{ maxBodySize, maxUploadSize }` as the fourth argument to change them in bytes. A download can return `withStatus(status, result)`; a 204 or 205 has no body.
+
+## REST routes and output streams
+
+Declare `+ GET /users/{userId}` on `GetUser` and the same `api.getUser({ userId: 1 })` calls `GET /users/1` under your base path. The server accepts every declared route for the method, and the client uses the first. A missing path value rejects before fetch. A GET route also answers HEAD with headers only. [Path parameters, query strings and status codes](/docs/schema/rest-routes)
+
+For a method with `=> stream (...)`, the handler takes a third argument. Await each `stream.write(message)` and use `stream.signal` to stop work when the client disconnects. On the client, pass `onMessage` and `onError` to the generated method. It returns `{ abort, closed }`. Messages are newline-delimited JSON; declared bigint fields arrive as native bigint values. A malformed message ends the stream with `WebrpcBadResponseError`, a truncated final line gives `WebrpcStreamLostError`, and a local abort gives `WebrpcClientAbortedError`. [Streaming examples](/docs/schema/streaming)
 
 ## Migrating existing JavaScript code
 

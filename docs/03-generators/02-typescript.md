@@ -25,9 +25,15 @@ Use `-server` to generate the service interface and the request handler:
 webrpc-gen -schema=service.ridl -target=typescript -server -out=./server/server.gen.ts
 ```
 
-## Use it
+## Requests and responses
 
-The generated file has a typed function for each method in your schema. Import it into your app and call the methods. Your editor shows the names and types.
+For an ordinary RPC method the client sends a JSON object with named arguments and reads an object with named results. A succinct method takes its input and returns its output directly. For example, a succinct string result is a JSON string. A non-object result for a method with named outputs, or a malformed declared bigint, raises `WebrpcBadResponseError`.
+
+A schema `bigint` travels as a decimal string and arrives as native `bigint`, even inside maps, nested lists, aliases, recursive structs and stream messages. For example, `"9007199254740993"` decodes exactly. A JSON number or `null` in a required bigint slot is an error. In an `any` field, a native bigint is sent as a decimal string and a received string stays a string. TanStack Query keys use the same decimal strings.
+
+The server validates request fields and collection elements before calling the handler. For object requests, send an object with `Content-Type: application/json`. A method without arguments accepts `{}`, an empty body or JSON `null`. A succinct string or list input takes its value directly. Byte lists sent as strings must use standard padded base64, including inside maps. Invalid input gets HTTP 400. The default limits are 100 KiB for JSON and 32 MiB for multipart. Set `maxBodySize` and `maxUploadSize` in the fourth argument to `serve<Service>Rpc`; an oversized body gets HTTP 413.
+
+The client uses the first declared [REST route](/docs/schema/rest-routes). It rejects a missing or null path parameter with `WebrpcBadRequestError` before sending. A failed fetch rejects with `WebrpcRequestFailedError`. Aborting a unary call rejects with the abort reason. The client sets the `Webrpc` header and sets `Content-Type` on JSON requests. A user-supplied header with the same name in any letter case is ignored. Generate with `-webrpcHeader=false` to supply your own `Webrpc` value. See [client error classes](/docs/schema/errors#typescript) for handling server errors.
 
 ## TanStack Query
 
@@ -73,6 +79,8 @@ const petStore: PetStoreServer<Ctx> = {
 - Return to close the stream. Throw a `WebrpcError` to send it as the final frame; any other thrown error sends `WebrpcEndpoint`.
 - Keep-alive pings are sent every 10 seconds (`DefaultStreamKeepAliveInterval`). Pass `{ streamKeepAliveInterval }` as the fourth argument to `serve<Service>Rpc` to change the interval in ms (`0` or unset = 10 s, negative = off). Generated TypeScript clients assume pings at least every ~10 seconds (11 s idle timeout), so only raise or disable it for clients without that limit.
 - On `node:http`, write `response.body` with `pipeline(Readable.fromWeb(response.body), res)` rather than `.pipe(res)` so disconnects abort `stream.signal`, and turn off response buffering or compression on streaming routes.
+
+On the client, `onError(error, reconnect)` receives a `WebrpcError`. A malformed message ends the stream with `WebrpcBadResponseError`. A truncated final line or an 11-second idle timeout gives `WebrpcStreamLostError`. Calling `abort()` stops further message delivery and reports `WebrpcClientAbortedError`. Retry a lost connection with `reconnect()` when your application can safely start the method again.
 
 ## Example
 

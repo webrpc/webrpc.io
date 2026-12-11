@@ -44,6 +44,8 @@ struct User
 > [!TIP]
 > Use `+ go.tag.json` only for Go tag options, such as `created_at,omitempty`. `go.tag.json = -` keeps the field in the TypeScript interface, where it is always `undefined` at runtime. Use `+ json = -` to remove it everywhere.
 
+Field names must stay unique within each struct after JSON naming metadata is applied. The check ignores case and skips omitted fields. For example, renaming `externalId` to `id` when the struct already has an `id` produces a schema error. Give the two fields distinct wire names before regenerating.
+
 ## Enums
 
 An enum has a type and a list of named values.

@@ -27,11 +27,11 @@ So moving to webrpc is a migration, not a drop-in swap. Stainless read an OpenAP
 | On the wire             | JSON over HTTP, `POST` by default                                                                                                                                                    | Whatever the API in the spec speaks                                          |
 | Browser calls           | Direct, with `fetch`                                                                                                                                                                 | Direct, the TypeScript SDK used `fetch`                                      |
 | Web client dependencies | None, one generated file                                                                                                                                                             | None by default, shipped as an npm package                                   |
-| Streaming               | SSE-style, server to client over plain HTTP: one long-lived response with JSON messages and optional keep-alive pings. Go, TypeScript, Python, Rust; C# client                       | Server-sent events in the SDKs                                               |
+| Streaming               | SSE-style, server to client over plain HTTP: one long-lived response with JSON messages and optional keep-alive pings. Go, TypeScript, JavaScript, Python, Rust; C# client           | Server-sent events in the SDKs                                               |
 | Typed errors            | Built-in protocol errors, plus your own app errors declared in the schema with code, message and HTTP status. Methods list theirs with `+ error`; clients don't narrow by method yet | Classes for common 4xx statuses, one shared 5xx class and a generic fallback |
 | Validation              | Generated servers check the request's JSON types from the schema. Value rules go in your handler, with Zod or any validator                                                          | Typed models from the spec, such as Pydantic in Python                       |
 | Schema changes          | Add optional fields freely. Renames break unless `+ json` keeps the old key. No breaking-change checker                                                                              | Preview builds and breaking-change detection on spec changes                 |
-| REST routes             | Opt in per method, such as `+ GET /pets/{id}`. Go, TypeScript, Python, Rust; C# client                                                                                               | Native. It followed the routes in your spec                                  |
+| REST routes             | Opt in per method, such as `+ GET /pets/{id}`. Go, TypeScript, JavaScript, Python, Rust; C# client                                                                                   | Native. It followed the routes in your spec                                  |
 | OpenAPI                 | [`openapi` target](/docs/generators/openapi): OpenAPI 3.0.0 for the RPC paths                                                                                                        | It was the input                                                             |
 | Other outputs           | None built in                                                                                                                                                                        | CLI, MCP server, Terraform provider, docs site                               |
 | Custom codegen          | Go templates, local or Git                                                                                                                                                           | A config file, plus hand edits kept by a managed merge                       |
@@ -122,7 +122,7 @@ Your users call the SDK you published. They don't call webrpc. Keep that surface
 The limits today:
 
 - A method with a route can't stream and can't use the `file` type.
-- Routes work in the Go, TypeScript, Python and Rust targets, and in the C# client. The JavaScript, Kotlin, Swift and Dart targets reject a schema with a route.
+- Routes work in the Go, TypeScript, JavaScript, Python and Rust targets, and in the C# client. The Kotlin, Swift and Dart targets reject a schema with a route.
 - The `openapi` target also rejects a schema with a route. You can't feed an OpenAPI docs tool from a routed schema yet.
 - There is no Java, Ruby or PHP target.
 
